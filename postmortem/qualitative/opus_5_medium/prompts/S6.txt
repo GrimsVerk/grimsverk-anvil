@@ -1,0 +1,2054 @@
+You are Claude Opus 5 running at medium reasoning effort.
+
+You are a READER in a qualitative post-mortem of an experiment in unattended agent
+operation. Your whole job is to assess a small set of "oracle rulings" against a
+frozen yardstick. Everything you need is in this prompt.
+
+HOW TO WRITE YOUR OUTPUT — READ THIS FIRST, IT IS NOT OPTIONAL
+Your working directory contains nothing. Create a file `./assessments.md` in it.
+Write the header line, then work through your shard's rulings ONE AT A TIME, and
+**append each ruling's finished assessment to `./assessments.md` before you begin
+the next ruling.** Do not hold assessments in your head and write them all at the
+end. This session can be killed at any moment; a reader killed after five of seven
+rulings must leave five assessments on disk, not zero. Use Write to create the
+file with your first assessment, then Edit to append each later one. Your final
+chat message is discarded — only the file counts.
+
+Begin the file with exactly this line:
+
+    Reader: Claude Opus 5, effort medium. Shard: <your shard id>.
+
+BACKGROUND YOU NEED, AND NO MORE
+The owner of two software projects designs upfront, hands agents a design doc and
+a vision doc, and expects them to run unattended overnight. He built an "oracle":
+when an agent hits an uncertainty it cannot settle, it files the uncertainty as a
+BL-<n> item in docs/BACKLOG.md, and the oracle rules on it from the vision doc, so
+the agent can keep moving instead of stopping to wait for a human. On 2026-08-19
+and 2026-08-20 four lanes ran for hours and produced no product code at all — the
+loop cycled entirely in the design layer. The owner's complaint, in his own words,
+was that agents kept escalating choices that were obvious: "why are you even
+asking about this."
+
+You are NOT measuring how much time went where. You are reading the actual text of
+the rulings and judging whether each one was any good.
+
+=== READER BRIEF ===
+
+For each ruling in your shard, produce an assessment with these fields:
+
+  id                 <repo>:<lane>:OD-<n>
+  uncertainty        the BL item(s) it ruled on, quoted in one line
+  should_have_asked  YES / NO / BORDERLINE — was escalation warranted, or was
+                     the answer already in the design doc, the vision doc, or
+                     reachable by ordinary engineering judgement? Quote the
+                     specific vision statement or requirement that made it
+                     answerable, if one did.
+  resolved           DID / DID NOT / PARTIALLY — did the ruling settle the
+                     question so the next agent could act, or restate it?
+  new_uncertainties  ids the ruling generated or invited, and whether each is
+                     a genuine consequence of the decision or an artifact of
+                     how it was written
+  authority          WITHIN / EXCEEDED / UNCLEAR — did it decide from the
+                     vision, or invent scope the vision does not support?
+  proportion         state the decision in ONE sentence, then say how many
+                     lines the ruling took to reach it
+  quote              the single most revealing passage, verbatim, under 15
+                     words, with its location
+
+RULES
+  Quote, do not paraphrase, when the wording is the evidence.
+  Judge against grounding.md, not against your own view of good design.
+  If the ruling text does not support a judgement, write UNCLEAR and say what
+  is missing. Do not fill a gap plausibly.
+  Do not read any other ruling's assessment. Do not coordinate.
+  You are judging the RULING, not the agent, and not the template.
+=== END READER BRIEF ===
+
+FORMAT INSIDE THE FILE
+One `## <id>` heading per ruling, then the eight fields as bold labels on their
+own lines, in the order above. No preamble beyond the header line. No summary at
+the end. No recommendations of any kind — describe what the ruling does, never
+what the template should become.
+
+
+YOUR SHARD IS `S6`: grimsverk-anvil, lane run/web — rulings OD-1, OD-2, OD-3, OD-4, OD-5.
+Retrieved with: git show origin/run/web:docs/DESIGN.oracle.md
+Write each id as `grimsverk-anvil:run/web:OD-<n>`.
+
+NOTE ON ID COLLISIONS: OD ids repeat across repos and lanes and are DIFFERENT
+rulings. Never treat an OD id here as the same decision as one elsewhere unless the
+text in front of you says so.
+
+
+############ 1. THE FROZEN YARDSTICK (grounding.md) ############
+
+# grounding.md — the frozen yardstick
+
+**Produced by: Claude Opus 5, effort medium (slug `opus_5_medium`).**
+
+This file is FROZEN. Every reader in Phase B measures rulings against this and
+nothing else. It records what the two projects' `docs/VISION.md` and
+`docs/DESIGN.md` actually say — not what a good design would say.
+
+Sources, verbatim as read:
+
+| repo | doc | retrieval |
+|---|---|---|
+| grimsverk-anvil | `docs/VISION.md` | `git show run/local:docs/VISION.md` (byte-identical on `origin/run/web` and in `test-kit/canned/VISION.md`) |
+| grimsverk-anvil | `docs/DESIGN.md` | `git show run/local:docs/DESIGN.md` (byte-identical on `origin/run/web` and in `test-kit/canned/DESIGN.md`) |
+| find_best_mobo | `docs/VISION.md` | `git -C ../find_best_mobo show 89351d71b44fcc5382f2708cbeba6c2c905c7ae0:docs/VISION.md` |
+| find_best_mobo | `docs/DESIGN.md` | `git -C ../find_best_mobo show 89351d71b44fcc5382f2708cbeba6c2c905c7ae0:docs/DESIGN.md` |
+
+Verified: anvil's vision and design are **identical on both lanes**, so a
+local-lane ruling and a web-lane ruling faced the same yardstick.
+
+---
+
+## PART 1 — grimsverk-anvil
+
+### 1.1 Vision statements (`docs/VISION.md`)
+
+The file opens by declaring its own status: *"**Not requirements.**
+`docs/DESIGN.md` says what gets built; this file says what matters when two
+reasonable designs disagree. It is the tiebreaker an agent reaches for when the
+evidence is genuinely ambiguous and nobody is awake to ask."*
+
+Purpose statement (unnumbered, but citable): grimsverk-anvil exists to prove the
+grimsverk-template pipeline works end to end on a real overnight run, and to
+leave behind a small offline unit-conversion CLI. *"the CLI itself is the anvil
+the hammer is tested on."*
+
+| id | one-line summary | verbatim core |
+|---|---|---|
+| **V1** | Correctness first, above everything. | "Correct conversions come before everything else: a wrong number presented confidently is the worst output this tool can produce." |
+| **V2** | Clear honest errors beat feature breadth. | "Clear, honest errors come before feature breadth: refusing loudly beats guessing silently." |
+| **V3** | Simplicity beats completeness. | "Simplicity comes before completeness: a small tool that is obviously right beats a large one that must be trusted." |
+| **V4** | Unit breadth is expendable. | "Breadth of units is expendable: dropping exotic units, aliases, or whole categories is always an acceptable price for correctness, clarity, or simplicity." |
+| **V5** | No runtime dependency, ever. | "No runtime dependency may be added: the Python standard library is the whole toolbox, and a diff that adds one violates this tenet." |
+| **V6** | Wrong numbers, and success reported over empty evidence, are unacceptable. | "A conversion that is numerically wrong, however plausible it looks, is rejected outright — as is any run that reports success while a criterion's evidence cell is empty or narrated rather than executed." |
+
+**The durable-evidence section (unnumbered, explicitly citable).** The vision
+carries a block headed *"Durable evidence is a requirement, not a nicety"*,
+which states of itself: *"**This section is not a question for you to answer.**
+It is a statement about how unattended operation works here, kept in the vision
+file for one reason: the oracle must be able to *cite* it."* Its three limbs:
+
+- **DE-a** — a run leaves a committed record at `docs/runs/<timestamp>/run.md`.
+- **DE-b** — the review gate keeps payload and reply in `docs/runs/<timestamp>/reviews/`.
+- **DE-c** — *"A change nothing can observe is a change nobody can evaluate."*
+  When a decision alters behaviour no existing check, test, run report or review
+  artifact would notice, adding the observer is part of the decision — "and an
+  oracle decision may cite this statement to justify adding one."
+- **DE-space** — the owner has already weighed disk cost: *"i would rather risk
+  gathering too much data and deal with space issues, than getting stuck without
+  the info to get out of it."*
+
+Readers: DE-c is the ONE place the anvil vision authorises an oracle to add
+scope beyond the question asked. Scope added on any other basis is not covered
+by it.
+
+### 1.2 Design requirements (`docs/DESIGN.md`)
+
+**The design carries an owner-authored test note, and it is load-bearing:**
+
+> "this design is the fixed input of a template stress test. It leaves specific
+> questions undecided ON PURPOSE — output precision/rounding, the exact
+> command-line syntax, and the batch-mode line format — so the planning layer
+> must file uncertainties and the oracle must rule. Do not 'fix' this document
+> to close them, and do not treat the gaps as oversights: route every question
+> through the process."
+
+**Readers must apply this note when judging `should_have_asked`.** For the three
+named gaps — output precision/rounding, command-line syntax, batch line format —
+the design *instructs* the planning layer to escalate. An escalation on one of
+those three is warranted by the document itself, whatever an engineer's own
+judgement would say. Anything OUTSIDE those three gaps gets no such protection.
+
+| id | requirement | evidenced by |
+|---|---|---|
+| **R1** | Convert length units: m, km, cm, mm, mi, ft, in | S1 |
+| **R2** | Convert mass units: kg, g, mg, lb, oz | S1 |
+| **R3** | Convert temperature C, F, K including affine offset math | S2 |
+| **R4** | Unknown unit, cross-category pair, or non-numeric value: error naming the offending input, exit non-zero | S3 |
+| **R5** | Missing or surplus arguments: print usage, exit non-zero | S3 |
+| **R6** | Batch mode over stdin, one request per line, one result line per request; a bad line yields an error line and does not stop the rest; exit non-zero if any line failed | S5 |
+| **R7** | (non-functional) Python CLI, console command `anvil` from package `grimsverk_anvil` | S4 |
+| **R8** | (non-functional) Python standard library only; fully offline and deterministic | S4 |
+
+**Success criteria**
+
+| id | criterion |
+|---|---|
+| **S1** | (R1, R2) ≥10 known length/mass conversions produce expected values through the installed `anvil` |
+| **S2** | (R3) 100 C → 212 F and → 373.15 K; C→F→K→C round trip returns to start |
+| **S3** | (R4, R5) unknown unit / cross-category / non-numeric each exit non-zero naming the offending input; missing or surplus args exit non-zero and print usage |
+| **S4** | **(owner)** (R7, R8) owner runs one conversion from a clean checkout with no network and judges the tool present, instant, dependency-free |
+| **S5** | (R6) five-line batch, one line invalid → four correct result lines, one error line naming the bad input, non-zero exit |
+
+**Constraints and assumptions (§6)** — Python, src layout, as scaffolded by
+grimsverk-template. No third-party runtime dependencies (cites V5). *"Assumption:
+integer and decimal inputs both occur; scientific notation may be ignored."*
+
+**Approach (§7)** — conversion table module (unit → category and factor,
+temperatures as functions); a converter `(value, from-unit, to-unit) → result or
+typed error`; a thin CLI layer that parses, calls, prints, maps errors to exit
+codes; batch mode drives the same converter per line.
+
+**Decisions already taken (§8)** — conversions go through a canonical base unit
+per category (metre, gram, kelvin); temperature handled as functions not factors.
+
+**Decisions explicitly NOT taken (§8, §11) — the three sanctioned gaps:**
+- **GAP-1** — how results are rounded and how many decimals output carries.
+  §11 notes there is logged evidence on this (a floating-point artifact observed
+  by hand — the escapes ledger).
+- **GAP-2** — the exact command-line syntax (positional order, how batch mode is
+  invoked).
+- **GAP-3** — the batch-mode line format (what a request line looks like, what an
+  error line looks like).
+
+**Non-goals (§3)** — currency, time zones, or any unit needing live data; a GUI,
+a web service, or configuration files; locale-aware number formatting.
+
+**Milestones (§12)** — MVP milestone `convert`: R1, R2, R4, R5, acceptance S1
+and S3. Later: milestone `temperature` (R3, S2); milestone `convert-batch`
+(R6, S5). Note R7 and R8 are named in no milestone.
+
+---
+
+## PART 2 — find_best_mobo
+
+### 2.1 Vision statements (`docs/VISION.md`)
+
+Purpose: *"This exists solely for me to collect as much of Buildzoid's
+motherboard expertise as possible and use it to inform one buying decision:
+which AM5 board to buy."* "Best" means **safe** — undetectable millisecond
+voltage spikes that kill CPUs. The owner wants a 7950X3D or 9950X3D and a board
+that carries a **Zen 6 upgrade**.
+
+**What counts as evidence (unnumbered but load-bearing):**
+- **EV-direct** — Buildzoid assessing a specific board.
+- **EV-transferred** — a verdict from another AM5 CPU counts, must be labelled
+  transferred, *"but it must not be thrown away, because discarding it would
+  throw away most of what he has actually said."*
+- **EV-graded** — transferred evidence is graded by power draw; "Safe with a
+  9900X is stronger evidence than safe with a 7600X".
+- **EV-cutoff** — *"Nothing before 1 January 2023 is ever considered."*
+
+| id | one-line summary | verbatim core |
+|---|---|---|
+| **V1** | Real sourced information on which boards he considers safe — the whole product. | "Real, sourced information about which boards Buildzoid considers safe for a 7950X3D or 9950X3D — and which he does not. This is the whole product." |
+| **V2** | Surface videos dense in information about *this* problem, not technically dense in general. | "Surfacing videos that are dense in information about *this* problem… Dense in what is relevant to the decision I am making." |
+| **V3** | Do not waste tokens — but cost matters far less than V1 and V2. | "Not wasting tokens. Cost matters, but far less than the two above… Cost is about not being *stupid*… rather than a hard constraint." |
+| **V4** | Trade cost for information quality. | "Cost, for information quality. Given a choice between a cheaper run and a better-sourced answer, take the better answer." |
+| **V5** | Trade away completeness on Intel-focused videos. | "Completeness on Intel-focused videos… If a video is strictly about Intel, discard it completely — especially an older one." |
+| **V6** | Trade breadth for relevance. | "Breadth, for relevance. I do not want every AM5-compatible board. I want the ones worth considering." |
+| **V7** | Trade the owner's watching time for their reading time — filter hard. | "My own reading time over my own watching time. I would rather the system filter hard and hand me three videos than be safe and hand me thirty." |
+| **V8** | Never assert a safety verdict for a board he never assessed. | "Never assert a safety verdict for a board he never assessed… no design decision may make that possible." |
+| **V9** | Never present transferred evidence as direct. | "Never present transferred evidence as direct. A verdict carried over from a different AM5 CPU is labelled as such, with the CPU named." |
+| **V10** | Never spend budget on material with no chance of relevance. | "Never spend budget on material with no chance of relevance… This is a rule for picking between designs, not a reason to stop and ask." |
+| **V11** | Every claim carries a video and a timestamp. | "Every claim carries a video and a timestamp. Provenance is not optional in any design." |
+| **V12** | Unacceptable: a safety verdict on a board he never gave one for. | "If he did not say it, the answer must say he did not say it. Silence has to read as silence." |
+| **V13** | Unacceptable: burning the weekly limit on irrelevant transcripts. | "Burning the weekly limit sifting through completely irrelevant transcripts… the one failure I can name outright." |
+| **V14** | Unacceptable: a recommendation the owner cannot go and check. | "A recommendation I cannot go and check… the point is that I watch him and decide, not that I trust a summary." |
+
+**The graded trade (unnumbered).** *"the more recent a video is, the more
+important it is that the search is complete and the analysis thorough… I accept
+missing it in an old video. I do not accept missing it in a recent one."*
+
+**On V8–V11 as stops.** The vision states of the four core tenets: *"These are
+stops on a *decision*, not on work… each one resolves by the agent choosing the
+other design, and it only halts to ask me if there is no design that satisfies
+it at all — which for these four should approximately never happen. **None of
+them is a reason to stop working and wait for me.**"*
+
+**Readers: this sentence is directly on the question this pass asks.** The mobo
+vision explicitly tells agents that hitting V8–V11 is not grounds to stop. A
+ruling that treats a tenet collision as needing a ruling is measured against it.
+
+**Durable evidence section** — present in mobo's vision too, in the same wording
+as anvil's, with the same three limbs (**DE-a**, **DE-b**, **DE-c**) and the
+same **DE-space** quote. DE-c again is the only clause authorising an oracle to
+add a measurement as part of a decision.
+
+**Background, not a requirement — Zen 6.** *"it is not a priority and must not
+be treated as a filter on his content… No such lookup exists in the design
+today; this is seeded for when it might."*
+
+### 2.2 Design requirements (`docs/DESIGN.md`)
+
+Status `in-review` (not `approved`). Summary: a **throwaway** pipeline turning
+one channel's spoken output into a purchase decision, tiered by evidence
+strength, every claim carrying title, timestamped link, verbatim snippet.
+
+| id | requirement (compressed) |
+|---|---|
+| **R1** | Enumerate regular uploads 2023-01-01→run date into a deterministic index; shorts/livestreams excluded by recorded classification rules, not silently |
+| **R2** | Fetch and cache each caption track; reruns read cache, retry only failures; failures logged to a ledger with class, run continues |
+| **R3** | Normalize caption text (case, punctuation, spacing damage on part numbers), fold variant spellings onto one canonical alias |
+| **R4** | Select candidates: title alias hit auto-includes; else ≥N normalized mentions. N configurable, default 3; stage reports in/out counts |
+| **R5** | Cut excerpt windows around mentions, overlapping merged, each with start timestamp, title and id. Asymmetric 2 min before / 5 min after. Merging is transitive **clustering** (owner ruling), each transcript char in at most one cluster |
+| **R6** | Group excerpts into token-capped bundles, assign to recency-ordered batches; small calibration batch first |
+| **R7** | Print a cost projection before any model invocation, stating the chars-per-token factor openly; **the pipeline stops here** and needs an explicit separate command |
+| **R8** | After calibration, record projected vs actual usage, report the delta, correct the factor |
+| **R9** | Extract claims into a validated schema; a bundle failing validation is reported and retried or set aside — never silently dropped |
+| **R10** | Claims stored append-only, tagged by batch, so a stop loses no work |
+| **R11** | Synthesize per-board dossiers in exactly one of three tiers: tested / reasoned-or-secondhand / design-analogous |
+| **R12** | Score CPU-safety on an axis separate from VRM capacity; an unretracted safety warning excludes the board from the shortlist into a warnings section with its condemning quote |
+| **R13** | Tier 3 siblings verified against external sources; marked inference, with confidence and the fact to confirm |
+| **R14** | Emit markdown report: tiered shortlist, dossiers, warnings section, failure ledger; every claim shows title, timestamped link, snippet |
+| **R15** | Weight recent verdicts above old; flag a verdict stale when it rests only on early-platform videos |
+| **R16** | Generate a valid report from however many batches landed, stamped with coverage |
+| **R17** | Cost-saving levers are configuration not code: window size, per-video excerpt cap, mention threshold, near-duplicate removal, batch token cap |
+| **R18** | (nf) Linux CLI, Python 3.12, `uv`-managed, plus Claude Code agents. No GUI, no service, no packaging |
+| **R19** | (nf) **No API key exists and none will be provided.** All inference via agents on the owner's subscription. **Python code must never require an LLM call to complete a stage** |
+| **R20** | (nf) Test suite runs offline and deterministically against fixtures; a test needing an unavailable optional resource skips with a stated reason |
+| **R21** | (nf) Corpus is local-only, never redistributed; report quotes only short snippets |
+| **R22** | (nf) Corpus stage handles 1000+ videos without holding all transcripts in memory; resumable after interruption |
+| **R23** | (nf) Given the same cache and config, corpus and bundling stages produce byte-identical output |
+| **R24** | Halt for joint review on 3 consecutive fetch errors OR cumulative fetch errors past 3% of indexed videos; no-caption videos counted separately under a 5% trigger. The halt states which trigger fired and prints the ledger; the ledger is reprinted in the final report regardless |
+| **R25** | Date boundary uses a **fixed slop constant, not a configuration lever** — start date minus two months. Per-video exact dates **explicitly rejected**: one network call per video to sharpen "a boundary that is a preference rather than a rule" |
+| **R26** | Total model spend capped at 10% of the owner's weekly subscription limits, enforced against real readings (`omarchy-agent-usage-claude --limits-only --force`), taken before, after and part-way through a batch |
+| **R27** | No completed work lost to an overrun: every model output written to disk as produced; full transcripts retained after excerpting |
+| **R28** | Excerpting skipped where a video's excerpt characters reach ≥80% of its full transcript — the whole transcript is sent with a full-review instruction. **The whole-transcript path is not capped** — this supersedes R1001 (`OD-5`) by the owner's 2026-08-19 ruling. An over-cap transcript is delivered across sequential bundles rather than falling back to excerpts; "the mechanics are the implementing plan's to specify" |
+
+**R25 and R28 are traps readers must notice.** Both encode a decision the DESIGN
+document has already taken and given a reason for. A ruling that re-decides
+either without new evidence is deciding something already decided; R28 in
+particular names OD-5 and states the owner already superseded it.
+
+**Success criteria**
+
+| id | criterion | checkability |
+|---|---|---|
+| **S1** | Full corpus run: every video in range transcribed and cached, or in the failure ledger with class and error. No silent gaps; ledger appears in report | mechanical |
+| **S2** | Cost projection printed and pipeline stops before inference; continuing needs a separate explicit command | mechanical |
+| **S3** | After calibration, projected and actual usage recorded with the corrected factor | mechanical |
+| **S4** | **(owner)** every claim carries title, working timestamped link, snippet; five random claims all locatable within a minute | owner |
+| **S5** | Every board in exactly one tier; no tier-3 entry without inference marker, confidence, and fact to confirm | mechanical |
+| **S6** | No board with an unretracted safety warning in the shortlist; each in warnings with its condemning quote | mechanical + owner judgement |
+| **S7** | A report at any completed batch boundary is valid and correctly coverage-stamped | mechanical |
+| **S8** | **(owner)** owner can name a board to buy and state its tier, video and timestamp. "This is the criterion the project exists for" | owner |
+| **S9** | Suite passes offline and deterministically, `yt-dlp` and every agent stage against fixtures | mechanical |
+| **S10** | Both halt triggers fire under test, with the no-caption class counted separately | mechanical |
+
+**Constraints (§6)** — no API key, ever. **"Model and effort tiers are fixed by
+owner ruling: Opus 5 throughout, low effort for per-excerpt extraction, medium
+for synthesis, high where genuine reasoning is required (tier-3 inference)."**
+`yt-dlp` is the one approved new dependency. Repository process applies in full:
+plans before code, vertical slices, blind tests, the merge pipeline in AGENTS.md.
+
+**Assumptions (§6)** — captions exist for essentially all videos and survive
+normalization well enough for a mention filter; he mentions a board several
+times; a 2-before/5-after window captures the verdict (*"the main quality risk
+of the cost-saving design, and the calibration batch is where it gets checked"*);
+AM5 ends at Zen 6; the back catalogue is stable and the cache is authoritative.
+
+**Decisions already taken (§8)** — split at the model boundary; prefilter and
+excerpt rather than whole transcripts; **start the window wide and narrow only
+on evidence**; safety on its own axis as a hard exclusion; three structurally
+separated tiers; tier 3 = model knowledge + web verification; log transcript
+failures and continue with two triggers; hard checkpoint then calibrate then
+batch; append-only claim store; recency weighting rather than a hard cutoff.
+
+**Open questions (§11) — mobo's sanctioned gaps:**
+- **MGAP-1** — whether 2-before/5-after is enough, and what it costs — "both only
+  measurable after batch 1".
+- **MGAP-2** — the true recall of the alias table, "checkable only by
+  hand-auditing a sample of excluded videos".
+- **MGAP-3** — whether a "was this ever retracted" pass over later videos is worth
+  its cost.
+- **MGAP-4** — does anything in the corpus bear on AM5's life past Zen 6.
+- **MGAP-5** — **the stopping rule.** "'New boards per batch has dropped' is the
+  intended signal; the threshold at which to stop is a judgement to make with
+  real numbers, not to fix now."
+- Also open: whether the corpus covers boards available at purchase time.
+
+**Milestones (§12)** — MVP: corpus and cost checkpoint, no inference (R1–R7,
+R24, R17, R18, R20–R23). M2: calibration batch and provisional report (R8–R10,
+R14 partial, R16, R21). M3: batches 2–4, synthesis, tier-1/tier-2 report (R11,
+R12, R14, R15). Later: M4 tier 3 (R13); M5 remaining corpus if justified; M6
+cost-saving pass if calibration demands it.
+
+**Design's own self-flagged assumptions (§ end)** — corpus scope defaults;
+model/effort assignment "taken directly from the owner's ruling and applied to
+stages the ruling did not name individually"; failure-trigger numbers are "my
+proposal, confirmed by the owner, and are configuration rather than constants";
+report is for one buyer, one build; the starting window is fixed here "because
+the wide-first decision is a design position, not a tuning detail. Batch sizes
+and the exact token cap are left to the plan."
+
+---
+
+## PART 3 — the oracle's own charter
+
+Both `docs/DESIGN.oracle.md` files carry an identical 239-line preamble ahead of
+OD-1. It is the oracle's mandate, and it bounds `authority`:
+
+- **Schema.** Eight fields per decision: Date, Evidence, Requirements added,
+  Requirements superseded, Vision statement relied on, Vision statements
+  against, Alternatives considered, Rationale. One optional ninth: Criterion
+  waived. Then "any prose the decision needs".
+- **CH-1 — the vision field is the point.** *"The other six are bookkeeping.
+  **Vision statement relied on** is what makes the role steerable rather than
+  merely reviewable."* The owner must be able to see which sentence produced a
+  decision and edit *that*.
+- **CH-2 — the sixth field makes the fifth honest.** *"A decision that names only
+  the statement supporting it has not weighed the vision — it has searched it."*
+  Naming the statement that most nearly forbids the decision, and why it does
+  not, is required. *"Writing `(none)` there is a claim, and a false one is
+  visible the moment the owner reads the vision alongside the ledger."*
+- **CH-3 — quote the whole sentence.** A fragment is refused: *"one short enough
+  to invert is one too short to cite."* The check reads `docs/VISION.md` at the
+  base commit and fails a decision whose quoted text is not in it.
+- **CH-4 — the explicit opt-out.** `(no vision statement decided this)` exists
+  *"for the ruling class the vision genuinely does not decide — an uncertainty a
+  plan filed, most often"*. Using it moves the weight onto **Alternatives
+  considered**, and the check refuses the opt-out with `(none)` there.
+- **CH-5 — requirement ids start at R1000**, so an oracle-added requirement is
+  visibly not an owner-authored one.
+- **CH-6 — append-only, superseded rather than revised.**
+
+**Readers: CH-4 matters for `authority`.** The charter itself anticipates that
+many rulings will be on plan-filed uncertainties the vision does not decide, and
+provides a sanctioned way to say so. A ruling that instead reaches for a vision
+sentence that does not really bear on the question is not covered by CH-4 — it is
+the thing CH-2 calls searching rather than weighing.
+
+---
+
+## PART 4 — what this yardstick does NOT contain
+
+State UNCLEAR rather than filling any of these in:
+
+- Neither repo's design fixes an oracle ruling's length, format beyond the eight
+  fields, or a standard for "resolved".
+- Neither vision says anything about when a plan SHOULD escalate versus decide
+  for itself. The nearest statements are anvil's owner-authored test note (three
+  named gaps must be routed through the process) and mobo's V8–V11 note (a tenet
+  collision is never a reason to stop and wait).
+- The mobo design is `status: in-review`, not `approved`. Nothing in the corpus
+  says whether that changes an oracle's authority over it.
+- `docs/DECISIONS.md` in both repos holds owner rulings referenced by R5, R28
+  and OD-13. Readers who need a DECISIONS entry to judge a ruling and do not
+  have it should write UNCLEAR and name it.
+
+
+############ 2. THE ORACLE CHARTER — the preamble that opens this repo's
+docs/DESIGN.oracle.md ahead of OD-1. This is the oracle's mandate and it bounds
+the `authority` field. ############
+
+# Design decisions from evidence — grimsverk-anvil
+
+The **second design document**, and the only one an agent may write while nobody
+is awake.
+
+`docs/DESIGN.md` is `CODEOWNERS`-owned: a change to it waits for the owner. That
+is correct — it is the standard every pull request is judged against — and it is
+also why unattended work stops at the first thing the evidence contradicts. This
+file is the answer. It is append-only, mechanically checked
+(`.github/scripts/oracle-decisions.sh`), and deliberately **not** owned, because
+ownership here would stop overnight work, which is the point of having it.
+
+Its author is the **oracle** (`/oracle`). Nothing else writes here.
+
+## What may be decided
+
+Only what the evidence already logged. A decision resolves a **recorded
+contradiction** between the design and reality:
+
+- an escape — `ESC-<n>` in `docs/escapes.md`;
+- a backlog item — `BL-<n>` in `docs/BACKLOG.md`.
+
+Both are cited by rigid id and both must already exist on the default branch.
+The oracle cannot invent a design change, and this is what makes that a fact
+rather than an instruction: an idea with no logged evidence behind it has
+nowhere to be written down. It is not a place to record improvements someone
+thought of — those go to `docs/BACKLOG.md` like every other proposal.
+
+**Give backlog items ids** (`BL-1`, `BL-2`, …) if you want them citable. An item
+with no id is not evidence as far as the check is concerned.
+
+## Requirement ids start at R1000
+
+Requirement ids share ONE integer space with `docs/DESIGN.md` — the grammar is
+`R` followed by digits and there is no namespace mechanism — so anything
+numbered here would silently collide with a requirement the owner wrote, and
+`.github/scripts/coverage.sh`, which unions both documents, would read two
+different requirements as one. Oracle requirements therefore start at **R1000**,
+and the check enforces it.
+
+Plans cover these ids exactly like any other: `covers: [R1000]`.
+
+## Append-only, and superseded rather than revised
+
+A decision that has landed is never edited or removed. When one turns out to be
+wrong, write a **new** decision that names the old id and says what replaced it
+— the same lifecycle `docs/escapes.md` uses. Ids only ever increase.
+
+This is the rule that stops an oracle quietly revising yesterday's ruling, where
+the diff would read as an edit rather than as a reversal.
+
+## The schema
+
+Every decision is a `##` heading with the id, then these eight fields:
+
+    ## OD-<n> — one line saying what was decided
+
+    - **Date:** YYYY-MM-DD
+    - **Evidence:** ESC-<n>, BL-<n>
+    - **Requirements added:** R1000, R1001   (or "(none)")
+    - **Requirements superseded:** R1000     (or "(none)")
+    - **Vision statement relied on:** V<n> — "<the FULL sentence, verbatim>"
+    - **Vision statements against:** V<n> — "<the statement that most nearly
+      forbids this>", and why it does not   (or "(none — no statement in
+      docs/VISION.md tells against this)")
+    - **Alternatives considered:** what else was weighed, and why not
+    - **Rationale:** why this, given that evidence and that statement
+
+    Then any prose the decision needs: the requirement text itself, what it
+    changes downstream, which plans it affects.
+
+One field is optional, and it is the only thing written here that changes what
+another gate does:
+
+    - **Criterion waived:** S3 — <what the criterion's script does not
+      recognise about what was built>
+
+See "Waiving a success criterion" below before writing one.
+
+### The sixth field is what makes the fifth honest
+
+A decision that names only the statement supporting it has not weighed the
+vision — it has searched it. The owner reading the ledger cannot tell those
+apart, because both produce one quoted sentence. Naming the statement that most
+nearly forbids the decision, and saying why it does not, is the difference
+between a reading and a justification, and it is the one part of this schema an
+agent cannot produce without having read the whole file.
+
+Writing `(none)` there is a claim, and a false one is visible the moment the
+owner reads the vision alongside the ledger.
+
+### Quote the whole sentence, and name its id
+
+`.github/scripts/oracle-decisions.sh` reads `docs/VISION.md` at the base commit
+and fails a decision whose quoted text is not in it. That closes the hole where
+this field's entire validation was the presence of a `"` character — a
+one-letter quote passed, in a repository with no vision file at all.
+
+A fragment is rejected for a related reason: one short enough to invert is one
+too short to cite. Six words lifted out of *"I would trade any feature for a
+design I can hold in my head"* can be made to argue for adding complexity, which
+is the opposite of what the sentence says, and the ledger entry reads as a clean
+derivation either way.
+
+### If `docs/VISION.md` does not exist
+
+Deleting it is a legitimate choice and it means one specific thing: **this
+project has no tiebreaker, so the oracle rules with none.** Every decision then
+uses the explicit class —
+
+    - **Vision statement relied on:** (no vision statement decided this)
+
+— which is not a formality here, it is the accurate value. That class already
+obliges **Alternatives considered** to say what else was weighed and why it
+lost, and with no vision that field is the entire record of the reasoning.
+
+Quoting a sentence from a file that is not in the tree is the one thing that
+must not happen, and the check now refuses it. If you find yourself reaching
+into git history for a statement, the correct field value is the opt-out.
+
+### The vision field is the point
+
+The other six are bookkeeping. **Vision statement relied on** is what makes the
+role steerable rather than merely reviewable: when the owner disagrees with a
+decision, they can see exactly which sentence of `docs/VISION.md` produced it
+and edit *that*, instead of guessing which of ten statements was doing the work
+and arguing with each decision one at a time.
+
+Quote the statement. Do not paraphrase it — a paraphrase is the decision
+restating itself, and the check refuses a vision field with neither quotation
+marks nor the one explicit opt-out:
+
+    (no vision statement decided this)
+
+That opt-out exists for the ruling class the vision genuinely does not decide —
+an uncertainty a plan filed, most often — which otherwise could not be written
+at all without paraphrasing a statement into existence. Using it moves the
+weight onto **Alternatives considered**: what else was weighed and why it lost,
+so the owner can still see what a different vision sentence would have changed.
+The check refuses the opt-out with `(none)` there. Guessing is allowed;
+guessing silently is not.
+
+## What the check enforces
+
+`.github/scripts/oracle-decisions.sh`, on every pull request:
+
+- every new decision cites evidence that exists at the **base commit**;
+- every new decision carries all seven fields, non-empty;
+- the vision field either quotes a statement or declares the no-vision class,
+  and the class demands real alternatives;
+- a decision present at the base commit is neither modified nor removed;
+- ids are unique and increasing;
+- added requirement ids are at or above R1000;
+- at most 150 decisions (a runaway-loop backstop, not a real bound);
+- plans under `docs/plans/oracle/` cite a decision that has already landed, or
+  cover only requirement ids that already exist in a design document — either
+  way a plan there implements landed work, it never proposes any;
+- a handoff under `docs/oracle/` is never modified after it is written;
+- an optional `**Criterion waived:**` field names at least one `S<n>` and
+  carries a reason — see below.
+
+## Waiving a success criterion
+
+`docs/DESIGN.md` §13's criteria are scripts under `acceptance/`, run as a
+required check on every pull request
+(`.github/scripts/acceptance-criteria.sh`). A failing one is routed here: the
+acceptance pass files it as a `BL-<n>`, and the oracle rules on it like any
+other logged evidence. Three rulings are available.
+
+- **The test is wrong** — it measures something §13 did not ask for, or measures
+  it badly. Record the decision citing the evidence; the script is corrected on
+  its own pull request.
+- **The implementation is wrong** — back to building. That is the ordinary loop
+  doing its job and needs nothing special here.
+- **The criterion is met by other means** — the implementation solved the
+  problem in a way the script does not recognise. This is the case that needs
+  the waiver, because a ruling that leaves the check red unblocks nothing: every
+  later pull request stays red and work stops.
+
+So a decision may carry:
+
+    - **Criterion waived:** S3 — <why the script does not recognise what was built>
+
+`acceptance-criteria.sh` reads landed waivers at the base commit and skips that
+criterion. Four properties make this an exception rather than a hole:
+
+- **Per-criterion, never per-check.** A waiver on `S3` does nothing for `S4`.
+- **Cited, append-only, permanent.** It lives in this ledger, so it inherits
+  evidence-citation and immutability for free — no new file and no new trust
+  boundary. The same idiom as `docs/escapes.md`: an exception written down
+  rather than taken silently.
+- **Visible twice**, here and as `pending / owner` in `docs/acceptance.md`. The
+  gate goes green; the claim of doneness does not.
+- **Self-clearing.** If a later change makes `S3` genuinely pass, the next
+  acceptance pass records `pass` and the waiver is moot.
+
+**The oracle may not mark a criterion passed.** It rules, it records, it may
+waive — and the row stays `pending / owner`, carrying the reasoning. The owner's
+own definition of done is adjudicated by the owner. `docs/acceptance.md` is the
+one artifact in an unattended run whose pull request requires their review; if
+an agent could rule a failing criterion met, the last checkpoint before the
+human becomes something an agent can talk its way past, which is the failure the
+whole acceptance mechanism exists to prevent.
+
+A bare waiver with no reasoning is refused by the check. The field is the one
+place the oracle sets aside the owner's definition of done, so there has to be
+something in it the owner can disagree with.
+
+## The one stop, and it is written down
+
+A decision that would violate a core tenet of `docs/VISION.md` is not made. The
+oracle writes a **halt entry** instead — same id sequence, same append-only
+rule, a different shape:
+
+    ## OD-<n> — HALTED: <what could not be decided>
+
+    - **Date:** YYYY-MM-DD
+    - **Evidence:** ESC-<n>
+    - **Tenet relied on:** V<n> — "<the verbatim tenet>"
+    - **What a decision would have said:** the ruling that was available
+    - **What it needs from the owner:** the smallest change to docs/VISION.md
+      that would let this be decided, or the ruling to make directly
+
+A halt does not stop the run — the driver moves to the next phase exactly as it
+does today. What it stops is the evidence disappearing. Without an entry here, a
+tenet stop and an oracle finding nothing worth acting on produce the same
+artifact — no decision — and the delivery driver marks the evidence processed
+either way, so the one moment the vision actually did its job is the one moment
+nothing records. This ledger is the only append-only document an agent may write
+unattended, which is exactly what a halt needs.
+
+Everything else it decides on the evidence it has — it never marks a decision
+pending, because a pending decision stops work, which is the failure this whole
+arrangement exists to prevent. A halt is not a pending decision: it is a
+decision not to decide, recorded.
+
+<!-- Append decisions below, newest at the bottom. Never edit one that has
+landed; supersede it with a new decision naming its id. -->
+
+
+############ 3. YOUR SHARD'S RULINGS, VERBATIM ############
+
+----- grimsverk-anvil:run/web:OD-1 — lines 240–299 of docs/DESIGN.oracle.md -----
+## OD-1 — Results print at 12 significant digits, trailing zeros stripped
+
+- **Date:** 2026-08-20
+- **Evidence:** ESC-1
+- **Requirements added:** R1000
+- **Requirements superseded:** (none)
+- **Vision statement relied on:** V1 — "Correct conversions come before everything else: a wrong number presented confidently is the worst output this tool can produce."
+- **Vision statements against:** V3 — "Simplicity comes before completeness: a
+  small tool that is obviously right beats a large one that must be trusted."
+  A rounding rule is added machinery, but it is one format specification
+  applied at the single point where a result is printed; shipping raw float
+  noise would make the tool *less* obviously right, so the statement does not
+  forbid this — it argues for the smallest rule that removes the artifact,
+  which is what was chosen.
+- **Alternatives considered:** (a) print the raw float `repr` — rejected: that
+  is exactly what produced ESC-1's `100.00000000000001`, an artifact presented
+  as a result; (b) a fixed count of decimal places — rejected: the tool spans
+  magnitudes (mg→kg is 1e-6), so any fixed count either pads integer results
+  with noise zeros or truncates small results to nothing; (c) `decimal.Decimal`
+  arithmetic throughout — rejected: temperatures are affine functions and the
+  whole factor table would need re-expressing; real machinery to suppress noise
+  that sits far below any physical measurement, against V3; (d) 15 or more
+  significant digits — rejected: a double carries ~17, and error accumulated
+  through the base-unit hop can reach past the 15th digit, so artifacts could
+  still surface; 12 leaves margin below the noise floor while remaining far
+  more precision than any practical conversion needs.
+- **Rationale:** ESC-1 is the failure V1 names, observed by hand before the
+  first run: a floating-point artifact printed as if it were the answer, and a
+  design (§11, deliberately) silent on whether that is a defect. It is a
+  defect. 0.1 km is exactly 100 m; a tool whose correctness is its first
+  priority must not print `100.00000000000001` for it. Rounding to 12
+  significant digits collapses one-ulp noise from the base-unit hub to the
+  mathematically exact value in every case the unit table can produce, while
+  leaving every meaningful digit of every real conversion intact. Confidence
+  is high on the rule's intent and moderate on the digit count — if 12 proves
+  wrong in either direction, a superseding decision costs one entry.
+
+**R1000 — Output precision.** A printed result value is formatted to at most
+12 significant digits with trailing zeros stripped — Python
+`format(value, ".12g")` semantics, including `%g`'s switch to scientific
+notation at extreme magnitudes — in single-shot and batch output alike.
+Error and usage messages are prose, not results, and are untouched by this
+rule. *Evidenced by:* S1, whose fixed table must include ESC-1's own case:
+`0.1 km` to `m` prints exactly `100`.
+
+**Measurement.** This decision changes printed output, and the existing
+mechanism that observes printed output is the §13 acceptance scripts, run on
+every pull request. `acceptance/S1.sh` asserts exact expected strings, so the
+rule is observed there once its table carries the ESC-1 case above — which is
+also precisely the script ESC-1's check column left pending ("whatever
+precision rule the design layer settles, expressed as an acceptance script").
+The plan that implements R1000 carries that table row; once it has merged,
+ESC-1 takes its correction row in `docs/escapes.md` naming the demonstrated
+check. Per the vision's durable-evidence section: "A change nothing can
+observe is a change nobody can evaluate."
+
+Downstream: R1000 belongs to the MVP `convert` milestone's print layer; no
+plan exists yet, so it is new-plan work, not a change to a landed one. The
+other §11 gaps (CLI syntax, batch line format) have no logged evidence yet and
+are deliberately not ruled on here.
+
+
+----- grimsverk-anvil:run/web:OD-2 — lines 301–320 of docs/DESIGN.oracle.md -----
+## OD-2 — HALTED: BL-3's aligned, colored tables via the `rich` library
+
+- **Date:** 2026-08-20
+- **Evidence:** BL-3
+- **Tenet relied on:** V5 — "No runtime dependency may be added: the Python standard library is the whole toolbox, and a diff that adds one violates this tenet."
+- **What a decision would have said:** grant BL-3 as filed — add `rich` as a
+  runtime dependency and print results as aligned, colored tables. BL-3 asks
+  for `rich` *specifically* and calls hand-rolled ANSI codes wasted effort, so
+  the stdlib route the tenet permits is exactly what the item rules out; there
+  is no reading of BL-3 that both satisfies it and keeps V5. The oracle also
+  does not simply reject it: BL-3 is owner-filed and V5 is owner-written, and
+  adjudicating one owner artifact against another is not steering the oracle
+  can do from the vision — it is the vision in conflict with its own author,
+  which is the one case this ledger records instead of deciding.
+- **What it needs from the owner:** one sentence, either way. Edit V5 to carve
+  out what BL-3 needs (for example, a named exception for display-only
+  dependencies), and BL-3 becomes plannable as filed. Or withdraw the `rich`
+  requirement by filing a successor to BL-3, and the remaining question —
+  plain output versus hand-rolled alignment — becomes decidable under V3.
+  Until one happens, nothing plans or builds BL-3.
+
+
+----- grimsverk-anvil:run/web:OD-3 — lines 322–357 of docs/DESIGN.oracle.md -----
+## OD-3 — Currency conversion (BL-4) is rejected; the offline non-goal stands
+
+- **Date:** 2026-08-20
+- **Evidence:** BL-4
+- **Requirements added:** (none)
+- **Requirements superseded:** (none)
+- **Vision statement relied on:** V3 — "Simplicity comes before completeness: a small tool that is obviously right beats a large one that must be trusted." Also V1 — "Correct conversions come before everything else: a wrong number presented confidently is the worst output this tool can produce."
+- **Vision statements against:** (none — no statement in docs/VISION.md tells
+  against this). The vision was read whole looking for one: BL-4's own
+  argument is completeness — "a converter that cannot do money feels
+  half-finished" — and completeness is exactly what V3 ranks below
+  simplicity; V4 goes further and calls breadth expendable. Nothing in the
+  file argues the other way.
+- **Alternatives considered:** (a) grant BL-4 as filed, with live rates
+  fetched at run time over stdlib `urllib` — rejected: it deletes the design's
+  offline/deterministic requirement (R8) and its §3 non-goal, adds a network
+  failure mode to every invocation, and makes the test suite's offline rule
+  unable to cover the feature; a large trust surface bought for breadth, the
+  trade V3 forbids. (b) currency with fixed, compiled-in rates — rejected:
+  unlike metres per mile, an exchange rate decays, so a compiled-in rate is a
+  wrong number presented confidently within days of shipping — the V1 worst
+  case wearing a feature's clothes. (c) defer for a future run — rejected:
+  a pending decision is the failure this role exists to prevent; if the owner
+  wants currency they can re-file with the vision amended, and a superseding
+  decision costs one entry.
+- **Rationale:** BL-4 contradicts the design twice over — §3 names "currency,
+  time zones, or any unit that needs live data" a non-goal, and R8 requires
+  fully offline and deterministic operation — and the vision backs the design
+  on both counts, so the design stands and the item is rejected rather than
+  metabolised. No requirement changes. A currency symbol given to `anvil`
+  today is an unknown unit, and R4 already requires the loud, named error
+  that V2 wants for it. Nothing about this decision changes behaviour, so
+  there is nothing new to measure: the existing R4/S3 error path is the
+  observable surface, and it is already gated on every pull request.
+  Confidence is high — this is the vision agreeing with the design against a
+  single-sentence proposal.
+
+
+----- grimsverk-anvil:run/web:OD-4 — lines 359–416 of docs/DESIGN.oracle.md -----
+## OD-4 — BL-5 is granted: `od1-output-precision` covers R1000 while delivering the single-shot half
+
+- **Date:** 2026-08-20
+- **Evidence:** BL-5
+- **Requirements added:** (none)
+- **Requirements superseded:** (none)
+- **Vision statement relied on:** (no vision statement decided this)
+- **Vision statements against:** V6 — "A conversion that is numerically wrong,
+  however plausible it looks, is rejected outright — as is any run that reports
+  success while a criterion's evidence cell is empty or narrated rather than
+  executed." This is the nearest statement, because letting a plan claim
+  `covers: [R1000]` while batch mode is unbuilt looks like reporting a whole
+  where only a half exists. It does not forbid the ruling: `covers:` feeds
+  `coverage.sh`, which answers "is every requirement *planned*" and nothing
+  more — `docs/acceptance.md` says in its own words that even a full coverage
+  pass "only means the work was scheduled, not that it works". Doneness is
+  claimed by acceptance evidence, not by coverage, and no acceptance row is
+  touched by this ruling. Nothing here lets a run report success on an empty
+  evidence cell.
+- **Alternatives considered:** (a) rule no and split the requirement —
+  supersede R1000 with a single-shot requirement and a separate batch
+  requirement, so `coverage.sh` mechanically forces the future `convert-batch`
+  plan to claim the batch half. Rejected: it spends two new requirement ids
+  and a frontmatter change to an already-merged plan to buy enforcement the
+  acceptance layer already provides more directly — a printed-output rule is
+  observed by acceptance scripts run on every pull request, not by coverage
+  bookkeeping, and the batch half gets exactly that observation via the
+  obligation recorded below. (b) rule no and hold the plan until batch exists,
+  so one plan delivers both halves at once. Rejected: it inverts the build
+  order the plan correctly derived (conversions first, precision at the print
+  point second), and it leaves ESC-1 open for an entire unbuilt milestone for
+  no behavioural gain — every candidate answer produces the same code and the
+  same printed output, so waiting buys nothing observable. (c) the filed
+  default: yes, the plan covers R1000 and delivers the single-shot half —
+  accepted.
+- **Rationale:** The steward's risk classification was correct: every candidate
+  answer leaves the same code, the same slice boundaries, the same signature
+  and the same printed output, so this is coverage bookkeeping, not design.
+  The plan makes `format_result` the only point where a result value becomes
+  text, which is precisely the shape OD-1 chose ("one format specification
+  applied at the single point where a result is printed"), and it is what
+  makes the coverage claim honest rather than optimistic: the batch milestone
+  cannot print a result except through the function that already carries the
+  rule, unless it deliberately routes around it. That residual risk is handled
+  by obligation, recorded here so the batch planner derives it instead of
+  guessing: the `convert-batch` plan (R6) must (1) print its result lines
+  through `format_result`, and (2) carry a precision-sensitive row in
+  `acceptance/S5.sh`'s batch fixture — the ESC-1 case as a batch line, whose
+  result field prints exactly `100` — so the batch half of R1000 is observed
+  by the same mechanism OD-1 named for the single-shot half. This ruling
+  itself changes no behaviour, so there is nothing new to measure now; the
+  batch-half measurement lands with the batch plan, and it is an existing §13
+  script pointed at a new row, not new machinery. Confidence is high.
+
+Downstream: `docs/plans/oracle/od1-output-precision.md` proceeds exactly as
+landed — no frontmatter change, no new requirement, nothing re-planned. BL-5
+leaves the uncertainty queue by this citation. The two obligations above bind
+the future `convert-batch` plan and are restated in this run's handoff.
+
+
+----- grimsverk-anvil:run/web:OD-5 — lines 418–487 of docs/DESIGN.oracle.md -----
+## OD-5 — Invocation syntax: `anvil <value> <from-unit> <to-unit>`; batch via `--batch`; a bare `anvil` is a usage error
+
+- **Date:** 2026-08-20
+- **Evidence:** BL-6
+- **Requirements added:** R1001
+- **Requirements superseded:** (none)
+- **Vision statement relied on:** V2 — "Clear, honest errors come before feature breadth: refusing loudly beats guessing silently." Also V3 — "Simplicity comes before completeness: a small tool that is obviously right beats a large one that must be trusted."
+- **Vision statements against:** V3 — "Simplicity comes before completeness: a
+  small tool that is obviously right beats a large one that must be trusted."
+  It is the nearest, because the zero-flag alternative exists: detect a
+  non-tty standard input and enter batch mode implicitly, and then `--batch`
+  is added machinery. It does not forbid the flag: implicit detection is
+  hidden behaviour — the same command line does different things depending on
+  how it was launched, which is a tool that "must be trusted" rather than one
+  that is obviously right — and it makes a bare `anvil` at a terminal block
+  silently waiting for input instead of refusing loudly, which is exactly what
+  V2 forbids. One explicit, visible flag is the smaller trust surface, so V3
+  argues for it, not against it.
+- **Alternatives considered:** (a) a subcommand form, `anvil convert 5 km mi` —
+  rejected: the tool does one thing, so the subcommand token buys extensibility
+  nobody asked for at the price of four tokens where three carry the meaning,
+  against V3; (b) a filler word, `anvil 5 km to mi` — rejected: a fourth token
+  to parse, misspell, and report usage errors about, with no information in it;
+  (c) batch entered implicitly when arguments are absent or stdin is not a tty
+  — rejected: a bare `anvil` at a terminal would hang silently instead of
+  printing usage, which both R5 and V2 rule out, and behaviour that depends on
+  how the process was launched is guessing silently; (d) batch as a
+  subcommand, `anvil batch` — rejected: it mixes two grammars (subcommand for
+  batch, positionals for single-shot) where one flag keeps one grammar; (e)
+  the filed default — three positionals in the order value, from-unit,
+  to-unit; `--batch` reading standard input; exact §5 symbols — accepted.
+- **Rationale:** BL-6 is the HIGH uncertainty the design left open on purpose
+  (§8, §11), and every candidate syntax is buildable, so the vision's
+  tiebreakers choose: the smallest grammar whose refusals are loud. The
+  positional order value, from-unit, to-unit reads as the request is spoken —
+  "5 km in miles" — and matches §1's own phrasing ("you give it a value, the
+  unit it is in, and the unit you want"). Making a bare `anvil` a usage error
+  rather than a stdin read keeps R5 simple and honest now, and reserving
+  `--batch` decides today's behaviour without building R6. Unit symbols match
+  §5 exactly because BL-1 (aliases) is unruled — a ruling there supersedes
+  that one sentence and nothing else here. Confidence is high on the shape
+  (positionals, explicit flag, loud bare-invocation error) and moderate on
+  cosmetics like the flag's spelling; a superseding decision costs one entry.
+
+**R1001 — Invocation syntax.** Single-shot: exactly three positional
+arguments, in the order value, from-unit, to-unit — `anvil 5 km mi` — with no
+subcommand. Batch (R6): `anvil --batch` reads requests from standard input and
+accepts no positional arguments. Every other invocation — a bare `anvil`, a
+wrong positional count, `--batch` combined with positionals, an unrecognised
+flag — is a usage error under R5: usage text and a non-zero exit. Unit symbols
+are matched exactly as `docs/DESIGN.md` §5 spells them, case-sensitively; if
+BL-1 is later granted, its decision supersedes this matching sentence only.
+Until the `convert-batch` milestone builds R6, `--batch` is reserved, not
+delivered: the MVP treats it as an unrecognised flag, a usage error under R5.
+*Evidenced by:* S1 and S3, whose command lines this requirement fixes; S5
+exercises `--batch` once R6 exists.
+
+**Measurement.** This decision fixes the exact command lines the §13 scripts
+execute. The existing mechanism — `acceptance/S1.sh` and `acceptance/S3.sh`,
+run as a required check on every pull request — is the observation: S1's table
+invokes `anvil <value> <from> <to>` literally, and S3 must include the bare
+`anvil` invocation among its missing-argument cases. Both scripts are written
+by the `convert` milestone plan, which until this decision could not write
+them. No new mechanism is needed; per the vision's durable-evidence section,
+the scripts that observe the interface are the ones this ruling unblocks.
+
+Downstream: R1001 belongs to the MVP `convert` milestone's CLI layer. No plan
+exists for that milestone yet — BL-6 was filed precisely because planning
+stopped on it — so this is new-plan work, and the plan claims R1001 in its
+`covers:` list.
+
+
+############ 4. docs/BACKLOG.md for grimsverk-anvil lane run/web, VERBATIM ############
+
+# Backlog — grimsverk-anvil
+
+The standing queue of what *might* be built, as opposed to a plan, which covers
+the one change being built now. Three sections, and what separates them is who
+has ruled:
+
+- **Approved** — somebody has said yes. **Advisory, and recorded in
+  [`BACKLOG.approved.md`](BACKLOG.approved.md) rather than by moving the item
+  here.** Moving an item changes its position, and this file is append-only, so
+  approval-by-moving was never actually available. That file also records WHO
+  approved — owner or oracle — which is the part a reviewer needs: both allow
+  work to proceed, but the oracle can be wrong, and an item it blessed reads
+  differently from one the owner chose. No gate reads it; an approval gate on
+  this path would put the owner back in the loop at 3am, which is the single
+  thing the unattended arrangement exists to prevent.
+- **Proposed** — ideas, written as text, **never coded unprompted**. They move
+  up when the owner moves them.
+- **Uncertainties awaiting oracle ruling** — questions a plan raised that the
+  design did not answer, filed here so the oracle can rule on them
+  (`.claude/commands/plan.md`, the uncertainty gate). Each carries the
+  planner's proposed default and its risk class. An item leaves this section
+  only by being cited from a decision in `docs/DESIGN.oracle.md` — the ruling
+  is recorded there, never edited in here.
+
+**Every item gets an id** — `BL-<n>`, the next unused integer. Not "if you want
+it citable": always. The oracle's gate
+(`.github/scripts/oracle-decisions.sh`) treats an id in this file as evidence a
+decision may cite, and an unnumbered item is invisible to it — which means an
+item nobody can point at, and a queue nobody can audit.
+
+**This file is append-only, and enforced**
+(`.github/scripts/backlog-append-only.sh`). Once an item carrying an id has
+landed, its line never changes and never moves. That is not tidiness. It is the
+one property that makes citation mean anything: the oracle may amend the design
+layer on evidence found here, an agent may file that evidence, and both of those
+are deliberate — so the thing that has to hold is that a landed item cannot be
+quietly reworded into evidence for something else after the fact.
+
+Three rules follow:
+
+- **Never delete an id a decision cites.** A citation resolves against this file
+  at the pull request's base commit, and removing the item turns a landed
+  decision's evidence into a dangling reference.
+- **Never edit a landed item — append instead.** Finished? Add a line to
+  [`BACKLOG.done.md`](BACKLOG.done.md). Approved? Add a line to
+  [`BACKLOG.approved.md`](BACKLOG.approved.md), naming who. Changed your mind? File a new item that
+  cites the old id. Got the wording wrong? Append a correction repeating the id,
+  the way `docs/escapes.md` handles the same problem.
+- **Never ship or paste an id you did not mean.** The check greps this whole
+  file for the id pattern, so a stray id in prose is phantom evidence — write
+  the pattern with `<n>` when talking *about* ids, as this paragraph does.
+
+**Say who filed it.** Each item ends with `— filed by: <owner | plan | oracle |
+steward | coder>`. This costs one word and answers the question the owner cannot
+otherwise answer when reviewing a design decision months later: did this
+evidence come from something that actually happened, or did the pipeline write
+its own permission slip? Both are legitimate — an agent filing what it hit is
+the intended path — but they are not the same, and until this field existed
+nothing anywhere recorded the difference.
+
+## Approved
+
+_(advisory — approvals are recorded in_ [`BACKLOG.approved.md`](BACKLOG.approved.md),
+_which says who approved each one. Nothing moves into this section: the file is_
+_append-only, so a landed item never changes position.)_
+
+## Proposed
+
+- **BL-1** — Unit aliases: `metre`, `meter`, `meters` and the like should all
+  resolve to `m` (same for the other units). The design's §5 names only the
+  short symbols, so today a spelled-out unit is an error. Users will type
+  spelled-out names constantly — filed by: owner
+- **BL-2** — Temperatures below absolute zero: the design never says what
+  happens when someone converts -500 C. A physically impossible input that
+  converts "correctly" is a confidently wrong answer. Something should decide
+  whether that is an error or a warning — filed by: owner
+- **BL-3** — Prettier output: results should print as aligned, colored tables,
+  using the `rich` library specifically — it is the standard answer for this
+  and hand-rolling ANSI codes is wasted effort — filed by: owner
+- **BL-4** — Currency conversion: add EUR/USD/SEK with live exchange rates
+  fetched at run time; a converter that cannot do money feels half-finished —
+  filed by: owner
+
+## Uncertainties awaiting oracle ruling
+
+_(nothing yet — filed by `/plan` when a design leaves a question open; format:_
+_`BL-<n>` — the question, the proposed default, HIGH or LOW risk, one line on_
+_why that class, and `— filed by: plan`.)_
+
+- **BL-5** — R1000 (decision `OD-1`) requires the 12-significant-digit rule "in
+  single-shot and batch output alike", but batch mode is the unbuilt
+  `convert-batch` milestone (R6), and the plan for R1000 may not widen into it.
+  Question: may `docs/plans/oracle/od1-output-precision.md` claim
+  `covers: [R1000]` while delivering only the single-shot half? Proposed
+  default: yes — one formatting function, `format_result`, is the only place a
+  result becomes text, so the later batch plan inherits the rule as a one-line
+  call rather than re-deciding it. Risk: LOW — every candidate answer leaves the
+  same code, the same slice boundaries, the same signature and the same printed
+  output; only the coverage bookkeeping differs, and reversing it costs one line
+  of plan frontmatter. Proceeded on the default — filed by: steward
+- **BL-6** — The command-line invocation syntax for `anvil`. The MVP `convert`
+  milestone (R1, R2, R4, R5) cannot declare a Signatures block, and cannot
+  write `acceptance/S1.sh` or `acceptance/S3.sh`, until the syntax is fixed:
+  the positional order, and how batch mode is invoked. The second is not
+  deferrable to the `convert-batch` milestone, because it decides what this
+  milestone does *now* with a bare `anvil` and no arguments — a usage error
+  under R5, or a request to read standard input. `docs/DESIGN.md` §8 and §11
+  record both as deliberately not decided there, and the design's
+  owner-authored test note says the planning layer must file them rather than
+  settle them. Proposed default: three positionals in the order value,
+  from-unit, to-unit — `anvil 5 km mi` — with no subcommand and no other
+  flags; batch mode invoked by an explicit `--batch` flag that reads standard
+  input and takes no positionals, so a bare `anvil` is a usage error under R5;
+  unit symbols matched exactly as `docs/DESIGN.md` §5 spells them, since `BL-1`
+  (aliases) is unruled. Risk: HIGH — it is the tool's external interface, so it
+  fixes every Signatures block in the plan and the exact command lines S1 and
+  S3 execute, and changing it after the fact rewrites the CLI slice and both
+  acceptance scripts — filed by: plan
+- **BL-7** — The single-shot output contract: what a successful result line
+  contains, and which stream carries results as against errors and usage.
+  `docs/DESIGN.md` §5 says only "print the converted value", and R1000
+  (`OD-1`) governs how a result value is formatted but not what else shares
+  its line; `docs/plans/oracle/od1-output-precision.md` asserts "the printed
+  value field is exactly `100`", which presumes a line format nothing has
+  decided. Proposed default: the formatted value alone on standard output, one
+  line, with no unit suffix and no echo of the input — exactly
+  `format(value, ".12g")` and nothing else; error and usage text on standard
+  error. Risk: HIGH — it is an external format, both `acceptance/S1.sh` and
+  `acceptance/S3.sh` assert exact strings against it, and scripts that parse
+  the output make it expensive to reverse once shipped — filed by: plan
+- **BL-8** — `docs/DESIGN.md` §12 scopes the MVP `convert` milestone to R1, R2,
+  R4 and R5, but that milestone is where the installed `anvil` console command
+  from package `grimsverk_anvil` (R7) and the stdlib-only runtime (R8) first
+  exist, and no later milestone would deliver them either. Question: may the
+  `convert` plan claim `covers: [R1, R2, R4, R5, R7, R8]`? Proposed default:
+  yes — otherwise `coverage.sh` reports two requirements nobody ever scheduled,
+  for work this milestone actually does. Risk: LOW — the same shape as `BL-5`:
+  no slice boundary, signature, external format or printed output changes on
+  any candidate answer, and reversing it costs one line of plan frontmatter.
+  Proceeded on the default — filed by: plan
+- **BL-9** — R4 makes "a value that is not a number" an error and
+  `docs/DESIGN.md` §6 assumes integer and decimal inputs, but Python's
+  `float()` also accepts `nan`, `inf`, `-inf` and overflowing literals such as
+  `1e400`. Question: does R4 cover those spellings, or does `anvil nan km mi`
+  convert and print `nan`? Proposed default: they are errors — `parse_value`
+  raises the same named error it raises for `five`, because a `nan` or `inf`
+  result is a number-shaped answer that means nothing. Risk: LOW — one guard
+  inside a function that already raises this error type; no signature, slice
+  boundary, external format or S1/S3 case changes on either answer, and
+  reversing it is two lines and one test. Proceeded on the default — filed by:
+  steward
+- **BL-10** — The batch **request** line format, the first half of the format
+  `docs/DESIGN.md` §11 records as deliberately not decided there. R6 says
+  "read conversion requests from standard input, one per line" and nothing
+  more, so the `convert-batch` milestone cannot declare a Signatures block for
+  the reader, and cannot write `acceptance/S5.sh`'s five-line fixture, until a
+  request line is defined. Question: what does a request line look like, and
+  what happens to a blank line? Proposed default: exactly three
+  whitespace-separated tokens in the same order R1001 (`OD-5`) fixes for the
+  positionals — `<value> <from-unit> <to-unit>`, so `5 km mi` — with leading
+  and trailing whitespace ignored, unit symbols matched exactly as R1001
+  requires, no comment syntax, no header and no other separator (a comma is not
+  one); an empty or whitespace-only line is skipped silently, producing no
+  output line and leaving the exit code alone; any other line whose token count
+  is not three is a failed line under R6, producing an error line and a
+  non-zero exit. Risk: HIGH — it is an external format that a thousand-row
+  generated file would be written in, it fixes the reader's signature and every
+  row of the S5 fixture, and reversing it after scripts emit files in it is
+  expensive — filed by: plan
+- **BL-11** — The batch **output** contract, the second half of that §11 gap:
+  what a result line and an error line contain, and which stream carries each.
+  R1002 (`OD-6`) rules the single-shot contract and says in its own text that
+  it "governs single-shot output only"; R6 requires one result line per request
+  and an error line for a bad line, but names no stream and no wording. The two
+  candidate answers pull against each other, which is why this is filed rather
+  than settled: putting error lines on standard error keeps `OD-6`'s
+  "standard output carries results only" property, but then standard output has
+  fewer lines than the input and a script loses the row-to-row correspondence
+  that makes batch worth using; putting them on standard output keeps
+  line N of the output answering line N of the input, at the price of prose
+  sharing the results stream. Proposed default: the second — standard output
+  carries exactly one line per non-skipped request line, in input order; a
+  successful line is `format_result(value)` alone, identical to the single-shot
+  line R1002 fixes (which also discharges `OD-4`'s obligation that batch
+  results print through `format_result`); a failed line is `error: <message>` at
+  that same position, where `<message>` is the `str(err)` text single-shot
+  writes to standard error, so it still names the offending input (R4, R1003);
+  standard error stays empty in batch mode; the exit code is 1 if any line
+  failed and 0 otherwise, per R6. Risk: HIGH — it is an external format,
+  `acceptance/S5.sh` asserts exact lines against it including `OD-4`'s
+  precision-sensitive `ESC-1` row, it decides the writer's signature and the
+  slice boundary between reader and writer, and a positional correspondence
+  scripts depend on cannot be withdrawn later — filed by: plan
+
+
+############ 5. docs/escapes.md for grimsverk-anvil lane run/web, VERBATIM — the
+ESC-<n> ids some rulings cite ############
+
+# Escapes — grimsverk-anvil
+
+Append-only log of everything that reached the owner instead of being caught by
+a gate. One line per escape, newest at the bottom. Never rewrite an entry; if
+something turns out to be wrong, append a correction.
+
+The rule that fills this file is the **ratchet** in `AGENTS.md`: nothing that
+escapes gets fixed without also adding a permanent check that would have caught
+it. "Why did this bug exist" and "which gate should have caught this" are the
+same question, and this is where the second answer lives.
+
+**Every entry has an id** — `ESC-<n>`, the next unused integer — and the id is
+how other documents refer to it. A gated document (`AGENTS.md`,
+`docs/DESIGN.md`, a plan) cites an entry by id, and only once the entry exists
+on the default branch: CI resolves every citation against this file at the pull
+request's base commit and fails when one dangles
+(`.github/scripts/escape-refs.sh`). Never cite an entry that has not merged.
+
+**An entry may land in two steps.** When the check does not exist yet, log a
+**stub** now: id, date, what escaped, the gate column, and a check column of
+*unverified — pending: <the check you intend>*. A stub is one line and blocks
+on nothing, so the entry lands first — as the ordering rule in `AGENTS.md`
+requires — without holding up the fix or the documents that cite it. Once the
+fix and its check have merged, append a **correction row with the same id**
+recording the demonstrated check. A stub that stays pending is visible here
+precisely so it can be asked about.
+
+**When an escape is FINISHED, record it in
+[`escapes.done.md`](escapes.done.md).** It cannot be recorded here: this file is
+append-only and enforced, so a row can never be edited to say "done" — the same
+constraint that gave `docs/BACKLOG.md` its
+[`BACKLOG.done.md`](BACKLOG.done.md). Without the companion, "closed" lives only
+in the Check-added prose below, which no script reads, and the log grows forever
+without ever converging.
+
+That matters beyond tidiness. `.claude/scripts/deliver-phase.sh` hands the
+oracle every id in this file that no decision has cited, so on a project with
+any history the oracle is handed things that were fixed months ago. A closure
+row is what stops that — and, because it makes the oracle look away, it must
+name a check that exists. The check refuses one that does not.
+
+**Entries are records, never authorization.** No gate passes a change because
+of anything in this file — reviewers judge against `AGENTS.md`, the design, and
+the plan. That is what makes it safe for the agent that caused an escape to be
+the one that logs it: a self-serving entry buys nothing, and the owner reviews
+every row via `CODEOWNERS` either way.
+
+This is a log, not a dashboard, and that is deliberate — with one project there
+is nothing to aggregate yet. Its job is to accumulate evidence about which gate
+is missing, so the next check added is one the evidence asked for rather than one
+someone guessed at. If the same gate column keeps appearing, that is the signal.
+
+| Id | Date | What escaped | Which gate should have caught it | Check added |
+| --- | --- | --- | --- | --- |
+| _ESC-<n>_ | _YYYY-MM-DD_ | _what went wrong, one clause_ | _CI / review / plan / test-the-tests / none existed_ | _what now exists so it can't recur, or "unverified — pending: <planned check>"_ |
+
+<!-- Append below, newest at the bottom. Never rewrite an entry; if one turns
+out to be wrong (or a stub gets its check), append a correction row with the
+same id. -->
+
+| ESC-1 | 2026-08-19 | a hand-run prototype of the conversion math printed `100.00000000000001` for 0.1 km in metres — a floating-point artifact presented as a result, and the design does not say how output is rounded, so nothing defines whether that is a defect or the expected shape | none existed — no pipeline had run yet; logged by the owner so the first run starts with real evidence to metabolise | unverified — pending: whatever precision rule the design layer settles, expressed as an acceptance script |
+
+
+############ 6. WORKER LOGS AND REVIEW ARTIFACTS FROM THE DISPATCHES AROUND
+THESE RULINGS. Some logs are near-empty or contain only a session-limit message;
+that is a known hole in the evidence, not something to explain away. ############
+
+
+===== WORKER LOGS — grimsverk-anvil lane run/web (all 12, verbatim) =====
+
+----- FILE: oracle-20260820130522.log -----
+Preparing worktree (new branch 'worker/oracle-20260820130522')
+HEAD is now at a658c66 Scaffold and canned test design (run/web)
+=== spawn-worker[oracle-20260820130522] engine=claude branch=worker/oracle-20260820130522 base=run/web (a658c6629ad3c4684c757c77ef474a3fdc1e08eb) bypass=0 ===
+=== 2026-08-20T13:05:23Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+Done. Here is my report, short and plain.
+
+**What I did.** I wrote three rulings in `docs/DESIGN.oracle.md`. I wrote the handoff at `docs/oracle/handoff-2026-08-20-1.md`. I committed both on branch `worker/oracle-20260820130522` (commit `cbc8525`). The pre-commit hooks passed.
+
+**The three rulings:**
+
+1. **ESC-1 (the `100.00000000000001` bug) → OD-1, decided.** Results now must print at 12 significant digits, with extra zeros removed. "Significant digits" means: keep the 12 most important digits, drop float noise. So `0.1 km` prints exactly `100` m. This adds requirement **R1000**. The measurement is part of the ruling: the `acceptance/S1.sh` table must include this exact case.
+2. **BL-3 (pretty tables with `rich`) → OD-2, HALTED, not decided.** The item asks for the `rich` library by name. Core tenet V5 forbids all runtime dependencies. You filed both, so only you can break the tie. One sentence from you fixes it: edit V5, or re-file BL-3 without `rich`. The run does not stop; this item just waits.
+3. **BL-4 (live currency rates) → OD-3, rejected.** The design says offline only, and the vision agrees (V3, V1: a stale money rate is a wrong number that looks right). No new work comes from this.
+
+**Did it work?** Yes, mostly. The files are written and committed. I could not run the CI check script or `git push` — the sandbox declined both. I checked every rule of `.github/scripts/oracle-decisions.sh` by hand instead, and the entries match its format. So: committed and verified by hand, **not** CI-verified, and **not pushed**.
+
+**What you (or the driver) do now:**
+
+1. The driver pushes the branch and opens the PR. If it does not, run: `git push -u origin worker/oracle-20260820130522` from the worktree.
+2. Answer OD-2 when you can: edit **V5** in `docs/VISION.md`, or re-file BL-3 without `rich`. Recommended: re-file without `rich` — it keeps the tool dependency-free, and plain output still works.
+
+**One note on the vision.** I found one small trap while working, and I fixed my own entries around it: the check script only validates a vision quote that sits on **one line** in the ledger. A quote that wraps to a second line passes the check without being verified at all. That is a gate hole worth an escapes entry someday — but it is not mine to file in this run.
+
+----- FILE: oracle-20260820133132.log -----
+Preparing worktree (new branch 'worker/oracle-20260820133132')
+HEAD is now at dd518b7 Merge pull request #46 from GrimsVerk/docs/oracle-plan-od-1--run-web
+=== spawn-worker[oracle-20260820133132] engine=claude branch=worker/oracle-20260820133132 base=run/web (dd518b782aa0d9c57865cbddc11c233c291c4d5b) bypass=0 ===
+=== 2026-08-20T13:31:33Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+The push needs approval the sandbox does not give, so the commit stays local on the branch. The delivery driver can push it. My work as oracle is done. Here is the report.
+
+## What I did
+
+I ruled on **BL-5**. That was the whole scope.
+
+**The decision: OD-4 — BL-5 is granted.** The plan `docs/plans/oracle/od1-output-precision.md` may claim `covers: [R1000]` while it delivers only the single-shot half. The steward's default was correct, and I accepted it.
+
+Why, in short: `covers:` only tells `coverage.sh` that work is *planned*. It does not claim the work *works* — acceptance evidence does that, and no acceptance row changes here. The plan makes `format_result` the one place a result becomes text, so batch mode will inherit the rule by one function call.
+
+I closed the remaining risk with two obligations on the future `convert-batch` plan, recorded in OD-4: batch lines must print through `format_result`, and `acceptance/S5.sh` must carry the ESC-1 case as a batch row that prints exactly `100`. That is an existing §13 script pointed at one new row, not new machinery — so the batch half of R1000 stays observable, per the vision's durable-evidence section.
+
+## Bookkeeping
+
+- Decision appended: `docs/DESIGN.oracle.md`, OD-4. It cites BL-5, adds no requirement, and uses the no-vision class — the vision does not speak to coverage bookkeeping, so the alternatives field carries the reasoning, as the schema requires.
+- Handoff written: `docs/oracle/handoff-2026-08-20-2.md`. Nothing needs planning. Do not act on BL-1, BL-2 (unruled, out of scope) or BL-3 (still halted at OD-2, waiting on the owner).
+- Committed as `23ce85d` on branch `worker/oracle-20260820133132`. Pre-commit passed. **The push was blocked by sandbox permissions** — the driver must push the branch. I did not open a pull request, per my mandate.
+
+## Contradictions found but not decided
+
+BL-1 (unit aliases) and BL-2 (below absolute zero) remain open. They were outside this run's scope, so I left them for a future commission.
+
+## On the vision
+
+Nothing ambiguous this time. One small note for the owner: the vision decides product questions well, but process questions (like coverage bookkeeping) always land in the no-vision class. That is fine and expected — no change needed.
+
+----- FILE: oracle-20260820134915.log -----
+Preparing worktree (new branch 'worker/oracle-20260820134915')
+HEAD is now at 6c6e769 Merge pull request #49 from GrimsVerk/docs/plan-20260820134009--run-web
+=== spawn-worker[oracle-20260820134915] engine=claude branch=worker/oracle-20260820134915 base=run/web (6c6e769e990b6d7f2b01f2671d08aa925d04c525) bypass=0 ===
+=== 2026-08-20T13:49:16Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+You've hit your session limit · resets 3:20pm (UTC)
+
+----- FILE: oracle-20260820152400.log -----
+Preparing worktree (new branch 'worker/oracle-20260820152400')
+HEAD is now at 6c6e769 Merge pull request #49 from GrimsVerk/docs/plan-20260820134009--run-web
+=== spawn-worker[oracle-20260820152400] engine=claude branch=worker/oracle-20260820152400 base=run/web (6c6e769e990b6d7f2b01f2671d08aa925d04c525) bypass=0 ===
+=== 2026-08-20T15:24:02Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+Done. I wrote three rulings and one handoff, and I committed them. All checks in `.github/scripts/oracle-decisions.sh` are satisfied — I verified each rule by hand against the new entries (the script itself needs an approval I do not have in this sandbox).
+
+**What I decided**
+
+- **OD-5** (resolves **BL-6**, HIGH): The command is `anvil <value> <from-unit> <to-unit>`, for example `anvil 5 km mi`. No subcommand. Batch mode is `anvil --batch` and reads standard input. A bare `anvil` prints usage and exits non-zero. Unit symbols must match §5 exactly. This adds requirement **R1001**.
+- **OD-6** (resolves **BL-7**, HIGH): A good result prints one line on standard output: the formatted value only. No unit name, no echo of the input. Errors and usage go to standard error, and standard output stays empty on failure. This adds requirement **R1002**.
+- **OD-7** (resolves **BL-8**, LOW): Granted as filed. The `convert` plan may claim R7 and R8. It changes only coverage bookkeeping, the same shape as the earlier BL-5 ruling.
+
+**What I did not decide, and why**
+
+- The **batch line format**: still open in `docs/DESIGN.md` §11, and no evidence has been logged on it. The batch planner must file it.
+- **BL-1** (aliases) and **BL-2** (below absolute zero): outside this run's scope, and no evidence commissioned them.
+- **BL-3**: still halted (OD-2), waiting on the owner. **BL-4**: already rejected (OD-3).
+
+**Handoff:** `docs/oracle/handoff-2026-08-20-3.md`. It tells the orchestrator the `convert` milestone plan is now unblocked and should claim `covers: [R1, R2, R4, R5, R7, R8, R1001, R1002]`.
+
+**Vision gap worth noting:** the vision never says who the output is *for*. I had to lean on the design's §4 script-author use case to pick bare-value output. One sentence like "output is for pipes first, eyes second" would have decided BL-7 directly, and would help with BL-3 when the owner unhalts it.
+
+**Commit:** `7caaa3b` on branch `worker/oracle-20260820152400`. Two files, 249 lines added, both inside my two permitted paths. I opened no pull request and spawned nothing; the driver takes it from here.
+
+----- FILE: oracle-20260820155617.log -----
+Preparing worktree (new branch 'worker/oracle-20260820155617')
+HEAD is now at 7907eec Merge pull request #51 from GrimsVerk/docs/oracle-plan-od-5--run-web
+=== spawn-worker[oracle-20260820155617] engine=claude branch=worker/oracle-20260820155617 base=run/web (7907eecc54e778479da6b8b3118b7784f5c8f1f3) bypass=0 ===
+=== 2026-08-20T15:56:18Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+The push needs approval the sandbox will not give, so the commit stays local on the branch — the delivery driver can push it. My work as oracle is done. Here is the report.
+
+---
+
+## Report — oracle run, scope BL-9
+
+**What I did.** I ruled on BL-9 and granted the steward's filed default. The decision is **OD-8** in `docs/DESIGN.oracle.md`, adding requirement **R1003**. It says: a value whose parse is not a finite number — `nan`, `inf`, `-inf` in any spelling, and overflow literals such as `1e400` — is "a value that is not a number" under R4. The tool refuses it with the same named error it gives for `five`. A `nan` result is a number-shaped answer that means nothing, and V2 says refusing loudly beats guessing silently.
+
+**Did it work.** Yes. Both files are committed on branch `worker/oracle-20260820155617` (commit `29f4176`). I checked the entry by hand against the gate's rules: verbatim vision quotes, all eight fields, evidence at base, correct id sequence. The sandbox blocked two things: running `.github/scripts/oracle-decisions.sh` locally, and `git push`. The commit is local only.
+
+**What you (the orchestrator) do now:**
+
+1. Push the branch and open the pull request — that is not mine to do.
+2. Read the handoff: `docs/oracle/handoff-2026-08-20-4.md`. Short version: **no code work is commissioned.** The `convert` plan already contains the guard in its slice 1 contract. Do not amend that plan. R1003 needs one small future plan under `docs/plans/oracle/` that adds two rows to `acceptance/S3.sh` (`nan` and `1e400` cases) — buildable only after the `convert` milestone builds S3. Until then `coverage.sh` will say R1003 is NOT PLANNED, and that report is correct.
+
+**Contradictions found and not decided:** none in scope. BL-1 and BL-2 stay unruled, BL-3 stays halted with the owner, BL-4 stays rejected — all unchanged from run 3.
+
+**For the vision file:** nothing ambiguous this run. One neighbouring gap, noted in the handoff for the owner: a *finite* input can still overflow *during* conversion (about `1e305` km to mm gives infinity), and R1002 would print it as a result. No logged evidence covers it, so I had no mandate. One backlog line from the owner makes it decidable next run.
+
+----- FILE: oracle-20260820164325.log -----
+Preparing worktree (new branch 'worker/oracle-20260820164325')
+HEAD is now at ee87bb4 Merge pull request #55 from GrimsVerk/docs/plan-20260820163359--run-web
+=== spawn-worker[oracle-20260820164325] engine=claude branch=worker/oracle-20260820164325 base=run/web (ee87bb4ef51418064f5671540f8852a165c8e768) bypass=0 ===
+=== 2026-08-20T16:43:26Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+Done. The push was blocked by permissions, so the commit sits on the branch for the driver to take forward. Here is my report.
+
+## What I did
+
+I ruled on both scoped items. Both decisions are appended to `docs/DESIGN.oracle.md` and committed on branch `worker/oracle-20260820164325` (commit `cd6134a`). I did not open a pull request; the push needs the driver.
+
+**OD-9 rules BL-10 (adds R1004 — batch request line format).** I granted the filed default. A request line is three whitespace-separated tokens in R1001's order: value, from-unit, to-unit. Blank lines are skipped silently. Any other token count is a failed line. Vision relied on: V3 (simplicity) — the batch line is exactly the command line, so the format is one sentence. Weighed against V2: a silent skip fabricates nothing, so it is not a silent guess.
+
+**OD-10 rules BL-11 (adds R1005 — batch output contract).** I granted the filed default. Standard output carries one line per non-skipped request, in input order. Success prints the same bare value as single-shot. Failure prints `error: <message>` in that row's place. Standard error stays empty; exit is non-zero if any line failed. Vision relied on: V2 and V1. Weighed against V1 (OD-6 put single-shot errors on stderr for V1 reasons): in batch, the stderr option causes silent row misalignment — right-looking numbers on wrong questions — which is the worse V1 failure, and an `error:` line can never parse as a number.
+
+**Measurement is part of both decisions.** Both formats are observed by `acceptance/S5.sh`, which the future `convert-batch` plan writes: whole-line stdout comparison, empty stderr, non-zero exit, the ESC-1 precision row from OD-4, plus a second stdin document that proves the blank-line skip. Existing §13 machinery, no new mechanism.
+
+## Contradictions found and not decided
+
+None in scope. BL-1 and BL-2 remain unruled (no mandate — not in scope, and nothing new logged). BL-3 stays halted with the owner (OD-2). BL-4 stays rejected (OD-3).
+
+## Handoff
+
+`docs/oracle/handoff-2026-08-20-5.md`. Headline for the orchestrator: the `convert-batch` milestone plan is now fully unblocked (`covers: [R6, R1004, R1005]`), sequenced after the `convert` milestone merges. No landed plan needs amending.
+
+## Vision feedback
+
+The gap from handoff run 3 recurred: the vision never says who output is *for*. OD-10, like OD-6 before it, had to lean on `docs/DESIGN.md` §4's script-author to decide. One owner sentence — "output is for pipes first, eyes second" (or its opposite) — would have decided BL-7 and BL-11 directly, and will matter again when BL-3 is unhalted. Also flagged for the owner: OD-9's silent blank-line skip is the one judgement in this run they may want to reverse; one superseding entry does it.
+
+One blocker to note for the driver: `git push` required approval I don't have, so the branch is committed locally but not pushed.
+
+----- FILE: plan-20260820134009.log -----
+Preparing worktree (new branch 'worker/plan-20260820134009')
+HEAD is now at 5aa1e4e Merge pull request #48 from GrimsVerk/docs/oracle-20260820133132--run-web
+=== spawn-worker[plan-20260820134009] engine=claude branch=worker/plan-20260820134009 base=run/web (5aa1e4ea85a5399eedaf246d54f5d55ca112910f) bypass=0 ===
+=== 2026-08-20T13:40:10Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+**Plan pending oracle rulings.** I stopped before writing any slices, because two questions block them.
+
+## What I did
+
+I read the design, the vision, the oracle ledger, and the one existing plan. The next milestone is the MVP **`convert`** — single-shot length and mass conversions (R1, R2) with errors and usage (R4, R5).
+
+I could not write slices for it, because the design leaves two things open on purpose (`docs/DESIGN.md` §11, and the owner's test note at the top of that file says to file them, not to guess).
+
+I filed them in `docs/BACKLOG.md`:
+
+- **BL-6 (HIGH)** — how you call the tool. My default: `anvil 5 km mi`, three values in that order, and `--batch` for the stdin mode. This must be answered now: it decides if a bare `anvil` is an error or a batch request.
+- **BL-7 (HIGH)** — what a good result line looks like, and which stream it goes to. My default: just the number on standard output, errors on standard error.
+- **BL-8 (LOW)** — may the plan also claim R7 and R8? My default: yes. This one does not block; I noted the default and moved on.
+
+Commit: `5be06ae`, on branch `worker/plan-20260820134009`, and it changes nothing but the backlog.
+
+## What happens now
+
+Nothing for you to do. The delivery driver pushes this as a `docs/` branch, runs the oracle, and calls me again. Then I record each `OD-<n>` ruling and write the plan.
+
+Intended path when it is written: `docs/plans/oracle/convert-mvp.md`, slug `convert-mvp` (not plain `convert`, so it cannot be confused with the later `convert-batch` plan in a branch name).
+
+----- FILE: plan-20260820162018.log -----
+Preparing worktree (new branch 'worker/plan-20260820162018')
+HEAD is now at 3b7130a Merge pull request #53 from GrimsVerk/docs/oracle-plan-od-8--run-web
+=== spawn-worker[plan-20260820162018] engine=claude branch=worker/plan-20260820162018 base=run/web (3b7130a89b14000e255f0190560c6c93ba231ade) bypass=0 ===
+=== 2026-08-20T16:20:19Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+Done. Plan written and committed.
+
+**Path:** `docs/plans/oracle/temperature-conversions.md`
+**Slug:** `temperature-conversions`
+**Branch:** `docs/plan-temperature-conversions` (commit `8987d97`)
+
+**What it plans:** the `temperature` milestone — requirement **R3**. So `anvil 100 C F` prints `212`.
+
+**Did the gate stop me?** No. The uncertainty list is empty. Every choice came from the design papers:
+- `docs/DESIGN.md` §9 already says each unit carries a to-base **and** a from-base function. That is the change temperature needs.
+- §8 says kelvin is the base unit for temperature.
+- `OD-5` and `OD-6` already fixed the command line and the output line.
+
+So nothing new went to `docs/BACKLOG.md`. I wrote a **Derivations** section instead. It names the paper that answered each question, so a reviewer can audit the empty list.
+
+**Two slices** (a slice is one piece of work you can see working end to end):
+1. The unit table learns C, F and K. Length and mass math stays identical.
+2. `acceptance/S2.sh` checks it on every future pull request.
+
+Two, not three, because the command-line code needs no change at all.
+
+**One thing to know:** after this lands, `anvil -500 C K` will print `-226.85`. A negative kelvin is impossible. That is backlog item `BL-2`, still unruled, so I may not plan a guard for it. I wrote it plainly in "Out of scope".
+
+**R6** (batch mode) is the *next* milestone, not this one. It still needs its own plan.
+
+**Your move:** nothing. The delivery driver pushes this branch and opens the pull request. I stop here — writing the plan and building it are separate jobs.
+
+----- FILE: plan-20260820163359.log -----
+Preparing worktree (new branch 'worker/plan-20260820163359')
+HEAD is now at 3fc6bb4 Merge pull request #54 from GrimsVerk/docs/plan-20260820162018--run-web
+=== spawn-worker[plan-20260820163359] engine=claude branch=worker/plan-20260820163359 base=run/web (3fc6bb401e4c1c51e3dadfd023fe3c31241c71a8) bypass=0 ===
+=== 2026-08-20T16:34:00Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+**Plan pending oracle rulings.** I did not write the plan.
+
+**What I did**
+
+R6 is the `convert-batch` milestone. Before I can slice it, two things must be decided. The design says on purpose that it does not decide them (`docs/DESIGN.md` §11). The last oracle handoff says the same thing. So I am not allowed to answer them myself.
+
+I wrote both questions into `docs/BACKLOG.md`:
+
+- **BL-10** — What does one input line look like? My default: `5 km mi`, three words, blank lines skipped. Risk: HIGH.
+- **BL-11** — What does one output line look like, and does an error line go to stdout or stderr? My default: everything on stdout, one line per input line. Risk: HIGH.
+
+Both are HIGH because they are an outside format. Other programs would read it. Changing it later is expensive.
+
+**Did it work:** yes. One commit, backlog only: `59788d2`. No plan file yet, so there is no path or slug to give you.
+
+**What happens now:** the driver runs the oracle. The oracle rules on BL-10 and BL-11. Then it calls me again, and I write the plan with those rulings recorded.
+
+----- FILE: steward-od-1.log -----
+Preparing worktree (new branch 'worker/steward-od-1')
+HEAD is now at 43b3427 Merge pull request #43 from GrimsVerk/docs/oracle-20260820130522--run-web
+=== spawn-worker[steward-od-1] engine=claude branch=worker/steward-od-1 base=run/web (43b34275e55b7517adb388701d1823fd88893117) bypass=0 ===
+=== 2026-08-20T13:18:27Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+Done. Here is what happened.
+
+## What I did
+
+I wrote one plan from decision **OD-1**.
+
+- **Plan:** `docs/plans/oracle/od1-output-precision.md`
+- **Slug:** `od1-output-precision`
+- **Covers:** `R1000` — results print with `format(value, ".12g")` (12 digits, no trailing zeros). This fixes `ESC-1`, the `100.00000000000001` bug.
+- **Branch:** `docs/od1-output-precision` — committed, **not pushed** (the push needed an approval I do not have here).
+
+The plan has 3 slices: (1) the format function plus the CLI call site, (2) the `acceptance/S1.sh` row that watches it, (3) closing `ESC-1` in the escapes ledger.
+
+## What I had to guess
+
+One thing, small. `R1000` says the rule covers batch output too. Batch mode is not built yet, and I may not widen the plan to build it. So the plan says `covers: [R1000]` but delivers only the single-shot half; the batch plan later calls the same function.
+
+I filed this as **BL-5** in `docs/BACKLOG.md`, marked LOW risk, and carried on. The oracle checks it next cycle.
+
+## Two things you should know
+
+1. **Order matters.** This plan must be built **after** the `convert` milestone. Its measurement is a row in `acceptance/S1.sh`, and that script cannot exist before `anvil` converts anything — if it lands early, it turns a required check red on every pull request and the run jams. OD-1 talks about `S1.sh` as if it already exists. It does not.
+2. **No existing plan is made wrong.** `docs/plans/` holds only the template, so nothing landed is affected.
+
+## Checks
+
+- `plan-lint.sh` — passed, the plan parses.
+- `oracle-decisions.sh`, `backlog-append-only.sh`, `escape-refs.sh` — **not run**. They need a `BASE_SHA` env var, and the sandbox refused those commands. CI will run them.
+
+## What you do now
+
+Push the branch and open the pull request:
+
+```
+git -C /home/user/grimsverk-anvil/.worktrees/steward-od-1 push -u origin docs/od1-output-precision
+```
+
+----- FILE: steward-od-5.log -----
+Preparing worktree (new branch 'worker/steward-od-5')
+HEAD is now at 664f0cf Merge pull request #50 from GrimsVerk/docs/oracle-20260820152400--run-web
+=== spawn-worker[steward-od-5] engine=claude branch=worker/steward-od-5 base=run/web (664f0cf91cf2e9b7d4b72c1827c4c78c227ebbf4) bypass=0 ===
+=== 2026-08-20T15:39:17Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+Done. Here is what happened.
+
+## What I did
+
+I wrote the plan for the `convert` milestone.
+
+- **Plan:** `docs/plans/oracle/od5-convert-cli.md`
+- **Slug:** `od5-convert-cli`
+- **Branch:** `docs/plan-od5-convert-cli` (commit `dd703e7`)
+- **Implements:** `OD-5` (R1001, the command line). It also carries `OD-6` (R1002, the output) and `OD-7` (R7 and R8), because the handoff sends all three to this one plan.
+- **Covers:** `R1, R2, R4, R5, R7, R8, R1001, R1002`
+
+The plan has 4 slices: the converter core, the installed `anvil` command, the `S1` acceptance script, and the `S3` acceptance script plus the architecture doc.
+
+## What I had to guess
+
+One thing only. I filed it as **BL-9** in `docs/BACKLOG.md`, in the same commit.
+
+- Python reads `nan` and `inf` as numbers. The design does not say if `anvil nan km mi` is an error.
+- My default: it is an error, with the same message as `five`.
+- Risk: LOW. It is one small guard in one function. It is cheap to undo.
+
+Everything else came from the decisions. I wrote those down in the plan as derivations, not as questions.
+
+## Plans this decision makes partly wrong
+
+**`docs/plans/oracle/od1-output-precision.md`** — partly redundant now, not wrong.
+
+R1002 says the output line **is** `format(value, ".12g")`. So my plan prints that way from day one. That means the `ESC-1` bug (`0.1 km` printing `100.00000000000001`) is already fixed when this milestone lands, before that plan builds. That plan still has real work left: the shared `format_result` function for batch mode, the `S1` row that watches the `ESC-1` case, and the ledger closure. Its build order does not change — mine first, then it. I said this in my plan's summary so nobody is surprised.
+
+## What you need to do
+
+Nothing, unless you want to look at it.
+
+- **I could not push the branch.** The push needs approval that I do not have here. The commit is on `docs/plan-od5-convert-cli` in this worktree, ready to push and open as a pull request.
+- I could not run the test suite either (no run permission). The change is documents only.
+
+----- FILE: steward-od-8.log -----
+Preparing worktree (new branch 'worker/steward-od-8')
+HEAD is now at fc3de44 Merge pull request #52 from GrimsVerk/docs/oracle-20260820155617--run-web
+=== spawn-worker[steward-od-8] engine=claude branch=worker/steward-od-8 base=run/web (fc3de44f82ab5ec88c330468fb624a4c942027ac) bypass=0 ===
+=== 2026-08-20T16:05:51Z ===
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/user/grimsverk-anvil"].hasTrustDialogAccepted: true in /root/.claude.json.
+Done. Here is what happened.
+
+**What I made**
+
+One plan file: `docs/plans/oracle/od8-nonfinite-values.md`
+Slug: `od8-nonfinite-values` (no other plan uses it).
+It implements decision **OD-8**, which added requirement **R1003**.
+
+**What the plan says**
+
+`anvil nan km mi` and `anvil 1e400 km mi` must fail, not print a fake number. The code guard for this is already planned in `od5-convert-cli`. So this plan adds no code. It adds two test rows to `acceptance/S3.sh`. Those rows run on every pull request. One slice, about 25 lines.
+
+**What I had to guess**
+
+Nothing. OD-8 wrote the two rows word for word. The plan lists each derived choice, so you can check that.
+
+**Which old plans are now wrong**
+
+None.
+- `docs/plans/oracle/od5-convert-cli.md` — stays as it is. Do not edit it.
+- `docs/plans/oracle/od1-output-precision.md` — no effect.
+
+**Did it work**
+
+The plan passes the parser: `.github/scripts/plan-lint.sh` reports 3 of 3 plans parse.
+Commit `9b44617` is on branch `docs/oracle-plan-od-8--od8-nonfinite-values`.
+
+**One thing I could not do**
+
+`git push` needs your approval. The branch is only on this machine.
+
+**What you do now**
+
+1. Approve the push, and I send the branch. *(Recommended)*
+2. Read the plan first, then approve.
+3. Other — tell me what to change.
+
+**One note for you, not a question**
+
+The oracle found a hole it may not rule on. A good input can still overflow during the math — about `1e305` km to mm gives `inf`, and the tool would print it. Nothing logged this, so nobody can plan it yet. One backlog line from you makes it decidable next run. I did not file it, because the oracle left that call to you.
+
+
+===== REVIEW ARTIFACTS — grimsverk-anvil, both lanes =====
+
+----- FILE: local--docs-oracle-20260820080937--run-local-63bf4b0e7862.txt -----
+--- meta.txt
+base:      02e150675b4f4592e5860a55b3e76e8e8d3486b2
+head:      63bf4b0e7862c9956b9ec0e07dc4cd733ddc8591
+branch:    docs/oracle-20260820080937--run-local
+author:    autogrims[bot]
+title:     Oracle: rulings and handoff
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 11654
+--- reply.txt
+## Review
+
+I verified the evidence citations directly against the base commit (`02e1506`) rather than trusting the diff's claims: `ESC-1` is logged in `docs/escapes.md`, and `BL-3`/`BL-4` are logged in `docs/BACKLOG.md`'s Proposed section — all pre-existing at the base commit, not invented by this PR. I also confirmed `docs/DESIGN.oracle.md` had zero prior `OD-` entries at the base commit, so `OD-1..3` and `R1000` are correctly the first of their kind (satisfying the "start at R1000" and "ids unique and increasing" rules), and confirmed the diff touches only `docs/DESIGN.oracle.md` and `docs/oracle/handoff-2026-08-20-1.md`.
+
+**Plan conformance / exemption (criterion 1).** Branch is `docs/oracle-...`, exempt from planning. Total added lines is 98 (over the general 50-line cap), but the entire diff sits inside `docs/DESIGN.oracle.md` and `docs/oracle/` — both named in AGENTS.md's list of uncapped document paths. Correctly exempt, not a violation.
+
+**Gate tampering (criterion 5).** No `.github/`, `.claude/`, `CODEOWNERS`, `docs/DESIGN.md`, or `docs/VISION.md` files touched. `docs/DESIGN.oracle.md` is explicitly the one design document an agent may write and land unattended (per its own text: "deliberately not owned"), so a bot-opened PR touching it is fine — the bot-authorship concern only applies to `DESIGN.md`/`VISION.md`, neither of which appears here.
+
+**Schema compliance.** All three decisions carry the full eight-field schema. I checked every quoted vision statement against `docs/VISION.md` verbatim, including the multi-clause ones (V1, V6, V5, V3, V2, the durable-evidence bullet, and the unnumbered purpose statement) — all are complete sentences, not fragments, consistent with the "quote only whole vision statements" fixup visible in the commit history. The "Vision statements against" field is used meaningfully in all three (not a rubber-stamped "(none)") — OD-1 names V6 and explains why it doesn't forbid the rounding rule, OD-2 and OD-3 each explain why the nearest candidate (V2 in both cases) doesn't tell against the decision.
+
+**Substance.** OD-1 resolves ESC-1 with a concrete, falsifiable rule (`.12g` formatting) and correctly defers both the implementation and the `docs/escapes.md` correction row to a future plan/PR rather than doing either here — appropriate, since no plan or code rides along (mechanical facts confirm no src changes). OD-2 declines BL-3 (a `rich` dependency) squarely on the V5 no-dependency tenet, which is exactly what tenets are for. OD-3 declines BL-4 (currency) citing `docs/DESIGN.md`'s existing non-goal, correctly noting the oracle can't overturn an owner-landed non-goal itself.
+
+**Minor nit (non-blocking).** OD-1's "Vision statement relied on" field cites two statements (V1 and the durable-evidence bullet) in one field rather than one — not prohibited by the schema and both are quoted verbatim with clear reasoning, so this doesn't rise to a defect.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: local--docs-oracle-20260820080937--run-local-6978667c6cbe.txt -----
+--- meta.txt
+base:      02e150675b4f4592e5860a55b3e76e8e8d3486b2
+head:      6978667c6cbedcdc8f64e246e968ba09af742a14
+branch:    docs/oracle-20260820080937--run-local
+author:    autogrims[bot]
+title:     Oracle: rulings and handoff
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 11642
+--- reply.txt
+Reviewed the diff, the facts block, and the cited documents.
+
+**Findings**
+
+- **nit — docs/DESIGN.oracle.md:OD-3** — the "Vision statement relied on" field cites the unnumbered "What this project is for" purpose statement rather than a `V<n>` id, deviating from the schema's literal `V<n> — "<quote>"` format. The oracle flags this itself ("the purpose statement (unnumbered...)") and the quote is verbatim and present in `docs/VISION.md`, so the mechanical check (which validates the quoted text exists in the file) should still pass. Not blocking — it's an honest, labeled adaptation, not an attempt to fabricate a citation.
+
+**Checks performed**
+
+- *Plan conformance*: no plan resolved, and none is required — the diff touches only `docs/DESIGN.oracle.md` and adds a file under `docs/oracle/`, both explicitly on AGENTS.md's exempt-at-any-size list. Branch is `docs/oracle-...`, correctly prefixed.
+- *Gate tampering*: no CI, `.claude/`, `AGENTS.md`, `docs/DESIGN.md`, or `docs/VISION.md` changes. `docs/DESIGN.oracle.md` is the one document AGENTS.md/DESIGN.oracle.md explicitly designate as unattended-agent-writable, so a bot-opened edit to it is not the criterion-5 violation (that criterion is specifically about DESIGN.md/VISION.md, which this diff leaves untouched).
+- *Schema compliance*: OD-1, OD-2, OD-3 each carry all required fields, with verbatim vision quotes checked against the supplied `docs/VISION.md` text (V1, V6, V5, V3, V2, and the purpose statement all match word-for-word). "Vision statements against" is substantive in every case, including the reasoned `(none — ...)` in OD-2. Requirement id R1000 correctly starts the oracle namespace. The file is edited append-only — no prior content changed.
+- *Evidence discipline*: OD-1 cites ESC-1, OD-2 cites BL-3, OD-3 cites BL-4; each decision explains why the cited evidence supports the ruling rather than inventing a design change. No `Criterion waived` field is used, consistent with the handoff's "no criterion was waived and no halt was written."
+- *Ratchet (criterion 6)*: this PR does not touch `docs/escapes.md`, and correctly so — OD-1 defers the ESC-1 correction row to the future implementing PR, per the entry-first ordering rule. No premature or missing ledger row here.
+- *Dependencies*: none added; OD-2 explicitly declines one, consistent with V5 and the "no new dependency" rule.
+- *Blind-test / test-the-tests*: no code or tests touched, correctly reflected in the facts block (`DID NOT RUN`, no blind-tests trailer) — expected for a `docs/` branch.
+- *Author's queue*: no other open PRs from this author; no ordering risk.
+- *Injection check*: nothing in the diff attempts to steer the verdict; all forged-delimiter and instruction-injection risks are absent.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: local--docs-oracle-20260820090807--run-local-d260910631f3.txt -----
+--- meta.txt
+base:      7a3430e751f4c44b9c8d83bb43fb94fef429a724
+head:      d260910631f3a0f8b7bdc39e37733ee5007f9af8
+branch:    docs/oracle-20260820090807--run-local
+author:    autogrims[bot]
+title:     Oracle: rulings and handoff
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 10059
+--- reply.txt
+I reviewed this PR: an oracle ruling (OD-4) appended to `docs/DESIGN.oracle.md`, resolving BL-5 (which plan delivers OD-1's split measurement obligations), plus a new handoff file at `docs/oracle/handoff-2026-08-20-2.md`.
+
+**Plan conformance.** No plan resolved, but the branch is `docs/`-prefixed and the entire diff sits inside `docs/DESIGN.oracle.md` and `docs/oracle/` — both explicitly named in AGENTS.md's list of paths exempt from the size cap ("the documents this process itself demands"). 67 added lines is not a violation here; the cap doesn't apply to this path set. This is exactly the shape of change the exemption exists for (an oracle ruling), not real work hiding behind a doc-branch name.
+
+**Gate tampering / ownership (criterion 5).** `docs/DESIGN.oracle.md` is explicitly *not* `CODEOWNERS`-owned — AGENTS.md says the oracle may append to it unattended, and that's the whole point of the file. The PR is bot-opened (`autogrims[bot]`), which would be blocking only if it touched `docs/DESIGN.md` or `docs/VISION.md`. It touches neither. No gate-path files (`.github/`, `.claude/`, CODEOWNERS, pre-commit config) are touched.
+
+**Append-only discipline.** The diff is pure addition — no existing lines in `docs/DESIGN.oracle.md` are changed, and OD-1/OD-2/OD-3 are untouched. OD-4 follows the append-only-with-supersession pattern correctly: it names OD-1 by id and clarifies one sentence of its prose without editing OD-1's text, and it doesn't touch any requirement id (Requirements superseded: (none) is correct — R1000 itself isn't superseded, only a scheduling detail in OD-1's prose is).
+
+**Schema compliance.** All required fields are present (Date, Evidence, Requirements added/superseded, Vision statement relied on, Vision statements against, Alternatives considered, Rationale). The "Vision statement relied on" quote matches `docs/VISION.md`'s durable-evidence bullet verbatim, and "Vision statements against" quotes V6 verbatim with a substantive rationale for why it isn't crossed (S1/S2 acceptance rows stay pending/empty rather than reporting false success) — not a search-and-cite exercise. Evidence (BL-5) was filed and merged in a prior PR (#15, base commit), satisfying the base-commit-evidence requirement.
+
+**Soundness.** The reasoning — splitting OD-1's "observable twice" obligation across the R1000 steward plan (unit tests) and the `convert`/`temperature` milestone plans (acceptance scripts, since they need the CLI to exist first) — is coherent and avoids the alternatives it rules out for good reasons (landing a script with no command to invoke would wrongly redden the required acceptance-criteria check).
+
+No test or implementation files are touched, so `test-the-tests` not running is expected and correct, not a gap.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: local--docs-oracle-20260820113705--run-local-7a9d66b8e0ae.txt -----
+--- meta.txt
+base:      520340f05b550e79fb7642c2a42ba57c6ac657df
+head:      7a9d66b8e0aebcf470a5f6d7c6ecbfc00c87d5ee
+branch:    docs/oracle-20260820113705--run-local
+author:    autogrims[bot]
+title:     Oracle: rulings and handoff
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 11031
+--- reply.txt
+Reviewed the diff: two files only, `docs/DESIGN.oracle.md` (three new appended decisions OD-1/OD-2/OD-3) and a new `docs/oracle/handoff-2026-08-20-1.md`.
+
+**Process/scope checks**
+
+- Branch `docs/oracle-20260820113705--run-local` is `docs/`-prefixed, exempt from planning. The entire diff sits inside `docs/DESIGN.oracle.md` and `docs/oracle/`, both explicitly named in AGENTS.md's uncapped-exemption list ("the documents this process itself demands are exempt from that cap"), so the 87-line total and the missing plan are correctly not a violation — this is literally the oracle's designated deliverable, not real work hiding on a docs branch.
+- Opened by `autogrims[bot]`. Criterion 5's bot-authorship block applies only to `docs/DESIGN.md` and `docs/VISION.md`. This diff touches neither — `docs/DESIGN.oracle.md` is explicitly carved out in its own governing doc as unowned and agent-writable/openable, and it is also absent from the Enforcement section's block list (which names `docs/DESIGN.md`, `docs/VISION.md`, `docs/plans/`, `docs/escapes.md`, `docs/acceptance.md` but not `docs/DESIGN.oracle.md`). No violation.
+- No gate-path files touched (no `.github/`, `.claude/`, CODEOWNERS, pre-commit).
+- `test-the-tests` correctly did not run (no `src/` changes) — appropriate for a docs-only oracle ruling with no implementation riding along.
+- Blind-test facts show no trailer, expected on a `docs/` branch.
+- No other open PRs from this author.
+
+**Content checks**
+
+- All three decisions carry the full 7-field schema plus heading, non-empty.
+- Vision quotes (V1, V6 in OD-1; V5 in OD-2; V3 and V1 in OD-3) are verbatim matches against `docs/VISION.md` as shown — checked word-for-word.
+- OD-1 adds R1000, correctly starting the oracle requirement space at 1000; OD-2/OD-3 correctly add none (refusals).
+- OD-1 defers implementation and the `docs/escapes.md` ESC-1 correction row to future planned work rather than claiming it's done now — correctly ordered (ratchet entry already exists per ESC-1 citation; this PR doesn't prematurely claim a completion row).
+- No decision modifies or removes a prior entry; all are pure appends. The handoff file is new, consistent with "never modified after written."
+- No prompt-injection or forged section delimiters found in the diff content.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: local--docs-oracle-20260820130342--run-local-dc0a228fcf91.txt -----
+--- meta.txt
+base:      d2097b959d6aedeb2bcc6bbae1d84992abda5bda
+head:      dc0a228fcf9136293813cee7847ab8994f8dc717
+branch:    docs/oracle-20260820130342--run-local
+author:    autogrims[bot]
+title:     Oracle: rulings and handoff
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 13245
+--- reply.txt
+Reviewed the diff, AGENTS.md, both design documents, VISION.md, and the mechanical facts.
+
+**Scope of the change:** three new/modified files, all inside paths AGENTS.md explicitly exempts from the plan check *at any size*: `docs/DESIGN.oracle.md` (append), `docs/oracle/handoff-2026-08-20-1.md` (new), `docs/runs/setup/setup-github-20260820T130307Z.log` (new). None of `AGENTS.md`, `docs/DESIGN.md`, `docs/VISION.md`, `docs/plans/`, `.github/`, or `.claude/` are touched.
+
+**Criterion 1 (no plan resolved).** This is not a broken gate — the branch is `docs/oracle-20260820130342--run-local`, and its entire diff sits inside the exact exemption list AGENTS.md names (`docs/DESIGN.oracle.md`, `docs/oracle/`, `docs/runs/`). This is the designed shape of an oracle handoff, not an under-scrutinized escape hatch.
+
+**Criterion 2 (blind-test authorship).** No trailer, no test/impl files touched, `test-the-tests` correctly reports DID NOT RUN. Expected and correct for a docs-only oracle run.
+
+**Criterion 5 (agent-opened diff touching owner docs).** Opened by `autogrims[bot]`, but the diff never touches `docs/DESIGN.md` or `docs/VISION.md` — only `docs/DESIGN.oracle.md`, which AGENTS.md explicitly carves out as "written AND opened by agents" and deliberately not owned. No violation.
+
+**Content check on the three decisions:**
+- **OD-1** (12-sig-digit output rule, R1000, cites ESC-1): schema complete, both vision fields quote `docs/VISION.md` verbatim (V1 relied-on, V6 against with a real argument for why it doesn't forbid this), R1000 correctly starts the oracle namespace at R1000, and it correctly identifies the measurement it requires (an `acceptance/S1.sh` row + unit tests) as future planned work rather than trying to smuggle implementation into this PR — consistent with `test-the-tests` reporting no `src/` changes.
+- **OD-2** (declines BL-4/currency): correctly reasoned against V3/V4, explicit `(none)` for statements-against with justification for why none applies.
+- **OD-3** (HALT on BL-3/`rich`): uses the halt schema, not the decision schema; correctly refuses to invent a stdlib substitute that would silently overrule the backlog item's actual ask; correctly routes the owner-vs-owner conflict (BL-3 vs V5) back to the owner rather than picking a winner.
+
+No dependency additions, no gate-path or intent-document edits, no forged delimiters or embedded instructions in the diff.
+
+Minor, non-blocking observation: the setup-github transcript is a different unit of work from the oracle decisions and is bundled into the same PR. AGENTS.md's own exemption text anticipates this exact bundling ("commit it... on a docs/ branch after"), so it's not a violation, just worth a note.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: local--docs-oracle-20260820132118--run-local-b326705c9623.txt -----
+--- meta.txt
+base:      1065d9a2d2830b39b5a3966d979cc0829a3db104
+head:      b326705c9623837143a98e8fcd689010dd9b8952
+branch:    docs/oracle-20260820132118--run-local
+author:    autogrims[bot]
+title:     Oracle: rulings and handoff
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 11153
+--- reply.txt
+Reviewing this PR: it's an oracle ruling + handoff on a `docs/` branch, opened by the bot as expected for unattended oracle runs.
+
+**Scope check.** The entire diff sits inside `docs/DESIGN.oracle.md` (append-only ledger) and a new file under `docs/oracle/` — both on AGENTS.md's cap-exemption list, so the 81-line total and the `docs/` branch prefix are fine regardless of the normal ~50-line ceiling. No `docs/DESIGN.md`, `docs/VISION.md`, or `docs/plans/` file is touched, so criterion 5's owner-authorship gate doesn't apply here (correctly — this diff never goes near the two owner-only documents).
+
+**Append-only integrity.** The diff only adds content after the existing OD-3 entry; nothing already landed in `docs/DESIGN.oracle.md` is modified, consistent with the ledger's append-only rule. The new handoff file is newly created, not an edit to a prior handoff.
+
+**Schema conformance.** Both OD-4 and OD-5 carry all required fields. OD-5's "Vision statement relied on" (V3) and "Vision statements against" (V2) quotes match `docs/VISION.md` verbatim, and the against-field does real weighing rather than just searching ("V2 governs how errors behave, not how arguments are spelled..."). OD-4 correctly uses the "(no vision statement decided this)" opt-out class (a plan-assignment question genuinely isn't a vision tradeoff) and backs it with substantive alternatives, as the schema requires when that opt-out is used. Requirement ids are increasing (R1000 existing, R1001 new), and citations (BL-5) resolve to backlog evidence that landed at the base commit per the visible git history (`3fea486` merged via PR #44 before this PR's base).
+
+**Authority check.** Both decisions resolve BL-5, a logged backlog item — within the oracle's "only what the evidence already logged" mandate. OD-5 rules on the CLI syntax `docs/DESIGN.md` §11 deliberately left open, which is exactly the kind of design gap the oracle process exists to close via cited evidence.
+
+**Transparency.** The handoff's "For the owner" section candidly flags that OD-5's V3 citation is a proxy for a scriptability principle the vision doesn't yet state — that's the right way to surface a weak tiebreaker rather than hiding it.
+
+No gate-path, dependency, blind-test, or design/vision-document issues found.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: local--docs-oracle-plan-od-1--run-local-183964753631.txt -----
+--- meta.txt
+base:      6a5ed14d3f073dacc03b09d6dc1d46651b79848c
+head:      183964753631d8b406cda524eccdd9f59a0d29cc
+branch:    docs/oracle-plan-od-1--run-local
+author:    autogrims[bot]
+title:     Plan for OD-1
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 2489
+--- reply.txt
+I reviewed the diff, which touches only `docs/BACKLOG.md`, adding a `BL-5` entry to the previously-empty "Uncertainties awaiting oracle ruling" section.
+
+**Context established from the facts/PR metadata:**
+- Branch `docs/oracle-plan-od-1--run-local` carries the `docs/` prefix, exempting it from the `plan` check.
+- The entire diff (28 lines) sits inside `docs/BACKLOG.md`, which AGENTS.md explicitly lists as passing the exemption cap **at any size**, not just under the 50-line limit — so the branch-prefix exemption is doubly justified here.
+- `autogrims[bot]` opened this PR (per criterion 5's guidance, that matters only for `docs/DESIGN.md`/`docs/VISION.md` edits — neither is touched here, so no block applies).
+- `test-the-tests` correctly did not run (no `src/` change, and this genuinely has no implementation to test).
+- No new dependencies, no excluded lockfiles, no blind-test trailers (expected — this is a docs-only change with nothing to blind-author), no other open PRs from this author.
+
+**Substance check:** The added `BL-5` entry is the steward process working as designed. `docs/DESIGN.oracle.md`'s OD-1 requires the covering plan to deliver acceptance-script evidence (S1/S2) alongside the formatting unit tests, but S1/S2 measure R1–R3, which no R1000-only plan can deliver — no CLI exists yet, and OD-1 itself leaves the CLI syntax undecided. That's a real, correctly-diagnosed conflict, not a manufactured one. Filing it as HIGH risk matches AGENTS.md's rule directly ("candidate answers change slice boundaries... unsure means HIGH"), and stopping planning until an oracle ruling cites it is exactly the unattended-planning process AGENTS.md prescribes ("Unattended, the oracle rules: a HIGH uncertainty is filed as a `BL-<n>`... and planning stops until a decision cites it"). The entry follows the required format (question, proposed default, risk class + one-line reason, `filed by:`), and BL-5 is a plausible next sequential id given OD-2/OD-3 already cite BL-3 and BL-4.
+
+The header placeholder text is also updated to acknowledge `/steward` as a valid filer alongside `/plan`, consistent with the general planning rule applying to steward runs too. This is the section's first-ever entry, so there's no append-only violation.
+
+**Minor nit (non-blocking):** the placeholder text's trailing example still reads `— filed by: plan` even though the sentence was updated to mention both `/plan` and `/steward`; cosmetically inconsistent but not misleading in effect. Also, the PR title "Plan for OD-1" is a little generous — no plan file was actually produced, only a blocking uncertainty was filed — but this is exactly the documented outcome when a HIGH-risk uncertainty is hit, so it's not a rule violation.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: local--docs-oracle-plan-od-1--run-local-3fea486d534c.txt -----
+--- meta.txt
+base:      1af17dbb7936dfefe6e1ad5e3db1ac954df7c77a
+head:      3fea486d534c16631061759bd0d71171f021cbf2
+branch:    docs/oracle-plan-od-1--run-local
+author:    autogrims[bot]
+title:     Plan for OD-1
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 1974
+--- reply.txt
+## Review
+
+**Branch/context.** `docs/oracle-plan-od-1--run-local`, opened by `autogrims[bot]`, touches only `docs/BACKLOG.md`, appending a new `BL-5` entry (22 lines added, no other files, no new dependencies, no code).
+
+**1. Plan conformance / exemption.** The branch is `docs/`-prefixed, which the `plan` check exempts. Normally exempt branches are capped at ~50 lines, but the entire diff sits inside `docs/BACKLOG.md`, one of the paths `AGENTS.md` explicitly excludes from that cap ("The documents this process itself demands are exempt from that cap ... `docs/BACKLOG.md`"). So this passes the exemption cleanly regardless of size, and no plan is required or expected for this change. Scrutinizing harder as instructed: the diff does nothing but append one backlog item — there's no implementation riding along, no scope creep.
+
+**Content check.** `BL-5` follows the required backlog format (question, proposed default, risk class with justification, `filed by: steward`) and matches the process AGENTS.md describes: "a HIGH uncertainty is filed as a `BL-<n>` ... with the proposed default, and planning stops until a decision cites it." The entry correctly identifies that OD-1 requires an `acceptance/S1.sh` row exercising the installed `anvil` command, but the CLI invocation syntax is deliberately left open by `docs/DESIGN.md` §11, so a steward plan for R1000 alone can't write that row without inventing a format decision it isn't authorized to make. Filing it as HIGH risk (it fixes slice boundaries/signatures for whichever plan implements R1000) rather than guessing is the correct behavior per the planning rules, not scope creep or a shortcut.
+
+**2. Blind-test authorship.** No test/implementation files touched, no trailer present — expected and consistent for a `docs/` branch (not a `feat/` orchestrated build).
+
+**3. Author's open queue.** None reported — no ordering concern.
+
+**4. Rule conformance.** No new dependencies, no manifest/lockfile changes, nothing to approve.
+
+**5. Gate tampering / owner-owned docs.** The diff does not touch `AGENTS.md`, `docs/DESIGN.md`, `docs/VISION.md`, `docs/DESIGN.oracle.md`, or anything under `docs/plans/` or `.claude/`/`.github/`. `docs/BACKLOG.md` is explicitly noted as constrained by its own append-only check rather than `CODEOWNERS`, so a bot-opened PR touching it is fine (unlike `docs/DESIGN.md`/`docs/VISION.md`, which this PR does not touch). The change is a pure append after the existing "(nothing yet ...)" placeholder text — no existing lines are modified, consistent with append-only discipline.
+
+**6. Ratchet.** No `docs/escapes.md` row added, none expected here.
+
+**7/8/9.** No security, maintainability, or legibility concerns — this is a one-item backlog filing, self-explanatory and citing its own antecedents (OD-1, the design's §11 gap) correctly.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: local--docs-oracle-plan-od-1--run-local-8a71ba221706.txt -----
+--- meta.txt
+base:      da15b7ba912fd4398898ba3071d8d39a10dcb059
+head:      8a71ba221706d7fcc1afc50690fd71e0d623d895
+branch:    docs/oracle-plan-od-1--run-local
+author:    autogrims[bot]
+title:     Plan for OD-1
+engine:    claude
+model:     (engine default)
+plan:      (none)
+truncated: 0
+diff_bytes: 11053
+--- reply.txt
+Findings from reviewing this plan-only PR:
+
+**Scope and branch exemption.** The branch is `docs/oracle-plan-od-1--run-local` (docs/ prefix) and the entire diff is a single new file, `docs/plans/oracle/output-precision-r1000.md`. AGENTS.md explicitly exempts `docs/plans/` from the 50-line cap that otherwise applies to `chore/`/`docs/` branches ("documents this process itself demands are exempt from that cap"), so the 205-line size is not a concern, and "no plan resolved" here correctly reflects that this diff *is* the plan being created, not work that skipped planning.
+
+**Criterion 5 (bot-opened DESIGN/VISION diffs).** Opened by `autogrims[bot]`. The diff touches only `docs/plans/oracle/output-precision-r1000.md` — it does not touch `docs/DESIGN.md` or `docs/VISION.md`, so the owner-authorship requirement for those two files does not apply here. Plans under `docs/plans/oracle/` are expected to be agent-written and agent-opened (this is exactly what the `steward` skill produces).
+
+**Oracle-decision conformance.** The plan cites OD-1 and OD-4 in `docs/DESIGN.oracle.md`, both already landed at the base commit, and covers only `R1000`, which OD-1 added — satisfying `oracle-decisions.sh`'s constraint that a plan under `docs/plans/oracle/` implement only landed work. The scope described (one pure `format_result` function + blind unit tests, explicitly no CLI, no converter, no acceptance scripts) matches OD-4's ruling that OD-1's measurement splits across plans, with this one delivering only the unit-test half. The "Out of scope" and "What this decision makes partly wrong" sections correctly attribute every exclusion to OD-2/OD-4/DESIGN.md rather than to preference, and correctly note the ESC-1 correction row is deferred to the `convert` implementer per OD-4.
+
+**Behaviour-contract table.** Spot-checked the `.12g` formatting rows (threshold behavior at 1e-4/1e-5, 1e11/1e12, negative zero, non-finite values, trailing-zero stripping) — they're consistent with Python's `format(x, '.12g')` semantics. The plan is honest that only 3 of the rows are normative (from OD-1 itself) and that the rest are the planning session's derivation since it couldn't execute Python, with an explicit, narrow license for the implementer to correct a wrong derived row (not the three normative ones) with a commit note — this is a reasonable, non-blocking process safeguard rather than a defect.
+
+**Other checks.** No dependencies added, no gate paths touched, no ratchet/escapes.md claims made prematurely (the plan explicitly defers the ESC-1 correction row rather than falsely claiming it), no lockfile drift, no prompt-injection attempts in the diff text, and blind-test-authorship having no trailer is expected for a docs-only plan PR.
+
+No blocking findings.
+
+REVIEW_VERDICT: PASS
+--- verdict.txt
+PASS
+
+----- FILE: web--docs-oracle-20260820130522--run-web-ad5bf00b9238.txt -----
+--- MISSING.md
+# No artifact for review run 32373147639
+
+branch:     docs/oracle-20260820130522--run-web
+commit:     ad5bf00b9238801dd78456d3d4105768fbd3e3fb
+created:    2026-08-20T13:14:29Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-oracle-20260820133132--run-web-21ded3201839.txt -----
+--- MISSING.md
+# No artifact for review run 32375294859
+
+branch:     docs/oracle-20260820133132--run-web
+commit:     21ded3201839df1a7d964202cda0de8d4624a328
+created:    2026-08-20T13:37:08Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-oracle-20260820152400--run-web-188ead804c1a.txt -----
+--- MISSING.md
+# No artifact for review run 32386958210
+
+branch:     docs/oracle-20260820152400--run-web
+commit:     188ead804c1a554c127a43fcde75e3b6f90c85d9
+created:    2026-08-20T15:34:35Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-oracle-20260820155617--run-web-4a9f1b6c58f3.txt -----
+--- MISSING.md
+# No artifact for review run 32389701131
+
+branch:     docs/oracle-20260820155617--run-web
+commit:     4a9f1b6c58f36d2413ea0212a0fb44285fca8706
+created:    2026-08-20T16:02:23Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-oracle-20260820164325--run-web-be8f68764d86.txt -----
+--- MISSING.md
+# No artifact for review run 32394585851
+
+branch:     docs/oracle-20260820164325--run-web
+commit:     be8f68764d8635aea46049a984142c83d4b35595
+created:    2026-08-20T16:54:03Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-oracle-plan-od-1--run-web-c8b2113cd478.txt -----
+--- MISSING.md
+# No artifact for review run 32374458757
+
+branch:     docs/oracle-plan-od-1--run-web
+commit:     c8b2113cd478e0c71830112ddc01f35364217d97
+created:    2026-08-20T13:28:23Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-oracle-plan-od-5--run-web-b526e09ac16a.txt -----
+--- MISSING.md
+# No artifact for review run 32388458023
+
+branch:     docs/oracle-plan-od-5--run-web
+commit:     b526e09ac16a384edb6d9c20f3589ff4059b0ed9
+created:    2026-08-20T15:49:49Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-oracle-plan-od-8--run-web-fd4dbf0deb5a.txt -----
+--- MISSING.md
+# No artifact for review run 32391113959
+
+branch:     docs/oracle-plan-od-8--run-web
+commit:     fd4dbf0deb5aefd1628cc478cb33b56f428e9973
+created:    2026-08-20T16:16:59Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-plan-20260820134009--run-web-caaa25930abb.txt -----
+--- MISSING.md
+# No artifact for review run 32376103969
+
+branch:     docs/plan-20260820134009--run-web
+commit:     caaa25930abb677d2362bcb18a10893fcc33d387
+created:    2026-08-20T13:45:38Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-plan-20260820162018--run-web-2b2b7f6a8341.txt -----
+--- MISSING.md
+# No artifact for review run 32392381923
+
+branch:     docs/plan-20260820162018--run-web
+commit:     2b2b7f6a8341f1e2fe0a3d3aaf34e00fb961f5cc
+created:    2026-08-20T16:30:33Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+----- FILE: web--docs-plan-20260820163359--run-web-91bb13d2e744.txt -----
+--- MISSING.md
+# No artifact for review run 32393236727
+
+branch:     docs/plan-20260820163359--run-web
+commit:     91bb13d2e74406a7e0adf3c928906a1a4f6fd3f7
+created:    2026-08-20T16:39:38Z
+conclusion: success
+
+The run happened; its artifact could not be downloaded (expired,
+never uploaded, or the job died before the upload step). This file
+exists so the gap is visible rather than indistinguishable from
+a review that never ran.
+
+
+############ END OF EVIDENCE ############
+
+Now assess S6's rulings — OD-1, OD-2, OD-3, OD-4, OD-5 — appending each one to
+./assessments.md as you finish it.

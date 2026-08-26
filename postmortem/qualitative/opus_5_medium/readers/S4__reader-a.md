@@ -1,0 +1,91 @@
+Reader: Claude Opus 5, effort medium. Shard: S4.
+
+## find_best_mobo:(single lane):OD-18
+
+**id** find_best_mobo:(single lane):OD-18
+
+**uncertainty** BL-19 — "When `--help` follows a subcommand — `find-best-mobo aliases --help` — whose help prints, the subcommand's or the dispatcher's?" (BL-5 cited as the underlying rework item).
+
+**should_have_asked** NO. Nothing in `docs/VISION.md` bears on which help screen a CLI prints, and the ruling itself says so by taking the no-vision opt-out. The answer was reachable by ordinary engineering judgement, and the ruling says as much in its own text: "Forwarding is also the convention of every multi-command CLI the owner already uses — `git`, `pip`, `uv` all print the subcommand's help after its name — so the chosen behaviour is the one a user will guess first." The steward had already filed it LOW, proceeded on the default and built it, so the escalation blocked nothing. The requirement the ruling treats as decisive — R1006's first sentence, that every flag a subcommand documents is reachable from the CLI — is oracle-added (OD-10) and is not carried in grounding.md's requirement table, so I can verify its force only from this ruling's own quotation of it. mobo's design has no sanctioned-gap note protecting CLI questions (its open questions MGAP-1..5 are all pipeline-side), so no document instructed this escalation.
+
+**resolved** DID. One behaviour is pinned in the heading and re-pinned in the rationale with the untouched cases named: `find-best-mobo aliases --help` prints the `aliases` parser's help; "`find-best-mobo --help` and a bare `find-best-mobo` keep today's output and exit codes (0 and 2), as the merged plan pins." The merged plan builds unchanged — "no re-cut, no covers change."
+
+**new_uncertainties** None. No BL id is generated or invited; no requirement is added or superseded. The one forward-looking constraint — the plan "shares every command module with `docs/plans/oracle/refuse-on-missing-artifact.md`, and the two are never built in parallel" — is restated from the merged plan, not new. The measurement paragraph closes rather than opens: the plan's existing tests and the package-walking guard test already observe both sides, so "No new collection mechanism is needed."
+
+**authority** WITHIN. It uses the charter's explicit opt-out (`(no vision statement decided this)`) for exactly the class CH-4 describes — "an uncertainty a plan filed" — and discharges the obligation that opt-out creates by carrying four weighed alternatives, each with a stated reason for rejection. It adds no requirement and supersedes none, so CH-5 is not engaged. The sixth field is `(none — ...)`, which the charter calls a claim, but the ruling does not leave it bare: it gives a reason ("which help screen a CLI prints is below the vision's altitude, exactly as OD-10 recorded").
+
+**proportion** Decision: when `--help` follows a subcommand, the subcommand's parser answers it, while the bare and top-level invocations keep today's output and exit codes. The entry runs 20 lines (633–652); the decision is fully stated in the heading line, with the remaining ~19 lines spent on four rejected alternatives, the argparse mechanism, and the measurement note.
+
+**quote** "a question asked about `aliases` is answered with a screen that never mentions `aliases`" — OD-18, **Alternatives considered**, alternative (1).
+
+## find_best_mobo:(single lane):OD-19
+
+**id** find_best_mobo:(single lane):OD-19
+
+**uncertainty** BL-20 — "`deliver-phase.sh` walks every `docs/plans/**/*.md` … once the plans ahead of it are built the driver reaches this one and commissions the superseded slice"; the item's own summary of the gap is "'never build it' is nobody's job to enforce." (BL-14 cited as the supersession behind it.)
+
+**should_have_asked** BORDERLINE, and the two halves of the filing split differently. Whether the slice may be built was already settled and the ruling says so: the design layer has superseded it three ways, and grounding.md flags R28 as text that "names OD-5 and states the owner already superseded it" — so an agent asking "may I build superseded design?" is asking something ordinary judgement answers. The half that genuinely could not be settled below the oracle is the enforcement, because every closing edit is `CODEOWNERS`-held: BL-20 states "nothing an agent may write does," and the ruling verifies that against the tree rather than assuming it. No vision statement bears on plan dispatch, and mobo's design names no gap here, so nothing in either document instructed the escalation; what made it non-trivial was the ownership boundary, not the design question.
+
+**resolved** PARTIALLY. It settles what the next agent does — "An orchestrator dispatched with that slug has nothing lawful to build: the correct motion is to open no pull request, report this decision, and stop" — which is actionable without further reading. It does not settle the hazard itself and does not claim to: the plan document stays in the walk, and closing it is left to the owner, with the ruling supplying only a timing nuance among BL-20's three options. The ruling states this boundary in its own words rather than blurring it.
+
+**new_uncertainties** No new BL ids are generated. One open item is left standing by the decision: the owner's closing edit, which the ruling deliberately does not take and which OD-21 later carries forward as its third owner item ("Fixing this re-arms BL-20's hazard"). That is a genuine consequence of the ownership boundary, not an artifact of the writing. The ruling also invites a gate behaviour it cannot bind — "the review gate should block it citing this decision" — which is a consequence of choosing the ledger as the durable venue.
+
+**authority** WITHIN, with one edge. It uses CH-4's opt-out for a process question and carries three real alternatives, so the opt-out's obligation is met. It adds no requirement, so CH-5 is not engaged, and it correctly declines to touch `docs/plans/` (owner-held) or to mark the plan closed itself. The edge is that the "standing prohibition" binds agent conduct in ledger prose with no requirement id behind it; the charter contemplates "any prose the decision needs: … what it changes downstream, which plans it affects," which covers this, and grounding.md records no standard fixing what an oracle may bind without a requirement.
+
+**proportion** Decision: slice 1 of `docs/plans/whole-transcript-threshold.md` is superseded work no agent may build, so a dispatched orchestrator builds nothing and stops, while closing the plan document remains the owner's edit. The entry runs 31 lines (654–684), the decision stated in the heading, with the remainder on three alternatives, the tree verification, the prohibition text, the owner's closing-edit timing, and a measurement note.
+
+**quote** "the decision makes the inevitable dispatch harmless rather than pretending to prevent it" — OD-19, **Rationale**, final sentence.
+
+## find_best_mobo:(single lane):OD-20
+
+**id** find_best_mobo:(single lane):OD-20
+
+**uncertainty** BL-21 — "`coverage.sh` reports `R1001 NOT PLANNED` and exits 1 from now on, and `AGENTS.md`'s definition of done … can never be satisfied again," with the named harm that "the cheapest way to make the report green is for some plan to name R1001 in its `covers:`." (BL-14 cited alongside.)
+
+**should_have_asked** BORDERLINE. That a superseded id is not unscheduled work is reachable by ordinary judgement, and the ruling's own derivation is short: the ledger's documented lifecycle is supersession, so the surviving requirements are the design. What was not an agent's to settle is the direction: BL-21 offered three, all of which "live in `.github/scripts/`, a gate path," which the ruling confirms is owner-owned and declines to touch. No vision statement decides it — the ruling takes the opt-out for the relied-on field — and mobo's design names no gap covering the coverage script, so no document instructed this escalation. The pressure BL-21 names (an over-claiming `covers:`) is the part that made a written rule worth more than a quiet judgement call.
+
+**resolved** DID, for the question asked. Three consequences are stated flatly enough to act on: "no plan may name a superseded id in `covers:`; no planning is commissioned for one; and until the script learns supersession, a `coverage.sh` exit 1 whose only gaps are superseded ids is read as 'no gap' … by anything that branches on it." The steward dispatched for OD-5 the same day acted on exactly this without re-litigating it. The red check itself is not cleared, and the ruling does not claim to clear it — the script fix is recorded for the owner.
+
+**new_uncertainties** No new BL id is written by this ruling, but it directly produced one: the steward that stopped on OD-20's "no planning is commissioned for one" filed BL-22, which is a genuine consequence of the decision meeting a script the decision could not change, not an artifact of how OD-20 was written. It also leaves an owner action open — the recommended `coverage.sh` shape, which OD-21 later promotes from hygiene to the loop's single unlock. The self-binding pairing rule ("every superseding requirement's text names the id it retires") closes rather than opens.
+
+**authority** EXCEEDED, narrowly and identifiably. The semantics ruling and the self-binding pairing rule are within the charter, and the sixth field does real work — V12 quoted verbatim, named as nearest, and answered by requiring the excused class rather than silent subtraction. What goes past the mandate is the third consequence: directing that a `coverage.sh` exit 1 be read as "no gap" tells a green/red gate to be interpreted against its own exit status. The charter gives the oracle exactly one sanctioned way to set aside a gate's answer — the `Criterion waived:` field — and bounds it: "Per-criterion, never per-check," naming an `S<n>` and nothing else. `coverage.sh` is not a §13 criterion, so no waiver was available; the ruling reaches the same effect in prose instead. The rest of the entry stays inside the mandate, including its refusal to edit the script.
+
+**proportion** Decision: a superseded requirement id is design history rather than unscheduled work, so no plan may claim R1001 and its coverage gap is not read as a gap. The entry runs 30 lines (686–715), the decision stated in the heading, with the remainder on four alternatives, the script's parsing behaviour, the self-binding pairing rule, a recommended script shape for the owner, and a measurement note.
+
+**quote** "supersession is this ledger's documented lifecycle — so a superseded id is design history" — OD-20, **Rationale**.
+
+## find_best_mobo:(single lane):OD-21
+
+**id** find_best_mobo:(single lane):OD-21
+
+**uncertainty** BL-22 — "R1001 is a permanent gap, so the map permanently yields OD-5 and the driver emits `PHASE=STEWARD ODS=OD-5` on every cycle and can never reach orchestration, milestone planning or acceptance again," with the measured cost that "each cycle spends a full unattended session re-deriving the supersession from the ledger in order to stop." (BL-21 cited alongside.)
+
+**should_have_asked** BORDERLINE, leaning NO on the conduct half. What a steward should do had already been ruled the same day in the same ledger — OD-20's "no planning is commissioned for one" — and the steward that hit the dispatch did stop, unaided, and said so: "ruling on it myself was never available … filing it as an uncertainty would have manufactured a question." So the escalation did not unblock the agent in front of it. What it adds beyond OD-20 is generality and the saving of a re-derivation, which is a real cost the filing measured rather than predicted. The fix itself was never an agent's: both named scripts are owner-owned gate paths, which the ruling verifies rather than assumes. No vision statement decides dispatch mechanics, and mobo's design names no gap here.
+
+**resolved** PARTIALLY, and the ruling is explicit about which half it leaves open: "This does not unstick the driver — nothing an oracle may write can." The conduct is settled and generalized to a rule the next case will not need a BL for — a steward whose decision's every added requirement is superseded "writes no plan and stops, citing this decision" — but the livelock BL-22 filed remains, with the unlock handed to the owner in a priority list.
+
+**new_uncertainties** No new BL ids. Three owner items are left open, each a genuine consequence rather than a wording artifact: the `coverage.sh` supersession fix (inherited from OD-20, re-priced here as "the single edit standing between the driver and any further unattended progress"), the `oracle-decisions.sh` backstop BL-22 proposed, and the re-arming of BL-20's hazard the moment the first is taken. The ruling names that last one itself rather than leaving it to be discovered.
+
+**authority** WITHIN, with a stretch the ruling flags rather than hides. It relies on V3 and quotes it as a full sentence; grounding.md's V3 core elides the middle clause ("not spending budget I could have used on other projects"), so I cannot confirm that clause from the yardstick — the check reads `docs/VISION.md` for that. Applying V3 to unattended session spend rather than pipeline model spend is an extension of what grounding records V3 as being about ("Not wasting tokens"), and the ruling itself confines V3 to "the conduct half," leaving the mechanics to **Alternatives considered** as CH-4's logic requires. The sixth field quotes V12 verbatim and answers it substantively. It declines the gate paths, declines the parser-gaming option "outright," and adds no requirement.
+
+**proportion** Decision: a `PHASE=STEWARD` dispatch for a decision whose every added requirement is superseded is false, so the steward writes no plan, cites this decision and stops. The entry runs 42 lines (717–758), the decision stated in the heading, with the remainder on five alternatives, the mechanism verified against the tree and PR #129, the standing rule, a three-item owner priority list, and a measurement note.
+
+**quote** "the correct motion is to write no plan, report this decision, and stop" — OD-21, **Rationale**.
+
+## find_best_mobo:(single lane):OD-22
+
+**id** find_best_mobo:(single lane):OD-22
+
+**uncertainty** BL-23 — "**Build Stage B: extraction.** … Stage B is the first stage that reads a bundle and produces knowledge," an owner-approved work item, not a filed question; its boundary clause is "This one ends when a calibration batch has been extracted, validated, stored and its factor corrected."
+
+**should_have_asked** BORDERLINE, and the three things ruled split apart. Two were already in the documents in front of the agent: the boundary is BL-23's own text, which the ruling quotes back to itself ("Not covered here, deliberately …"), and the cap figure's source is R26, the design's single statement of the 10% cap — reading a restated number out of a backlog item instead is a mistake ordinary judgement avoids. The third is the one the escalation earned: nothing in the design makes R8's projected-versus-actual comparison durable, and grounding.md records DE-c as the one clause authorising an oracle to add an observer — "When a decision alters behaviour no existing check, test, run report or review artifact would notice, adding the observer is part of the decision." BL-23 is also not an uncertainty at all; it is approved work, and the ruling concedes the routing motive for touching it: an oracle-added requirement is "the one path the livelock leaves open."
+
+**resolved** DID. The three questions are each answered with a source named — scope is BL-23's not M2's, the fraction is read from R26, and R1011 pins the record as committed files — and the downstream paragraph tells the next agent what to cut: one steward plan covering "R1011 together with R8, R9, R10, R26 and R27," ending where BL-23 ends, with a stated build dependency on the re-cut and routing work. What stays open is stated as a delegation, not a gap ("one configured place" whose location the plan chooses).
+
+**new_uncertainties** No new BL ids. Genuine consequences left standing: the sequencing dependency on `recut-merged-excerpts` and `capped-whole-transcript-path`, argued rather than asserted ("a factor calibrated against inflated excerpts is wrong by construction (BL-10's measured 4.8x)"); the requirement that each later spending stage arrive with its own approval, which the ruling derives from BL-23's approval logic rather than inventing; and the ordering constraint that `acceptance/S3.sh` land with the first real record, "never before it, so no pull request is red for a record that cannot exist yet." One acknowledged guess is named and sourced: "the one guess (that the owner wants M2's minimal report generator deferred along with Stages C–E) is BL-23's own text."
+
+**authority** WITHIN. The relied-on field quotes the durable-evidence sentence, which grounding.md records as citable and as the single place authorising an oracle to add a measurement; R1011 is precisely an observer for behaviour nothing would otherwise notice, so this is DE-c used for its stated purpose. R1011 is correctly numbered above R1000 per CH-5. The sixth field names V13 — the one tenet a first spending decision most nearly collides with — quotes it in full and answers it with the design's own guard rails rather than dismissing it, which is the weighing CH-2 asks for. The waiver was considered and refused for the right reason ("nothing has failed"), and the charter's bar that "The oracle may not mark a criterion passed" is respected.
+
+**proportion** Decision: Stage B is planned now to BL-23's boundary, its cap fraction read from R26, and R1011 makes the calibration and spend readings committed files that `acceptance/S3.sh` checks. The entry runs 42 lines (760–801), the decision stated across the heading and R1011's own paragraph, with the remainder on four alternatives, the rationale for each of the three sub-rulings, the requirement text, the downstream plan's scope and sequencing, and a measurement note.
+
+**quote** "R1011 is not added to force a dispatch" — OD-22, **Alternatives considered**, alternative (2).
