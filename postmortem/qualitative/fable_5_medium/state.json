@@ -87,5 +87,11 @@
     "findings": "done"
   },
   "note": "Checkpointing directive arrived after all 10 readers had completed; readers/ files and this state file were written retroactively from the completed outputs. Shards were cut 11/11/5/5/5 before Rule 3 arrived; not re-cut to avoid re-running paid-for readers.",
-  "last_updated": "2026-08-26T18:38:15Z"
+  "last_updated": "2026-08-26T21:56:34Z",
+  "resume": {
+    "session": "2026-08-26 resumed",
+    "audit": "resume-audit.md",
+    "readers_redispatched": [],
+    "grounding": "reused"
+  }
 }
