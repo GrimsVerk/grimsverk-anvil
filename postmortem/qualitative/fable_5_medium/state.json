@@ -1,0 +1,91 @@
+{
+  "model": "Claude Fable 5",
+  "effort": "medium",
+  "slug": "fable_5_medium",
+  "phase_a": {
+    "grounding": "done",
+    "inventory": "done",
+    "spawn_interface": "done"
+  },
+  "shards": [
+    {
+      "id": "mobo-od1-11",
+      "rulings": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-4",
+        "OD-5",
+        "OD-6",
+        "OD-7",
+        "OD-8",
+        "OD-9",
+        "OD-10",
+        "OD-11"
+      ],
+      "reader_a": "done",
+      "reader_b": "done"
+    },
+    {
+      "id": "mobo-od12-22",
+      "rulings": [
+        "OD-12",
+        "OD-13",
+        "OD-14",
+        "OD-15",
+        "OD-16",
+        "OD-17",
+        "OD-18",
+        "OD-19",
+        "OD-20",
+        "OD-21",
+        "OD-22"
+      ],
+      "reader_a": "done",
+      "reader_b": "done"
+    },
+    {
+      "id": "anvil-web-od1-5",
+      "rulings": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-4",
+        "OD-5"
+      ],
+      "reader_a": "done",
+      "reader_b": "done"
+    },
+    {
+      "id": "anvil-web-od6-10",
+      "rulings": [
+        "OD-6",
+        "OD-7",
+        "OD-8",
+        "OD-9",
+        "OD-10"
+      ],
+      "reader_a": "done",
+      "reader_b": "done"
+    },
+    {
+      "id": "anvil-local-od1-5",
+      "rulings": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-4",
+        "OD-5"
+      ],
+      "reader_a": "done",
+      "reader_b": "done"
+    }
+  ],
+  "phase_c": {
+    "assessments": "done",
+    "disagreements": "done",
+    "findings": "done"
+  },
+  "note": "Checkpointing directive arrived after all 10 readers had completed; readers/ files and this state file were written retroactively from the completed outputs. Shards were cut 11/11/5/5/5 before Rule 3 arrived; not re-cut to avoid re-running paid-for readers.",
+  "last_updated": "2026-08-26T18:38:15Z"
+}
