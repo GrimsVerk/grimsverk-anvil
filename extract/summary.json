@@ -1,0 +1,1839 @@
+{
+ "total": 1034,
+ "by_lane_round_class": {
+  "local|setup": {
+   "setup_step": 27,
+   "setup_github_run": 4,
+   "finding_recorded": 6,
+   "finding_update": 1
+  },
+  "local|2.0": {
+   "phase_entered": 2,
+   "worker_dispatch_log": 1,
+   "readiness_check_started": 1,
+   "readiness_check": 1,
+   "budget_reading": 1,
+   "worker_dispatched": 1,
+   "evidence_landing": 1,
+   "evidence_collected": 2,
+   "finding_recorded": 2
+  },
+  "local|2.1": {
+   "setup_step": 11,
+   "phase_entered": 6,
+   "readiness_check_started": 1,
+   "readiness_check": 1,
+   "budget_reading": 1,
+   "worker_dispatched": 1,
+   "pr_wait": 4,
+   "pr_red": 3,
+   "fix_session_dispatched": 3,
+   "run_stop_reason": 1,
+   "evidence_landing": 1,
+   "evidence_collected": 2,
+   "finding_recorded": 2
+  },
+  "local|2.2": {
+   "setup_step": 10,
+   "run_started": 1,
+   "budget_reading": 2,
+   "phase_entered": 9,
+   "worker_dispatched": 2,
+   "worker_dispatch_log": 1,
+   "pr_wait": 6,
+   "pr_red": 4,
+   "fix_session_dispatched": 4,
+   "run_stop_reason": 2,
+   "readiness_check_started": 1,
+   "readiness_check": 1,
+   "evidence_landing": 1,
+   "evidence_collected": 2,
+   "evidence_commit_failed": 1,
+   "finding_recorded": 9,
+   "finding_update": 3,
+   "review_collected": 1,
+   "review_indexed": 1,
+   "review_collection_summary": 1,
+   "worker_result": 1
+  },
+  "local|3.1": {
+   "phase_entered": 6,
+   "run_event": 1,
+   "readiness_check_started": 1,
+   "readiness_check": 1,
+   "budget_reading": 1,
+   "worker_dispatched": 1,
+   "pr_wait": 3,
+   "pr_red": 2,
+   "fix_session_dispatched": 2,
+   "run_stop_reason": 1,
+   "evidence_landing": 1,
+   "evidence_collected": 2,
+   "setup_step": 5,
+   "finding_recorded": 5,
+   "finding_update": 1
+  },
+  "local|3.2": {
+   "setup_step": 9,
+   "run_started": 1,
+   "budget_reading": 3,
+   "phase_entered": 42,
+   "worker_dispatched": 27,
+   "worker_dispatch_log": 9,
+   "pr_wait": 10,
+   "run_event": 4,
+   "pr_red": 3,
+   "fix_session_dispatched": 3,
+   "pr_merged": 5,
+   "pr_open_failed": 14,
+   "worker_failed": 2,
+   "readiness_check_started": 2,
+   "readiness_check": 2,
+   "pr_open_failed_detail": 9,
+   "evidence_landing": 1,
+   "evidence_collected": 2,
+   "finding_recorded": 3,
+   "finding_update": 1,
+   "review_collected": 5,
+   "review_indexed": 5,
+   "review_collection_summary": 1,
+   "worker_result": 9,
+   "spawn_worker_note": 2
+  },
+  "local|3.3": {
+   "setup_step": 9,
+   "phase_entered": 2,
+   "readiness_check_started": 1,
+   "readiness_check": 1,
+   "budget_reading": 1,
+   "budget_rebaseline": 1,
+   "worker_dispatched": 1,
+   "evidence_landing": 1,
+   "worker_killed": 1,
+   "evidence_collected": 2,
+   "finding_recorded": 5,
+   "finding_update": 1
+  },
+  "local|3.4": {
+   "setup_step": 4,
+   "phase_entered": 3,
+   "worker_dispatch_log": 1,
+   "readiness_check_started": 2,
+   "readiness_check": 1,
+   "budget_reading": 4,
+   "worker_dispatched": 2,
+   "finding_recorded": 3
+  },
+  "local|3.5": {
+   "setup_step": 4,
+   "phase_entered": 6,
+   "worker_dispatch_log": 1,
+   "run_event": 3,
+   "readiness_check_started": 1,
+   "readiness_check": 1,
+   "budget_reading": 4,
+   "worker_dispatched": 1,
+   "worker_branch_relocated": 1,
+   "pr_wait": 1,
+   "pr_merged": 1,
+   "setup_problem": 1,
+   "evidence_landing": 1,
+   "evidence_collected": 2,
+   "finding_recorded": 5,
+   "finding_update": 1,
+   "redaction_logged": 2
+  },
+  "local|3.6": {
+   "setup_github_run": 1,
+   "phase_entered": 11,
+   "run_event": 1,
+   "worker_dispatch_log": 2,
+   "evidence_unrecoverable": 2,
+   "readiness_check_started": 1,
+   "readiness_check": 1,
+   "budget_reading": 9,
+   "worker_dispatched": 5,
+   "pr_wait": 3,
+   "pr_merged": 3,
+   "worker_branch_relocated": 2,
+   "worker_failed": 2,
+   "livelock_counter": 1,
+   "run_stop_reason": 4,
+   "evidence_landing": 1,
+   "evidence_collected": 2,
+   "branch_sweep": 2,
+   "finding_recorded": 4,
+   "setup_step": 5
+  },
+  "local|final": {
+   "ruling_issued": 5,
+   "commit_landed": 6,
+   "run_started": 1,
+   "budget_reading": 9,
+   "phase_entered": 8,
+   "worker_dispatched": 5,
+   "worker_dispatch_log": 4,
+   "pr_wait": 3,
+   "merge_commit": 4,
+   "pr_merged": 3,
+   "worker_branch_relocated": 2,
+   "worker_failed": 2,
+   "livelock_counter": 1,
+   "run_stop_reason": 4,
+   "run_stopped": 1,
+   "backlog_item_present": 5,
+   "review_collected": 3,
+   "review_indexed": 3,
+   "review_collection_summary": 1,
+   "worker_result": 4,
+   "spawn_worker_note": 5
+  },
+  "local|None": {
+   "ledger_commit": 48,
+   "lane_handshake_result": 5
+  },
+  "web|setup": {
+   "setup_step": 16,
+   "finding_recorded": 9
+  },
+  "web|4": {
+   "run_started": 1,
+   "setup_step": 17,
+   "run_stopped": 1,
+   "finding_recorded": 7
+  },
+  "web|2.1": {
+   "run_started": 1,
+   "setup_step": 8,
+   "review_artifact_missing": 1,
+   "run_stopped": 1,
+   "review_indexed": 1,
+   "review_collection_summary": 1,
+   "finding_recorded": 9
+  },
+  "web|3": {
+   "ruling_issued": 3,
+   "setup_step": 10,
+   "run_started": 1,
+   "phase_entered": 1,
+   "run_event": 10,
+   "worker_dispatch_log": 1,
+   "review_artifact_missing": 2,
+   "run_stopped": 1,
+   "review_indexed": 2,
+   "review_collection_summary": 1,
+   "finding_recorded": 9
+  },
+  "web|3.1": {
+   "ruling_issued": 3,
+   "setup_step": 6,
+   "phase_entered": 2,
+   "run_started": 1,
+   "run_event": 8,
+   "worker_dispatch_log": 1,
+   "review_artifact_missing": 1,
+   "run_stopped": 1,
+   "review_indexed": 1,
+   "review_collection_summary": 1,
+   "finding_recorded": 5
+  },
+  "web|3.2": {
+   "setup_step": 6,
+   "phase_entered": 17,
+   "run_event": 23,
+   "finding_recorded": 7
+  },
+  "web|3.4": {
+   "worker_dispatch_log": 1,
+   "branch_salvage": 1,
+   "ledger_duplicate_content": 1,
+   "finding_recorded": 5,
+   "redaction_logged": 2
+  },
+  "web|3.6": {
+   "setup_step": 7,
+   "phase_entered": 14,
+   "run_event": 10,
+   "finding_recorded": 4
+  },
+  "web|final": {
+   "ruling_issued": 10,
+   "commit_landed": 13,
+   "iteration_summary": 11,
+   "worker_dispatch_log": 12,
+   "review_artifact_missing": 11,
+   "merge_commit": 12,
+   "worker_log_body_minimal": 1,
+   "dispatch_without_outcome": 1,
+   "backlog_item_present": 11,
+   "review_indexed": 11,
+   "review_collection_summary": 1
+  },
+  "web|None": {
+   "ledger_commit": 58,
+   "ledger_merge_commit": 7
+  }
+ },
+ "by_lane_round_phase": {
+  "local|setup": {
+   "(none)": 38
+  },
+  "local|2.0": {
+   "ORACLE": 3,
+   "(none)": 9
+  },
+  "local|2.1": {
+   "(none)": 27,
+   "ORACLE": 2,
+   "WAIT": 8
+  },
+  "local|2.2": {
+   "(none)": 47,
+   "ORACLE": 4,
+   "WAIT": 12
+  },
+  "local|3.1": {
+   "ORACLE": 2,
+   "WAIT": 7,
+   "(none)": 24
+  },
+  "local|3.2": {
+   "(none)": 111,
+   "ORACLE": 29,
+   "WAIT": 22,
+   "MERGE": 2,
+   "STEWARD": 10
+  },
+  "local|3.3": {
+   "(none)": 24,
+   "ORACLE": 2
+  },
+  "local|3.4": {
+   "(none)": 16,
+   "ORACLE": 4
+  },
+  "local|3.5": {
+   "(none)": 25,
+   "ORACLE": 3,
+   "WAIT": 3,
+   "MERGE": 1,
+   "SETUP": 3,
+   "STOP": 1
+  },
+  "local|3.6": {
+   "(none)": 45,
+   "ORACLE": 3,
+   "WAIT": 7,
+   "MERGE": 1,
+   "STEWARD": 6
+  },
+  "local|final": {
+   "ORACLE": 9,
+   "(none)": 59,
+   "WAIT": 6,
+   "STEWARD": 5
+  },
+  "local|None": {
+   "(none)": 53
+  },
+  "web|setup": {
+   "(none)": 25
+  },
+  "web|4": {
+   "(none)": 26
+  },
+  "web|2.1": {
+   "(none)": 22
+  },
+  "web|3": {
+   "ORACLE": 6,
+   "(none)": 34,
+   "WAIT": 1
+  },
+  "web|3.1": {
+   "ORACLE": 6,
+   "(none)": 22,
+   "SETUP": 1,
+   "WAIT": 1
+  },
+  "web|3.2": {
+   "(none)": 36,
+   "SETUP": 1,
+   "ORACLE": 8,
+   "STEWARD": 5,
+   "PLAN": 2,
+   "ORCHESTRATE": 1
+  },
+  "web|3.4": {
+   "ORACLE": 1,
+   "(none)": 9
+  },
+  "web|3.6": {
+   "(none)": 20,
+   "SETUP": 1,
+   "ORACLE": 6,
+   "PLAN": 3,
+   "STEWARD": 3,
+   "STOP": 1,
+   "WAIT": 1
+  },
+  "web|final": {
+   "ORACLE": 22,
+   "(none)": 60,
+   "STEWARD": 6,
+   "PLAN": 6
+  },
+  "web|None": {
+   "(none)": 65
+  }
+ },
+ "by_lane_round_tier": {
+  "local|setup": {
+   "C": 34,
+   "A": 4
+  },
+  "local|2.0": {
+   "C": 3,
+   "B": 1,
+   "A": 8
+  },
+  "local|2.1": {
+   "C": 14,
+   "A": 23
+  },
+  "local|2.2": {
+   "C": 26,
+   "A": 36,
+   "B": 1
+  },
+  "local|3.1": {
+   "C": 14,
+   "A": 19
+  },
+  "local|3.2": {
+   "C": 33,
+   "A": 132,
+   "B": 9
+  },
+  "local|3.3": {
+   "C": 16,
+   "A": 10
+  },
+  "local|3.4": {
+   "C": 8,
+   "B": 1,
+   "A": 11
+  },
+  "local|3.5": {
+   "C": 18,
+   "B": 1,
+   "A": 17
+  },
+  "local|3.6": {
+   "A": 47,
+   "C": 13,
+   "B": 2
+  },
+  "local|final": {
+   "C": 17,
+   "D": 10,
+   "A": 48,
+   "B": 4
+  },
+  "local|None": {
+   "D": 48,
+   "A": 5
+  },
+  "web|setup": {
+   "C": 25
+  },
+  "web|4": {
+   "C": 26
+  },
+  "web|2.1": {
+   "C": 22
+  },
+  "web|3": {
+   "C": 40,
+   "B": 1
+  },
+  "web|3.1": {
+   "C": 29,
+   "B": 1
+  },
+  "web|3.2": {
+   "C": 53
+  },
+  "web|3.4": {
+   "B": 1,
+   "C": 8,
+   "D": 1
+  },
+  "web|3.6": {
+   "C": 35
+  },
+  "web|final": {
+   "C": 55,
+   "D": 25,
+   "B": 14
+  },
+  "web|None": {
+   "D": 65
+  }
+ },
+ "nulls": {
+  "iteration": {
+   "setup_step": 154,
+   "setup_github_run": 5,
+   "finding_recorded": 99,
+   "finding_update": 8,
+   "worker_dispatch_log": 34,
+   "readiness_check_started": 11,
+   "readiness_check": 10,
+   "budget_reading": 35,
+   "worker_dispatched": 46,
+   "evidence_landing": 8,
+   "evidence_collected": 16,
+   "pr_wait": 30,
+   "pr_red": 12,
+   "fix_session_dispatched": 12,
+   "run_stop_reason": 12,
+   "run_started": 7,
+   "evidence_commit_failed": 1,
+   "review_collected": 9,
+   "review_indexed": 24,
+   "review_collection_summary": 7,
+   "worker_result": 14,
+   "run_event": 53,
+   "pr_merged": 12,
+   "pr_open_failed": 14,
+   "worker_failed": 6,
+   "pr_open_failed_detail": 9,
+   "spawn_worker_note": 7,
+   "budget_rebaseline": 1,
+   "worker_killed": 1,
+   "worker_branch_relocated": 5,
+   "setup_problem": 1,
+   "redaction_logged": 4,
+   "evidence_unrecoverable": 2,
+   "livelock_counter": 2,
+   "branch_sweep": 2,
+   "ruling_issued": 21,
+   "commit_landed": 19,
+   "merge_commit": 16,
+   "run_stopped": 5,
+   "backlog_item_present": 16,
+   "ledger_commit": 106,
+   "lane_handshake_result": 5,
+   "review_artifact_missing": 15,
+   "phase_entered": 5,
+   "branch_salvage": 1,
+   "ledger_duplicate_content": 1,
+   "worker_log_body_minimal": 1,
+   "dispatch_without_outcome": 1,
+   "ledger_merge_commit": 7
+  },
+  "phase": {
+   "setup_step": 154,
+   "setup_github_run": 5,
+   "finding_recorded": 99,
+   "finding_update": 8,
+   "readiness_check_started": 11,
+   "readiness_check": 10,
+   "budget_reading": 35,
+   "worker_dispatched": 46,
+   "evidence_landing": 8,
+   "evidence_collected": 16,
+   "pr_red": 12,
+   "fix_session_dispatched": 12,
+   "run_stop_reason": 12,
+   "run_started": 7,
+   "evidence_commit_failed": 1,
+   "review_collected": 9,
+   "review_indexed": 24,
+   "review_collection_summary": 7,
+   "worker_result": 14,
+   "run_event": 50,
+   "pr_merged": 12,
+   "pr_open_failed": 14,
+   "worker_failed": 6,
+   "pr_open_failed_detail": 9,
+   "spawn_worker_note": 7,
+   "budget_rebaseline": 1,
+   "worker_killed": 1,
+   "worker_branch_relocated": 5,
+   "redaction_logged": 4,
+   "evidence_unrecoverable": 2,
+   "livelock_counter": 2,
+   "branch_sweep": 2,
+   "commit_landed": 19,
+   "merge_commit": 16,
+   "run_stopped": 5,
+   "backlog_item_present": 16,
+   "ledger_commit": 106,
+   "lane_handshake_result": 5,
+   "review_artifact_missing": 15,
+   "branch_salvage": 1,
+   "ledger_duplicate_content": 1,
+   "worker_log_body_minimal": 1,
+   "ledger_merge_commit": 7
+  },
+  "pr_number": {
+   "setup_step": 143,
+   "setup_github_run": 5,
+   "finding_recorded": 99,
+   "finding_update": 8,
+   "phase_entered": 115,
+   "worker_dispatch_log": 34,
+   "readiness_check_started": 11,
+   "readiness_check": 10,
+   "budget_reading": 35,
+   "worker_dispatched": 46,
+   "evidence_landing": 8,
+   "evidence_collected": 16,
+   "fix_session_dispatched": 12,
+   "run_stop_reason": 12,
+   "run_started": 7,
+   "evidence_commit_failed": 1,
+   "review_collected": 9,
+   "review_indexed": 24,
+   "review_collection_summary": 7,
+   "worker_result": 14,
+   "pr_open_failed": 14,
+   "worker_failed": 6,
+   "pr_open_failed_detail": 9,
+   "spawn_worker_note": 7,
+   "budget_rebaseline": 1,
+   "worker_killed": 1,
+   "run_event": 26,
+   "worker_branch_relocated": 5,
+   "setup_problem": 1,
+   "redaction_logged": 4,
+   "evidence_unrecoverable": 2,
+   "livelock_counter": 2,
+   "branch_sweep": 2,
+   "ruling_issued": 21,
+   "commit_landed": 19,
+   "run_stopped": 5,
+   "backlog_item_present": 16,
+   "ledger_commit": 106,
+   "lane_handshake_result": 5,
+   "review_artifact_missing": 15,
+   "branch_salvage": 1,
+   "ledger_duplicate_content": 1,
+   "worker_log_body_minimal": 1,
+   "dispatch_without_outcome": 1,
+   "ledger_merge_commit": 7
+  },
+  "commit_sha": {
+   "setup_step": 154,
+   "setup_github_run": 5,
+   "finding_recorded": 99,
+   "finding_update": 8,
+   "phase_entered": 129,
+   "worker_dispatch_log": 34,
+   "readiness_check_started": 11,
+   "readiness_check": 10,
+   "budget_reading": 35,
+   "worker_dispatched": 46,
+   "evidence_landing": 8,
+   "evidence_collected": 16,
+   "pr_wait": 30,
+   "pr_red": 12,
+   "fix_session_dispatched": 12,
+   "run_stop_reason": 12,
+   "run_started": 7,
+   "evidence_commit_failed": 1,
+   "review_collection_summary": 7,
+   "worker_result": 14,
+   "run_event": 60,
+   "pr_merged": 12,
+   "pr_open_failed": 14,
+   "worker_failed": 6,
+   "pr_open_failed_detail": 9,
+   "spawn_worker_note": 7,
+   "budget_rebaseline": 1,
+   "worker_killed": 1,
+   "worker_branch_relocated": 5,
+   "setup_problem": 1,
+   "redaction_logged": 4,
+   "evidence_unrecoverable": 2,
+   "livelock_counter": 2,
+   "branch_sweep": 2,
+   "ruling_issued": 21,
+   "run_stopped": 5,
+   "backlog_item_present": 16,
+   "lane_handshake_result": 5,
+   "worker_log_body_minimal": 1,
+   "dispatch_without_outcome": 1
+  },
+  "worker_id": {
+   "setup_step": 154,
+   "setup_github_run": 5,
+   "finding_recorded": 99,
+   "finding_update": 8,
+   "readiness_check_started": 11,
+   "readiness_check": 10,
+   "budget_reading": 35,
+   "phase_entered": 118,
+   "evidence_landing": 8,
+   "evidence_collected": 16,
+   "pr_wait": 30,
+   "pr_red": 12,
+   "fix_session_dispatched": 12,
+   "run_stop_reason": 12,
+   "run_started": 7,
+   "evidence_commit_failed": 1,
+   "review_collected": 9,
+   "review_indexed": 24,
+   "review_collection_summary": 7,
+   "run_event": 60,
+   "pr_merged": 12,
+   "pr_open_failed": 14,
+   "worker_failed": 2,
+   "pr_open_failed_detail": 9,
+   "spawn_worker_note": 7,
+   "budget_rebaseline": 1,
+   "worker_killed": 1,
+   "worker_branch_relocated": 5,
+   "setup_problem": 1,
+   "redaction_logged": 4,
+   "livelock_counter": 2,
+   "branch_sweep": 2,
+   "ruling_issued": 21,
+   "commit_landed": 19,
+   "merge_commit": 16,
+   "run_stopped": 5,
+   "backlog_item_present": 16,
+   "ledger_commit": 106,
+   "lane_handshake_result": 5,
+   "review_artifact_missing": 15,
+   "branch_salvage": 1,
+   "ledger_duplicate_content": 1,
+   "ledger_merge_commit": 7
+  },
+  "exit_code": {
+   "setup_step": 154,
+   "setup_github_run": 5,
+   "finding_recorded": 99,
+   "finding_update": 8,
+   "phase_entered": 129,
+   "worker_dispatch_log": 34,
+   "readiness_check_started": 11,
+   "readiness_check": 10,
+   "budget_reading": 35,
+   "worker_dispatched": 46,
+   "evidence_landing": 8,
+   "evidence_collected": 16,
+   "pr_wait": 30,
+   "pr_red": 12,
+   "fix_session_dispatched": 12,
+   "run_stop_reason": 12,
+   "run_started": 7,
+   "evidence_commit_failed": 1,
+   "review_collected": 9,
+   "review_indexed": 24,
+   "review_collection_summary": 7,
+   "run_event": 60,
+   "pr_merged": 12,
+   "pr_open_failed": 14,
+   "worker_failed": 2,
+   "pr_open_failed_detail": 9,
+   "spawn_worker_note": 7,
+   "budget_rebaseline": 1,
+   "worker_killed": 1,
+   "worker_branch_relocated": 5,
+   "setup_problem": 1,
+   "redaction_logged": 4,
+   "evidence_unrecoverable": 2,
+   "livelock_counter": 2,
+   "branch_sweep": 2,
+   "ruling_issued": 21,
+   "commit_landed": 19,
+   "merge_commit": 16,
+   "backlog_item_present": 16,
+   "ledger_commit": 106,
+   "lane_handshake_result": 5,
+   "run_stopped": 4,
+   "review_artifact_missing": 15,
+   "branch_salvage": 1,
+   "ledger_duplicate_content": 1,
+   "iteration_summary": 11,
+   "worker_log_body_minimal": 1,
+   "dispatch_without_outcome": 1,
+   "ledger_merge_commit": 7
+  },
+  "verdict": {
+   "setup_step": 154,
+   "setup_github_run": 5,
+   "finding_recorded": 99,
+   "finding_update": 8,
+   "phase_entered": 129,
+   "worker_dispatch_log": 34,
+   "readiness_check_started": 11,
+   "budget_reading": 35,
+   "worker_dispatched": 46,
+   "evidence_landing": 8,
+   "evidence_collected": 16,
+   "pr_wait": 30,
+   "pr_red": 12,
+   "fix_session_dispatched": 12,
+   "run_stop_reason": 12,
+   "run_started": 7,
+   "evidence_commit_failed": 1,
+   "review_collection_summary": 7,
+   "worker_result": 14,
+   "run_event": 60,
+   "pr_merged": 12,
+   "pr_open_failed": 14,
+   "worker_failed": 6,
+   "pr_open_failed_detail": 9,
+   "spawn_worker_note": 7,
+   "budget_rebaseline": 1,
+   "worker_killed": 1,
+   "worker_branch_relocated": 5,
+   "setup_problem": 1,
+   "redaction_logged": 4,
+   "evidence_unrecoverable": 2,
+   "livelock_counter": 2,
+   "branch_sweep": 2,
+   "ruling_issued": 21,
+   "commit_landed": 19,
+   "merge_commit": 16,
+   "run_stopped": 5,
+   "backlog_item_present": 16,
+   "ledger_commit": 106,
+   "lane_handshake_result": 5,
+   "branch_salvage": 1,
+   "ledger_duplicate_content": 1,
+   "iteration_summary": 11,
+   "worker_log_body_minimal": 1,
+   "dispatch_without_outcome": 1,
+   "ledger_merge_commit": 7
+  },
+  "run_id": {
+   "setup_step": 43,
+   "setup_github_run": 5,
+   "finding_recorded": 20,
+   "finding_update": 1,
+   "redaction_logged": 4,
+   "ruling_issued": 21,
+   "commit_landed": 19,
+   "merge_commit": 16,
+   "backlog_item_present": 16,
+   "ledger_commit": 106,
+   "lane_handshake_result": 5,
+   "branch_salvage": 1,
+   "ledger_duplicate_content": 1,
+   "ledger_merge_commit": 7
+  },
+  "ts_utc": {
+   "setup_step": 53,
+   "finding_recorded": 99,
+   "finding_update": 8,
+   "readiness_check_started": 11,
+   "readiness_check": 10,
+   "budget_reading": 24,
+   "phase_entered": 54,
+   "worker_dispatched": 30,
+   "evidence_landing": 8,
+   "evidence_collected": 16,
+   "pr_wait": 20,
+   "pr_red": 9,
+   "fix_session_dispatched": 9,
+   "run_stop_reason": 7,
+   "evidence_commit_failed": 1,
+   "review_collected": 9,
+   "review_indexed": 24,
+   "review_collection_summary": 7,
+   "worker_result": 14,
+   "pr_merged": 7,
+   "pr_open_failed_detail": 9,
+   "pr_open_failed": 9,
+   "worker_failed": 3,
+   "spawn_worker_note": 7,
+   "budget_rebaseline": 1,
+   "worker_killed": 1,
+   "worker_branch_relocated": 3,
+   "setup_problem": 1,
+   "redaction_logged": 4,
+   "evidence_unrecoverable": 2,
+   "livelock_counter": 1,
+   "branch_sweep": 2,
+   "backlog_item_present": 16,
+   "run_event": 14
+  },
+  "round": {
+   "ledger_commit": 106,
+   "lane_handshake_result": 5,
+   "ledger_merge_commit": 7
+  }
+ },
+ "unparsed": [],
+ "notes": [],
+ "commit_stats": {
+  "origin/run/local": {
+   "total": 10,
+   "handshake": 0
+  },
+  "origin/run/web": {
+   "total": 36,
+   "handshake": 11
+  },
+  "origin/chore/test-report-local": {
+   "total": 48,
+   "merges": 0
+  },
+  "origin/chore/test-report-web": {
+   "total": 65,
+   "merges": 7
+  }
+ },
+ "review_stats": {
+  "local|final": {
+   "index_rows": 3,
+   "collected": 3,
+   "missing": 0
+  },
+  "web|final": {
+   "index_rows": 11,
+   "collected": 0,
+   "missing": 11
+  },
+  "local|2.2": {
+   "index_rows": 1,
+   "collected": 1,
+   "missing": 0
+  },
+  "local|3.2": {
+   "index_rows": 5,
+   "collected": 5,
+   "missing": 0
+  },
+  "web|2.1": {
+   "index_rows": 1,
+   "collected": 0,
+   "missing": 1
+  },
+  "web|3": {
+   "index_rows": 2,
+   "collected": 0,
+   "missing": 2
+  },
+  "web|3.1": {
+   "index_rows": 1,
+   "collected": 0,
+   "missing": 1
+  }
+ },
+ "worker_headers": {
+  "local|final|docs/runs/20260820T130332Z/workers/oracle-20260820130342.log": 1,
+  "local|final|docs/runs/20260820T130332Z/workers/oracle-20260820132118.log": 1,
+  "local|final|docs/runs/20260820T130332Z/workers/steward-od-1.log": 2,
+  "web|final|docs/runs/20260820T130509Z/workers/oracle-20260820130522.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/oracle-20260820133132.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/oracle-20260820134915.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/oracle-20260820152400.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/oracle-20260820155617.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/oracle-20260820164325.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/plan-20260820134009.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/plan-20260820162018.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/plan-20260820163359.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/steward-od-1.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/steward-od-5.log": 1,
+  "web|final|docs/runs/20260820T130509Z/workers/steward-od-8.log": 1,
+  "local|2.0|test-kit/reports/round2.0-oracle-worker.log": 1,
+  "local|2.2|test-kit/reports/round2.2-rescued-evidence/workers/oracle-20260820012830.log": 1,
+  "local|3.2|test-kit/reports/round3.2-evidence/workers/oracle-20260820080937.log": 1,
+  "local|3.2|test-kit/reports/round3.2-evidence/workers/oracle-20260820083614.log": 1,
+  "local|3.2|test-kit/reports/round3.2-evidence/workers/oracle-20260820084350.log": 1,
+  "local|3.2|test-kit/reports/round3.2-evidence/workers/oracle-20260820084934.log": 1,
+  "local|3.2|test-kit/reports/round3.2-evidence/workers/oracle-20260820085521.log": 1,
+  "local|3.2|test-kit/reports/round3.2-evidence/workers/oracle-20260820090110.log": 1,
+  "local|3.2|test-kit/reports/round3.2-evidence/workers/oracle-20260820090807.log": 1,
+  "local|3.2|test-kit/reports/round3.2-evidence/workers/steward-od-1.log": 2,
+  "local|3.4|test-kit/reports/round3.4-death-investigation/worker-oracle-20260820111019.log": 1,
+  "local|3.5|test-kit/reports/worker-logs/round3.5-oracle-20260820113705.log": 1,
+  "local|3.6|test-kit/reports/worker-logs/round3.6-steward-od-1.log": 2,
+  "web|3|test-kit/reports/salvage/run-20260820T013038Z/workers/oracle-20260820013147.log": 1,
+  "web|3.1|test-kit/reports/salvage/run-20260820T022911Z/workers/oracle-20260820022922.log": 1
+ },
+ "id_index": {
+  "local:BL-1": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "local:BL-2": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "local:BL-3": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "local:BL-4": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "local:BL-5": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "local:F1": [
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F10": [
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F11": [
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F12": [
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F13": [
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.4",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F14": [
+   [
+    "3.1",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F15": [
+   [
+    "3.2",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F16": [
+   [
+    "3.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.2",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F17": [
+   [
+    "3.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.3",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F18": [
+   [
+    "3.3",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.3",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F19": [
+   [
+    "3.3",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F2": [
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F20": [
+   [
+    "3.3",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.5",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F21": [
+   [
+    "3.4",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F22": [
+   [
+    "3.4",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F23": [
+   [
+    "3.5",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F24": [
+   [
+    "3.5",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F25": [
+   [
+    "3.5",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.5",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F26": [
+   [
+    "3.5",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F27": [
+   [
+    "3.6",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F28": [
+   [
+    "3.6",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F29": [
+   [
+    "3.6",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F3": [
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F30": [
+   [
+    "3.6",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F4": [
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F5": [
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F6": [
+   [
+    "2.0",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F7": [
+   [
+    "2.0",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "3.3",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F8": [
+   [
+    "2.1",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:F9": [
+   [
+    "2.1",
+    "test-kit/reports/local.md"
+   ],
+   [
+    "2.2",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "local:OD-1": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "local:OD-2": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "local:OD-3": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "local:OD-4": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "local:OD-5": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "local:R1": [
+   [
+    "setup",
+    "test-kit/reports/local.md"
+   ]
+  ],
+  "web:BL-1": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-10": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-11": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-2": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-3": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-4": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-5": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-6": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-7": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-8": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:BL-9": [
+   [
+    "final",
+    "docs/BACKLOG.md"
+   ]
+  ],
+  "web:C1": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C10": [
+   [
+    "3.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C11": [
+   [
+    "3.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C12": [
+   [
+    "3.2",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C13": [
+   [
+    "3.4",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C14": [
+   [
+    "3.4",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C15": [
+   [
+    "3.6",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C16": [
+   [
+    "3.6",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C2": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C3": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C4": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C5": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C6": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C7": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C8": [
+   [
+    "3.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:C9": [
+   [
+    "3.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F1": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F10": [
+   [
+    "4",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F11": [
+   [
+    "4",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F12": [
+   [
+    "4",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F13": [
+   [
+    "4",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F14": [
+   [
+    "4",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F15": [
+   [
+    "4",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F16": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F17": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F18": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F19": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F2": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F20": [
+   [
+    "2.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F21": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F22": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F23": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F24": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F25": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F26": [
+   [
+    "3",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F27": [
+   [
+    "3.1",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3.2",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F28": [
+   [
+    "3.2",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F29": [
+   [
+    "3.2",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F3": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F30": [
+   [
+    "3.2",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F31": [
+   [
+    "3.2",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F32": [
+   [
+    "3.2",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F33": [
+   [
+    "3.2",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3.4",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F34": [
+   [
+    "3.4",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F35": [
+   [
+    "3.4",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F36": [
+   [
+    "3.4",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "3.6",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F37": [
+   [
+    "3.6",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F4": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F5": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F6": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F7": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F8": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:F9": [
+   [
+    "setup",
+    "test-kit/reports/web.md"
+   ],
+   [
+    "4",
+    "test-kit/reports/web.md"
+   ]
+  ],
+  "web:OD-1": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ],
+   [
+    "3",
+    "test-kit/reports/salvage/oracle-20260820013147/DESIGN.oracle.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/salvage/oracle-20260820022922/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-10": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-2": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ],
+   [
+    "3",
+    "test-kit/reports/salvage/oracle-20260820013147/DESIGN.oracle.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/salvage/oracle-20260820022922/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-3": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ],
+   [
+    "3",
+    "test-kit/reports/salvage/oracle-20260820013147/DESIGN.oracle.md"
+   ],
+   [
+    "3.1",
+    "test-kit/reports/salvage/oracle-20260820022922/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-4": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-5": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-6": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-7": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-8": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "web:OD-9": [
+   [
+    "final",
+    "docs/DESIGN.oracle.md"
+   ]
+  ],
+  "web:R1": [
+   [
+    "3.6",
+    "test-kit/reports/web.md"
+   ]
+  ]
+ }
+}
