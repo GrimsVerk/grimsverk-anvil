@@ -2,7 +2,7 @@
 """build_universe.py — pass-two orchestration, step 1 preparation.
 
 Mechanically enumerates every identifier key appearing in
-postmortem/events_unified.jsonl and harvests defining headlines where a
+postmortem/reconciled/events_unified.jsonl and harvests defining headlines where a
 deterministic source exists. The single gloss worker then writes the
 two-or-three-word glosses; it does not have to hunt for keys.
 
@@ -121,7 +121,7 @@ def harvest_idmap_rounds():
 
 def main():
     recs = [json.loads(l) for l in
-            open(ANVIL / "postmortem/events_unified.jsonl")]
+            open(ANVIL / "postmortem/reconciled/events_unified.jsonl")]
 
     # ------- enumerate keys ------------------------------------------------
     keys = {}   # key -> dict

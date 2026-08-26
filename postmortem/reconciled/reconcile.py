@@ -297,11 +297,11 @@ def md_cell(s):
 
 
 def main():
-    here = Path(__file__).resolve().parent          # <anvil>/postmortem
+    here = Path(__file__).resolve().parent    # <anvil>/postmortem/reconciled
     ap = argparse.ArgumentParser()
-    ap.add_argument("--anvil-repo", default=str(here.parent))
+    ap.add_argument("--anvil-repo", default=str(here.parent.parent))
     ap.add_argument("--mobo-repo",
-                    default=str(here.parent.parent / "find_best_mobo"))
+                    default=str(here.parent.parent.parent / "find_best_mobo"))
     args = ap.parse_args()
     mobo, anvil = Path(args.mobo_repo), Path(args.anvil_repo)
     outdir = here

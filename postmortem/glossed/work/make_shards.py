@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """make_shards.py — pass-two step 2 preparation.
 
-Cuts postmortem/events_unified.jsonl into worker shards. Sharding unit is
+Cuts postmortem/reconciled/events_unified.jsonl into worker shards. Sharding unit is
 (repo, lane, round); groups are merged into shards of <=150 records without
 ever mixing the two repos in one shard, and groups over ~150 are split at an
 iteration boundary (never mid-iteration). Records keep file order.
@@ -72,7 +72,7 @@ def split_at_iteration_boundary(rows):
 
 def main():
     recs = [json.loads(l) for l in
-            open(ROOT / "postmortem/events_unified.jsonl")]
+            open(ROOT / "postmortem/reconciled/events_unified.jsonl")]
     by_group = collections.defaultdict(list)
     for idx, r in enumerate(recs):
         by_group[(r["repo"], r["lane"], r["round"])].append((idx, r))

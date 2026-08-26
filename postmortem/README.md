@@ -1,28 +1,18 @@
-# postmortem/ — reconciliation of the two event extractions
+# postmortem/ — the 2026-08-20 delivery-experiment post-mortem, one place
 
-Produced by `reconcile.py` on 2026-08-26.
+Every folder below is the output of one session. The labels are named after
+what the session did, not numbered, because "pass 1" has meant two different
+things in earlier documents.
 
-**Separation:** everything in this `postmortem/` directory is reconciliation output. The anvil extraction itself — `events.jsonl`, `coverage.md`, `id-map.md`, `extract/` at the repository root of the `postmortem_anvil` branch — is an *input* and was not touched. `postmortem/` is git-ignored so the two sets cannot mix in a commit.
+| folder | session | what it holds |
+| --- | --- | --- |
+| `scout/` | reconnaissance scouts (one web session per repo, read-only) | `RECON_anvil.md` (from branch `postmortem_scout_anvil` @ 7d528b5c) and `SCOUTREPORT_find_best_mobo.md` (from find_best_mobo branch `postmortem_scout_mobo` @ 3dd1bba9): what evidence exists in each repo and how to reach it. |
+| `extracted/` | per-repo extraction sessions | The two event extractions, copied verbatim from their branches. `extracted/anvil/`: `events.jsonl` (1034), `coverage.md`, `id-map.md` from `postmortem_anvil` @ 76ea1a8f. `extracted/mobo/`: `events.jsonl` (616), `coverage.md`, `collision-check.md`, `README.md` from find_best_mobo `postmortem_mobo` @ 422fb3d5, path `docs/postmortem/2026-08-20-window/`. |
+| `reconciled/` | reconciliation session (2026-08-26) | The two extractions merged into one comparable dataset: `events_unified.jsonl` (1650), `mapping.md`, `conflicts.md`, `idmap_mobo.md`, `unmapped.jsonl` (empty), `reconcile.py`. See `reconciled/README.md` for the SHAs read. |
+| `glossed/` | glossing session (2026-08-26, orchestrated workers) | The human-legible layer over the skeleton: `events_glossed.jsonl` (1650, three added fields per record), the frozen `id-glosses.json` (567 ids), `gloss-report.md`, shards and orchestration scripts. |
+| `api/` | GitHub API session (2026-08-26, ran alongside the reconcile session) | PR merge times joined against GitHub check-run times: `gate-report.md`, `pr_checks.jsonl`, inputs and `fetch.py`. See `api/README.md`. |
+| `imported/` | this tidying session (2026-08-26) | find_best_mobo's run evidence (`docs/runs/` at pinned commit 89351d71, via `git archive`): 17 worker logs and 16 review directories for the window runs, plus the earlier runs the same tree carries. Read at a commit BEFORE mobo's path-redaction commit, so these files contain the original unredacted `/home/...` paths — deliberately. |
 
-## What was read, and at which SHAs
-
-| repo | ref | SHA | what |
-| --- | --- | --- | --- |
-| find_best_mobo | `postmortem_mobo` | `422fb3d5045df7b246d59ac80839f33a33dc8d8e` | events.jsonl (616), coverage.md, collision-check.md under `docs/postmortem/2026-08-20-window/` |
-| find_best_mobo | `run/local` (pinned) | `89351d71b44fcc5382f2708cbeba6c2c905c7ae0` | docs/BACKLOG.md, docs/DESIGN.oracle.md |
-| find_best_mobo | `run/web` (pinned) | `9525e3e6be747c972d3e046a3f0a22367416274b` | docs/BACKLOG.md, docs/DESIGN.oracle.md |
-| find_best_mobo | window base | `88400b8036bb20b4a2eb6233d98731f4821a4723` | docs/BACKLOG.md (pre-window BL ids) |
-| grimsverk-anvil | `postmortem_anvil` | `76ea1a8f765146ed3213fa1e28f8f59e78ace0ab` | events.jsonl (1034), coverage.md, id-map.md |
-| grimsverk-anvil | `origin/run/local` (lane tip) | `8210f609df41bcd1aa434b8b52ee9f9f07f9735c` | docs/BACKLOG.md |
-| grimsverk-anvil | `origin/run/web` (lane tip) | `d83133224bd2ce2a8c61ed76d8561c7132d74a51` | docs/BACKLOG.md |
-
-Both repos were fetched with `git fetch origin 'refs/heads/*:refs/remotes/origin/*' --prune` first — the postmortem branches do not exist in a fresh clone without it. find_best_mobo was read via `git show` only: no writes, no commits, no branches, no pushes. Nothing was pushed anywhere.
-
-## Files
-
-- `reconcile.py` — the script; rerun with `python3 postmortem/reconcile.py` from the repo root (paths overridable via `--mobo-repo`/`--anvil-repo`). Deterministic: same inputs, same bytes.
-- `events_unified.jsonl` — 1650 records (616 mobo + 1034 anvil, input order, never renumbered).
-- `mapping.md` — every rename, tier collapse, class mapping and BL rule, with counts.
-- `conflicts.md` — every unresolved pair, both values, both refs (mobo C1-C5, anvil's 26 cross-round id collisions, backlog checks).
-- `idmap_mobo.md` — the missing mobo id lookup table, same shape as the anvil id-map.
-- `unmapped.jsonl` — 0 records a stated rule could not map (empty is the good result).
+Ground rules that held throughout: find_best_mobo was never written to;
+everything here was read via `git show` / `git archive` at pinned SHAs; the
+event skeleton is immutable — later passes only add fields.

@@ -8,9 +8,11 @@ pass two only adds fields.
 
 - **Pass:** two — human-legible gloss over the reconciled event skeleton.
 - **Date:** 2026-08-26.
-- **Input consumed:** `postmortem/events_unified.jsonl` (1650 records; the
-  reconcile pass wrote to `postmortem/`, not `postmortem/reconciled/` — there
-  is no `reconciled/` subdirectory).
+- **Input consumed:** `postmortem/events_unified.jsonl` (1650 records; at
+  gloss time the reconcile pass had written to the `postmortem/` root).
+  *(Location note, 2026-08-26: that file has since moved to
+  `postmortem/reconciled/events_unified.jsonl`, and the scripts under
+  `glossed/work/` were updated to the new path.)*
 - **Repos read:**
   - `grimsverk-anvil` (working repo, also data source):
     branch `postmortem_anvil` @ `76ea1a8f765146ed3213fa1e28f8f59e78ace0ab`

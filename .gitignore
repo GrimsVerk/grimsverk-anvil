@@ -1,3 +1,5 @@
 .postmortem-work/
 __pycache__/
-postmortem/
+postmortem/glossed/work/shards-in/
+.claude/orchestration-logs/
+.worktrees/

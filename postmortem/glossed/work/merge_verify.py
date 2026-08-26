@@ -33,7 +33,7 @@ ID_RE = re.compile(
 
 def main():
     orig = [json.loads(l) for l in
-            open(ROOT / "postmortem/events_unified.jsonl")]
+            open(ROOT / "postmortem/reconciled/events_unified.jsonl")]
     manifest = json.loads(
         (GLOSSED / "work/shard-manifest.json").read_text())
     table = json.loads((GLOSSED / "id-glosses.json").read_text())
