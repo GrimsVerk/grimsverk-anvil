@@ -142,8 +142,8 @@
   "disagreements": "done",
   "findings": "done"
  },
- "commit_and_push": "pending",
- "last_updated": "2026-08-26T22:03:55Z",
+ "commit_and_push": "done",
+ "last_updated": "2026-08-26T22:08:57Z",
  "resume": {
   "resumed_at": "2026-08-26T20:50:00Z",
   "audit": "resume-audit.md",
@@ -156,5 +156,7 @@
   "missing": 0,
   "categorical_disagreements": 20,
   "fields_differ_any_wording": 163
- }
+ },
+ "pushed_branch": "postmortem_qual_fable_5_xhigh",
+ "pushed_sha": "d3f6dcc1ce2c77aa9d69a098243195094cdebc8e"
 }
