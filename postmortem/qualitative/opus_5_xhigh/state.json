@@ -1,0 +1,157 @@
+{
+  "model": "claude-opus-5",
+  "effort": "xhigh",
+  "slug": "opus_5_xhigh",
+  "phase_a": {
+    "grounding": "done",
+    "inventory": "done",
+    "spawn_interface": "done"
+  },
+  "shards": [
+    {
+      "id": "M1",
+      "repo": "find_best_mobo",
+      "lane": "(single)",
+      "rulings": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-4",
+        "OD-5",
+        "OD-6"
+      ],
+      "reader_a": "done(6/6)",
+      "reader_b": "done(6/6)"
+    },
+    {
+      "id": "M2",
+      "repo": "find_best_mobo",
+      "lane": "(single)",
+      "rulings": [
+        "OD-7",
+        "OD-8",
+        "OD-9",
+        "OD-10",
+        "OD-11",
+        "OD-12"
+      ],
+      "reader_a": "done(6/6)",
+      "reader_b": "done(6/6)"
+    },
+    {
+      "id": "M3",
+      "repo": "find_best_mobo",
+      "lane": "(single)",
+      "rulings": [
+        "OD-13",
+        "OD-14",
+        "OD-15",
+        "OD-16",
+        "OD-17"
+      ],
+      "reader_a": "done(5/5)",
+      "reader_b": "done(5/5)"
+    },
+    {
+      "id": "M4",
+      "repo": "find_best_mobo",
+      "lane": "(single)",
+      "rulings": [
+        "OD-18",
+        "OD-19",
+        "OD-20",
+        "OD-21",
+        "OD-22"
+      ],
+      "reader_a": "done(5/5)",
+      "reader_b": "done(5/5)"
+    },
+    {
+      "id": "L1",
+      "repo": "grimsverk-anvil",
+      "lane": "run/local",
+      "rulings": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-4",
+        "OD-5"
+      ],
+      "reader_a": "done(5/5)",
+      "reader_b": "base(1/1)+cont:done(4/4)"
+    },
+    {
+      "id": "W1",
+      "repo": "grimsverk-anvil",
+      "lane": "run/web",
+      "rulings": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-4",
+        "OD-5"
+      ],
+      "reader_a": "done(5/5)",
+      "reader_b": "done(5/5)"
+    },
+    {
+      "id": "W2",
+      "repo": "grimsverk-anvil",
+      "lane": "run/web",
+      "rulings": [
+        "OD-6",
+        "OD-7",
+        "OD-8",
+        "OD-9",
+        "OD-10"
+      ],
+      "reader_a": "done(5/5)",
+      "reader_b": "base(1/1)+cont:done(4/4)"
+    }
+  ],
+  "phase_c": {
+    "assessments": "done",
+    "disagreements": "done",
+    "findings": "done"
+  },
+  "last_updated": "2026-08-27T00:26:44.072851+02:00",
+  "resume": {
+    "audit": "done",
+    "scratchpad_lost": true,
+    "grounding": "reused_unchanged",
+    "inventory": "reused_unchanged",
+    "continuations": {
+      "L1__reader-b": {
+        "done": [
+          "OD-1"
+        ],
+        "cont_file": "readers/L1__reader-b-cont.md",
+        "remaining": [
+          "OD-2",
+          "OD-3",
+          "OD-4",
+          "OD-5"
+        ]
+      },
+      "W2__reader-b": {
+        "done": [
+          "OD-6"
+        ],
+        "cont_file": "readers/W2__reader-b-cont.md",
+        "remaining": [
+          "OD-7",
+          "OD-8",
+          "OD-9",
+          "OD-10"
+        ]
+      }
+    },
+    "dispatch": {
+      "runner": "stdin (fixes rc=126 argv overflow)",
+      "concurrency": 6,
+      "jobs": 14,
+      "started": "2026-08-27T00:00:53.667357+02:00"
+    },
+    "finished": true
+  }
+}

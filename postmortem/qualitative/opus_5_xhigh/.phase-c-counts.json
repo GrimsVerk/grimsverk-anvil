@@ -1,0 +1,319 @@
+{
+  "n_disagreement_fields": 155,
+  "rulings_with_disagreement": 37,
+  "paired": 37,
+  "total": 37,
+  "counts": {
+    "should_have_asked": {
+      "NO": 30,
+      "BORDERLINE": 26,
+      "YES": 18
+    },
+    "resolved": {
+      "DID": 63,
+      "PARTIALLY": 11
+    },
+    "authority": {
+      "WITHIN": 72,
+      "EXCEEDED": 2
+    }
+  },
+  "per_ruling": {
+    "find_best_mobo:(single):OD-1": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-2": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-3": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-4": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-5": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-6": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "YES",
+      "b.resolved": "PARTIALLY",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-7": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "YES",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-8": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-9": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "EXCEEDED",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "EXCEEDED"
+    },
+    "find_best_mobo:(single):OD-10": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-11": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-12": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "PARTIALLY",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-13": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-14": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-15": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-16": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-17": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-18": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-19": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "PARTIALLY",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "PARTIALLY",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-20": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "PARTIALLY",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-21": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "PARTIALLY",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "PARTIALLY",
+      "b.authority": "WITHIN"
+    },
+    "find_best_mobo:(single):OD-22": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/local:OD-1": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "YES",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/local:OD-2": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/local:OD-3": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "PARTIALLY",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "PARTIALLY",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/local:OD-4": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/local:OD-5": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "YES",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-1": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "YES",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-2": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "PARTIALLY",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "PARTIALLY",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-3": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-4": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-5": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "YES",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-6": {
+      "a.should_have_asked": "BORDERLINE",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "BORDERLINE",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-7": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-8": {
+      "a.should_have_asked": "NO",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "NO",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-9": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "YES",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    },
+    "grimsverk-anvil:run/web:OD-10": {
+      "a.should_have_asked": "YES",
+      "a.resolved": "DID",
+      "a.authority": "WITHIN",
+      "b.should_have_asked": "YES",
+      "b.resolved": "DID",
+      "b.authority": "WITHIN"
+    }
+  }
+}
