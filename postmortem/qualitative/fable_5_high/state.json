@@ -1,0 +1,106 @@
+{
+  "model": "Claude Fable 5",
+  "effort": "high",
+  "slug": "fable_5_high",
+  "phase_a": {
+    "grounding": "done",
+    "inventory": "done",
+    "spawn_interface": "done"
+  },
+  "shards": [
+    {
+      "id": "S1",
+      "rulings": [
+        "mobo:main:OD-1..OD-11"
+      ],
+      "reader_a": "done",
+      "reader_b": "done"
+    },
+    {
+      "id": "S2",
+      "rulings": [
+        "mobo:main:OD-12..OD-22"
+      ],
+      "reader_a": "done",
+      "reader_b": "done"
+    },
+    {
+      "id": "S3",
+      "rulings": [
+        "anvil:local:OD-1..OD-5"
+      ],
+      "reader_a": "done",
+      "reader_b": "done"
+    },
+    {
+      "id": "S4",
+      "rulings": [
+        "anvil:web:OD-1..OD-5"
+      ],
+      "reader_a": "done (split)",
+      "reader_b": "done (split)",
+      "reader_a_split": {
+        "done_in": "S4__reader-a.md",
+        "rulings_done": [
+          "OD-1"
+        ],
+        "cont_file": "S4__reader-a-cont.md",
+        "cont_rulings": [
+          "OD-2",
+          "OD-3",
+          "OD-4",
+          "OD-5"
+        ],
+        "cont_status": "done"
+      },
+      "reader_b_split": {
+        "done_in": "S4__reader-b.md",
+        "rulings_done": [
+          "OD-1",
+          "OD-2"
+        ],
+        "cont_file": "S4__reader-b-cont.md",
+        "cont_rulings": [
+          "OD-3",
+          "OD-4",
+          "OD-5"
+        ],
+        "cont_status": "done"
+      }
+    },
+    {
+      "id": "S5",
+      "rulings": [
+        "anvil:web:OD-6..OD-10"
+      ],
+      "reader_a": "done",
+      "reader_b": "done (split)",
+      "reader_b_split": {
+        "done_in": "S5__reader-b.md",
+        "rulings_done": [
+          "OD-6"
+        ],
+        "cont_file": "S5__reader-b-cont.md",
+        "cont_rulings": [
+          "OD-7",
+          "OD-8",
+          "OD-9",
+          "OD-10"
+        ],
+        "cont_status": "done"
+      }
+    }
+  ],
+  "phase_c": {
+    "assessments": "done",
+    "disagreements": "done",
+    "findings": "done"
+  },
+  "notes": "Reader outputs in readers/<shard>__<reader>.md. Packets (oracle files, backlogs, escapes, logs) extracted to session scratchpad; rebuildable from inventory.md retrieval commands if lost.",
+  "last_updated": "2026-08-26T22:02:03Z",
+  "resume": {
+    "audit": "resume-audit.md",
+    "first_session_killed": "quota limit during S4/S5 readers",
+    "grounding": "reused exactly"
+  }
+}
