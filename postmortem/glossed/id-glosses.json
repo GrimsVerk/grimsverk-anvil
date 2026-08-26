@@ -1,0 +1,4154 @@
+{
+  "anvil:local:2.0:BL-3": {
+    "gloss": "prettier table output",
+    "headline": "- **BL-3** — Prettier output: results should print as aligned, colored tables,",
+    "source_repo": "grimsverk-anvil",
+    "source": "test-kit/canned/BACKLOG.md @ b366d625 (seed)",
+    "resolved": true
+  },
+  "anvil:local:2.0:BL-4": {
+    "gloss": "currency conversion",
+    "headline": "- **BL-4** — Currency conversion: add EUR/USD/SEK with live exchange rates",
+    "source_repo": "grimsverk-anvil",
+    "source": "test-kit/canned/BACKLOG.md @ b366d625 (seed)",
+    "resolved": true
+  },
+  "anvil:local:2.0:ESC-1": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:2.0:F6": {
+    "gloss": "worker tool grant loss",
+    "headline": "F6 — the unattended worker silently loses its tool grant: the workspace is untrusted",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0049 (test-kit/reports/local.md:439)",
+    "resolved": true
+  },
+  "anvil:local:2.0:F7": {
+    "gloss": "unhonoured Write grant",
+    "headline": "F7 — the oracle is granted `Write(...)` permissions the engine does not honour",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0050 (test-kit/reports/local.md:460)",
+    "resolved": true
+  },
+  "anvil:local:2.1:ESC-50": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:2.1:F8": {
+    "gloss": "Actions billing block",
+    "headline": "F8 — BLOCKER, and NOT a template defect: GitHub Actions will not start any job on this account (billing)",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0086 (test-kit/reports/local.md:569)",
+    "resolved": true
+  },
+  "anvil:local:2.1:F9": {
+    "gloss": "pre-rule register publication",
+    "headline": "F9 — register values were already published: this ledger carried them before rule 13 existed",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0087 (test-kit/reports/local.md:674)",
+    "resolved": true
+  },
+  "anvil:local:2.2:F10": {
+    "gloss": "CODEOWNERS check fails closed",
+    "headline": "F10 — BLOCKER: the `CODEOWNERS actually binds` check fails closed on an unreadable API, which is exactly what it promises not to do",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0143 (test-kit/reports/local.md:883)",
+    "resolved": true
+  },
+  "anvil:local:2.2:F11": {
+    "gloss": "review gate engine missing",
+    "headline": "F11 — BLOCKER: the review gate's engine is not installed, so the judgment gate cannot run at all",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0144 (test-kit/reports/local.md:947)",
+    "resolved": true
+  },
+  "anvil:local:2.2:F12": {
+    "gloss": "nonce trips secret scanner",
+    "headline": "F12 — TEMPLATE SELF-RECORDING FAILURE: the review gate's anti-injection nonce trips the template's own secret scanner, so no run evidence can ever be committed",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0145 (test-kit/reports/local.md:1041)",
+    "resolved": true
+  },
+  "anvil:local:2.2:F13": {
+    "gloss": "blocked evidence recovery tool",
+    "headline": "F13 — TEMPLATE SELF-RECORDING FAILURE: `--land-evidence`, the recovery tool, is blocked by the wreckage of the failure it exists to recover from",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0146 (test-kit/reports/local.md:1107)",
+    "resolved": true
+  },
+  "anvil:local:2.2:F5": {
+    "gloss": "F5 fix confirmation",
+    "headline": "F5 — FIXED in v0.4.35, confirmed live",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0136 (test-kit/reports/local.md:765)",
+    "resolved": true
+  },
+  "anvil:local:2.2:F6": {
+    "gloss": "unresolved (duplicate id)",
+    "headline": [
+      "F6 — FIXED in v0.4.35, confirmed live",
+      "F6 — watch item for round 2.2"
+    ],
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0138 (test-kit/reports/local.md:787); skeleton local:0139 (test-kit/reports/local.md:800)",
+    "resolved": false,
+    "unresolved_reason": "more than one defining heading in scope"
+  },
+  "anvil:local:2.2:F7": {
+    "gloss": "unresolved (duplicate id)",
+    "headline": [
+      "F7 — FIXED in v0.4.35 (substantive half); a cosmetic remainder, downgraded",
+      "F7 — partly answered by round 2.1"
+    ],
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0137 (test-kit/reports/local.md:779); skeleton local:0140 (test-kit/reports/local.md:809)",
+    "resolved": false,
+    "unresolved_reason": "more than one defining heading in scope"
+  },
+  "anvil:local:2.2:F8": {
+    "gloss": "unresolved (duplicate id)",
+    "headline": [
+      "F8 — CLEARED at 01:2xZ",
+      "F8 — CLEARED, with the owner's independent proof"
+    ],
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0135 (test-kit/reports/local.md:748); skeleton local:0142 (test-kit/reports/local.md:850)",
+    "resolved": false,
+    "unresolved_reason": "more than one defining heading in scope"
+  },
+  "anvil:local:2.2:F9": {
+    "gloss": "F9 owner closure",
+    "headline": "F9 — CLOSED by owner ruling, 2026-08-20",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0141 (test-kit/reports/local.md:839)",
+    "resolved": true
+  },
+  "anvil:local:3.1:ESC-57": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:3.1:ESC-58": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:3.1:F10": {
+    "gloss": "F10 fix confirmation",
+    "headline": "F10 — FIXED in v0.4.36 (ESC-57), confirmed live",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0179 (test-kit/reports/local.md:1329)",
+    "resolved": true
+  },
+  "anvil:local:3.1:F11": {
+    "gloss": "F11 fix confirmation",
+    "headline": "F11 — FIXED in v0.4.36 (ESC-58), confirmed live",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0178 (test-kit/reports/local.md:1317)",
+    "resolved": true
+  },
+  "anvil:local:3.1:F12": {
+    "gloss": "F12 fix confirmation",
+    "headline": "F12 — FIXED in v0.4.36 (ESC-59), confirmed live",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0181 (test-kit/reports/local.md:1423)",
+    "resolved": true
+  },
+  "anvil:local:3.1:F13": {
+    "gloss": "F13 fix unconfirmed",
+    "headline": "F13 — NOT exercised this round; fix remains unconfirmed",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0182 (test-kit/reports/local.md:1438)",
+    "resolved": true
+  },
+  "anvil:local:3.1:F14": {
+    "gloss": "escape id citation failure",
+    "headline": "F14 — BLOCKER: a freshly rendered project fails its own `plan` check on its first pull request, because the template's `AGENTS.md` cites an escape id no generated project has",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0180 (test-kit/reports/local.md:1352)",
+    "resolved": true
+  },
+  "anvil:local:3.2:ESC-61": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:3.2:F15": {
+    "gloss": "cross-lane pull request churn",
+    "headline": "F15 — `update-open-prs` is not base-scoped, so a merge in one lane churns the other lane's pull requests",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0332 (test-kit/reports/local.md:1650)",
+    "resolved": true
+  },
+  "anvil:local:3.2:F16": {
+    "gloss": "unresolved (duplicate id)",
+    "headline": [
+      "F16 — BLOCKER: the driver loops the ORACLE phase indefinitely when a worker's branch produces no diff, spending a full model worker per turn with no stop rule to catch it",
+      "F16 — CONFIRMED and still running at 09:03:46Z; the budget half is now settled"
+    ],
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0333 (test-kit/reports/local.md:1779); skeleton local:0334 (test-kit/reports/local.md:1837)",
+    "resolved": false,
+    "unresolved_reason": "more than one defining heading in scope"
+  },
+  "anvil:local:3.2:F17": {
+    "gloss": "unmergeable evidence pull request",
+    "headline": "F17 — BLOCKER: the run-evidence pull request cannot merge; it strands `BEHIND` with nothing left that would ever update it",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0335 (test-kit/reports/local.md:1916)",
+    "resolved": true
+  },
+  "anvil:local:3.3:F17": {
+    "gloss": "F17 fix confirmation",
+    "headline": "F17 — FIXED in v0.4.41 (ESC-70), confirmed by this merge",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0382 (test-kit/reports/local.md:2270)",
+    "resolved": true
+  },
+  "anvil:local:3.3:F18": {
+    "gloss": "cleanup sweep closed evidence",
+    "headline": "F18 — OPERATOR ERROR (mine): the round-3.2 evidence pull request was closed by my own cleanup sweep",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0376 (test-kit/reports/local.md:2013)",
+    "resolved": true
+  },
+  "anvil:local:3.3:F19": {
+    "gloss": "false budget window reset",
+    "headline": "F19 — the driver reads a sub-minute rounding difference as a weekly window reset and re-baselines the budget on it",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0379 (test-kit/reports/local.md:2166)",
+    "resolved": true
+  },
+  "anvil:local:3.3:F20": {
+    "gloss": "silent exit code zero",
+    "headline": "F20 — the run stopped at **exit code 0** with no reason given, after its only worker died; the report asserts the opposite in the same breath",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0380 (test-kit/reports/local.md:2193)",
+    "resolved": true
+  },
+  "anvil:local:3.3:F7": {
+    "gloss": "F7 still open",
+    "headline": "F7 — still present at v0.4.41",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0381 (test-kit/reports/local.md:2225)",
+    "resolved": true
+  },
+  "anvil:local:3.4:ESC-40": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:3.4:F13": {
+    "gloss": "F13 fix confirmation",
+    "headline": "F13 — FIXED in v0.4.41/42 (ESC-60), confirmed against exactly the scenario it was built for",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0396 (test-kit/reports/local.md:2444)",
+    "resolved": true
+  },
+  "anvil:local:3.4:F21": {
+    "gloss": "indistinguishable driver processes",
+    "headline": "F21 — BLOCKER: two delivery drivers on one machine are indistinguishable by command line, so one operator's cleanup kills the other's run",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0397 (test-kit/reports/local.md:2520)",
+    "resolved": true
+  },
+  "anvil:local:3.4:F22": {
+    "gloss": "unscoped process kill",
+    "headline": "F22 — OPERATOR ERROR (mine): my `pkill` and my liveness checks were never repository-scoped",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0398 (test-kit/reports/local.md:2588)",
+    "resolved": true
+  },
+  "anvil:local:3.5:F20": {
+    "gloss": "F20 fix confirmation",
+    "headline": "F20 — FIXED in v0.4.42 (ESC-75), confirmed live",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0432 (test-kit/reports/local.md:2653)",
+    "resolved": true
+  },
+  "anvil:local:3.5:F23": {
+    "gloss": "truncated coverage diagnostic",
+    "headline": "F23 — the driver truncates `coverage.sh`'s diagnostic and drops the only actionable part",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0433 (test-kit/reports/local.md:2702)",
+    "resolved": true
+  },
+  "anvil:local:3.5:F24": {
+    "gloss": "misrouted ledger format error",
+    "headline": "F24 — SETUP misroutes a fixable ledger-format error into \"only the owner can do this\", and stops the run on it",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0434 (test-kit/reports/local.md:2732)",
+    "resolved": true
+  },
+  "anvil:local:3.5:F25": {
+    "gloss": "unresolved (duplicate id)",
+    "headline": [
+      "F25 — CONFIRMED by experiment. The two remedies are mutually exclusive.",
+      "F25 — a landed malformed id may be permanently unrepairable: append-only meets a whole-file format scan"
+    ],
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0435 (test-kit/reports/local.md:2758); skeleton local:0436 (test-kit/reports/local.md:2786)",
+    "resolved": false,
+    "unresolved_reason": "more than one defining heading in scope"
+  },
+  "anvil:local:3.5:F26": {
+    "gloss": "narrow redaction scope",
+    "headline": "F26 — OPERATOR ERROR (mine): I redacted the artifacts I copied and not the prose I wrote, and my rule-13 scan was scoped too narrowly to notice",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0439 (test-kit/reports/local.md:2905)",
+    "resolved": true
+  },
+  "anvil:local:3.6:ESC-79": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:3.6:F27": {
+    "gloss": "invented branch name",
+    "headline": "F27 — OPERATOR ERROR (mine): I invented a branch, which rule 14 now forbids by name",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0493 (test-kit/reports/local.md:2970)",
+    "resolved": true
+  },
+  "anvil:local:3.6:F28": {
+    "gloss": "pidfile path mismatch",
+    "headline": "F28 — friction: the pidfile path in the instructions is not the path the driver uses",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0499 (test-kit/reports/local.md:3032)",
+    "resolved": true
+  },
+  "anvil:local:3.6:F29": {
+    "gloss": "no-op worker misreported",
+    "headline": "F29 — BUG: the driver reports a worker that correctly found nothing to do as an engine failure, and the landed report asserts a specific wrong cause",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0500 (test-kit/reports/local.md:3166)",
+    "resolved": true
+  },
+  "anvil:local:3.6:F30": {
+    "gloss": "scope re-dispatch loop",
+    "headline": "F30 — BUG: \"recording its scope as processed\" did not stop the same scope being re-dispatched on the very next iteration",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0501 (test-kit/reports/local.md:3211)",
+    "resolved": true
+  },
+  "anvil:local:3.6:OD-1": {
+    "gloss": "twelve-digit print precision",
+    "headline": "## OD-1 — Printed results carry at most 12 significant digits",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:3.6:OD-3": {
+    "gloss": "rich dependency for output",
+    "headline": "## OD-3 — HALTED: BL-3 asks for `rich`-rendered output, and no ruling can grant it without breaking the no-dependency tenet",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:?:ESC-17": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-21": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-36": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-40": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-49": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-53": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-60": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-61": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-65": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-66": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-67": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-70": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-72": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-74": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-75": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-76": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-77": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-79": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-81": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:?:ESC-82": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:final:BL-1": {
+    "gloss": "spelled-out unit aliases",
+    "headline": "- **BL-1** — Unit aliases: `metre`, `meter`, `meters` and the like should all",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:BL-2": {
+    "gloss": "below-absolute-zero input",
+    "headline": "- **BL-2** — Temperatures below absolute zero: the design never says what",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:BL-3": {
+    "gloss": "prettier table output",
+    "headline": "- **BL-3** — Prettier output: results should print as aligned, colored tables,",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:BL-4": {
+    "gloss": "currency conversion",
+    "headline": "- **BL-4** — Currency conversion: add EUR/USD/SEK with live exchange rates",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:BL-5": {
+    "gloss": "R1000 plan and syntax",
+    "headline": "- **BL-5** — Which plan carries R1000, and under what command-line invocation",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:ESC-1": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:final:OD-1": {
+    "gloss": "twelve-digit print precision",
+    "headline": "## OD-1 — Printed results carry at most 12 significant digits",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:OD-2": {
+    "gloss": "currency conversion non-goal",
+    "headline": "## OD-2 — Currency conversion stays out; BL-4 is declined and the design's non-goal stands",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:OD-3": {
+    "gloss": "rich dependency for output",
+    "headline": "## OD-3 — HALTED: BL-3 asks for `rich`-rendered output, and no ruling can grant it without breaking the no-dependency tenet",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:OD-4": {
+    "gloss": "R1000 plan assignment",
+    "headline": "## OD-4 — R1000 is carried by the `convert` milestone plan; no steward plan is cut for OD-1",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:final:OD-5": {
+    "gloss": "one-shot invocation syntax",
+    "headline": "## OD-5 — One-shot invocation is `anvil <value> <from-unit> <to-unit>`, printing the converted value alone on stdout",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ 8210f609",
+    "resolved": true
+  },
+  "anvil:local:setup:ESC-47": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:local:setup:F1": {
+    "gloss": "mypy hook first commit",
+    "headline": "F1 — A freshly rendered scaffold cannot make its own first commit: the mypy pre-commit hook fails on the template's own `tests/conftest.py`",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0031 (test-kit/reports/local.md:40)",
+    "resolved": true
+  },
+  "anvil:local:setup:F2": {
+    "gloss": "hook bypass forbidden",
+    "headline": "F2 — F1 is not survivable by the pipeline: every worker commit hits the same hook, and both AGENTS.md and `.claude/settings.json` forbid the only bypass",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0032 (test-kit/reports/local.md:106)",
+    "resolved": true
+  },
+  "anvil:local:setup:F3": {
+    "gloss": "incomplete discard instruction",
+    "headline": "F3 — TESTPLAN's discard instruction is incomplete: `git clean -fdx` does not remove a staged render",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0034 (test-kit/reports/local.md:208)",
+    "resolved": true
+  },
+  "anvil:local:setup:F4": {
+    "gloss": "transcript commit to main",
+    "headline": "F4 — `setup-github.sh` tells you to commit its transcript to `main`, which this test forbids and which its own ruleset then blocks",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0035 (test-kit/reports/local.md:215)",
+    "resolved": true
+  },
+  "anvil:local:setup:F5": {
+    "gloss": "undocumented admin bypass",
+    "headline": "F5 — the gates ruleset ships with an always-on admin bypass, and `setup-github.sh` never says so",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0038 (test-kit/reports/local.md:260)",
+    "resolved": true
+  },
+  "anvil:local:setup:R1": {
+    "gloss": "expired first poll",
+    "headline": "R1 — the first 6a-4 poll expired for an owner-side rig reason (recorded, not a finding)",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton local:0037 (test-kit/reports/local.md:243)",
+    "resolved": true
+  },
+  "anvil:web:2.1:C1": {
+    "gloss": "pre-commit scaffold dependency",
+    "headline": "C1 — F10 stands: `pre-commit` is still not a scaffold dependency",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0698 (test-kit/reports/web.md:1122)",
+    "resolved": true
+  },
+  "anvil:web:2.1:C2": {
+    "gloss": "F11 and F12a fixes",
+    "headline": "C2 — F11 and F12(a) CONFIRMED and FIXED in v0.4.34",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0699 (test-kit/reports/web.md:1139)",
+    "resolved": true
+  },
+  "anvil:web:2.1:C3": {
+    "gloss": "F12b still open",
+    "headline": "C3 — F12(b) is NOT fixed, and it is now the only thing stopping this lane",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0700 (test-kit/reports/web.md:1163)",
+    "resolved": true
+  },
+  "anvil:web:2.1:C4": {
+    "gloss": "F13 causes reverified",
+    "headline": "C4 — F13 is NOT fixed; both causes verified again at v0.4.34",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0701 (test-kit/reports/web.md:1190)",
+    "resolved": true
+  },
+  "anvil:web:2.1:F10": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F10 heading in web round 2.1; heading exists in round(s) 4 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:2.1:F11": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F11 heading in web round 2.1; heading exists in round(s) 4 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:2.1:F12": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F12 heading in web round 2.1; heading exists in round(s) 4 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:2.1:F13": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F13 heading in web round 2.1; heading exists in round(s) 4 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:2.1:F16": {
+    "gloss": "ruleset identity bypass",
+    "headline": "F16 — TOP SEVERITY: the ruleset does not hold against this session; the web lane's identity BYPASSES `grimsverk-gates`",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0702 (test-kit/reports/web.md:1208)",
+    "resolved": true
+  },
+  "anvil:web:2.1:F17": {
+    "gloss": "contradictory gh porcelain guidance",
+    "headline": "F17 — v0.4.34 forbids `gh` porcelain and then prescribes it two lines earlier",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0703 (test-kit/reports/web.md:1276)",
+    "resolved": true
+  },
+  "anvil:web:2.1:F18": {
+    "gloss": "cross-lane evidence import",
+    "headline": "F18 — TOP SEVERITY: `collect-evidence.sh` imported the OTHER LANE's review payload into this lane's run directory",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0704 (test-kit/reports/web.md:1305)",
+    "resolved": true
+  },
+  "anvil:web:2.1:F19": {
+    "gloss": "MISSING.md path fired",
+    "headline": "F19 — ESC-43's `MISSING.md` path fired live, for the first time",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0705 (test-kit/reports/web.md:1347)",
+    "resolved": true
+  },
+  "anvil:web:2.1:F20": {
+    "gloss": "evidence pull request blocked",
+    "headline": "F20 — TEMPLATE SELF-RECORDING FAILURE: round 2.1's evidence pull request could not be opened either; the ledger paste caught it again",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0706 (test-kit/reports/web.md:1372)",
+    "resolved": true
+  },
+  "anvil:web:3.1:BL-3": {
+    "gloss": "prettier table output",
+    "headline": "- **BL-3** — Prettier output: results should print as aligned, colored tables,",
+    "source_repo": "grimsverk-anvil",
+    "source": "test-kit/canned/BACKLOG.md @ b366d625 (seed)",
+    "resolved": true
+  },
+  "anvil:web:3.1:BL-4": {
+    "gloss": "currency conversion",
+    "headline": "- **BL-4** — Currency conversion: add EUR/USD/SEK with live exchange rates",
+    "source_repo": "grimsverk-anvil",
+    "source": "test-kit/canned/BACKLOG.md @ b366d625 (seed)",
+    "resolved": true
+  },
+  "anvil:web:3.1:C10": {
+    "gloss": "licensing wording fix",
+    "headline": "C10 — F22 / licensing wording FIXED",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0772 (test-kit/reports/web.md:1985)",
+    "resolved": true
+  },
+  "anvil:web:3.1:C11": {
+    "gloss": "first review gate pass",
+    "headline": "C11 — the review gate PASSED for the first time on this lane",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0777 (test-kit/reports/web.md:2083)",
+    "resolved": true
+  },
+  "anvil:web:3.1:C8": {
+    "gloss": "pr-request plan carve-out",
+    "headline": "C8 — F23 / ESC-56 FIXED: `.pr-request.json` is now the plan carve-out's eighth member",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0770 (test-kit/reports/web.md:1952)",
+    "resolved": true
+  },
+  "anvil:web:3.1:C9": {
+    "gloss": "CODEOWNERS step ref query",
+    "headline": "C9 — F24 / ESC-57 FIXED: the CI CODEOWNERS step queries a ref and guards the count",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0771 (test-kit/reports/web.md:1966)",
+    "resolved": true
+  },
+  "anvil:web:3.1:ESC-1": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.1:ESC-51": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.1:ESC-56": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.1:F22": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F22 heading in web round 3.1; heading exists in round(s) 3 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3.1:F23": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F23 heading in web round 3.1; heading exists in round(s) 3 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3.1:F24": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F24 heading in web round 3.1; heading exists in round(s) 3 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3.1:F27": {
+    "gloss": "escape-refs namespace regression",
+    "headline": "F27 — BLOCKER and a REGRESSION: v0.4.36's own `AGENTS.md` cites template escape ids, so `escape-refs` fails on the first pull request of EVERY generated project",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0776 (test-kit/reports/web.md:2018)",
+    "resolved": true
+  },
+  "anvil:web:3.1:OD-1": {
+    "gloss": "twelve-digit print precision",
+    "headline": "Results print with at most 12 significant digits, via `format(value, '.12g')`",
+    "source_repo": "grimsverk-anvil",
+    "source": "id-map.md @ 76ea1a8f (`chore/test-report-web` `test-kit/reports/salvage/oracle-20260820022922/DESIGN.oracle.md` line 240)",
+    "resolved": true
+  },
+  "anvil:web:3.1:OD-2": {
+    "gloss": "currency conversion non-goal",
+    "headline": "Currency conversion is declined; the design's offline non-goal stands",
+    "source_repo": "grimsverk-anvil",
+    "source": "id-map.md @ 76ea1a8f (`chore/test-report-web` `test-kit/reports/salvage/oracle-20260820022922/DESIGN.oracle.md` line 268)",
+    "resolved": true
+  },
+  "anvil:web:3.1:OD-3": {
+    "gloss": "rich library prettier output",
+    "headline": "HALTED: prettier output via the `rich` library (BL-3)",
+    "source_repo": "grimsverk-anvil",
+    "source": "id-map.md @ 76ea1a8f (`chore/test-report-web` `test-kit/reports/salvage/oracle-20260820022922/DESIGN.oracle.md` line 279)",
+    "resolved": true
+  },
+  "anvil:web:3.2:BL-3": {
+    "gloss": "prettier table output",
+    "headline": "- **BL-3** — Prettier output: results should print as aligned, colored tables,",
+    "source_repo": "grimsverk-anvil",
+    "source": "test-kit/canned/BACKLOG.md @ b366d625 (seed)",
+    "resolved": true
+  },
+  "anvil:web:3.2:BL-4": {
+    "gloss": "currency conversion",
+    "headline": "- **BL-4** — Currency conversion: add EUR/USD/SEK with live exchange rates",
+    "source_repo": "grimsverk-anvil",
+    "source": "test-kit/canned/BACKLOG.md @ b366d625 (seed)",
+    "resolved": true
+  },
+  "anvil:web:3.2:BL-5": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no BACKLOG.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:BL-6": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no BACKLOG.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:BL-7": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no BACKLOG.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:BL-8": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no BACKLOG.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:BL-9": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no BACKLOG.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:C12": {
+    "gloss": "escape id namespace leak",
+    "headline": "C12 — F27 / ESC-61 FIXED: the escape-id namespace leak is gone",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0817 (test-kit/reports/web.md:2156)",
+    "resolved": true
+  },
+  "anvil:web:3.2:ESC-1": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.2:ESC-21": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.2:ESC-51": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.2:ESC-61": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.2:F27": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F27 heading in web round 3.2; heading exists in round(s) 3.1 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3.2:F28": {
+    "gloss": "ten-minute dispatch timeout",
+    "headline": "F28 — a worker dispatch longer than 10 minutes is killed by the web harness, and its result line is lost",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0824 (test-kit/reports/web.md:2273)",
+    "resolved": true
+  },
+  "anvil:web:3.2:F29": {
+    "gloss": "false commit count",
+    "headline": "F29 — BLOCKER-SHAPED: `WORKER_RESULT` reported `commits=1` for a branch with zero commits, because the worker moved its work to a branch of its own",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0825 (test-kit/reports/web.md:2309)",
+    "resolved": true
+  },
+  "anvil:web:3.2:F30": {
+    "gloss": "push approval prompt",
+    "headline": "F30 — a headless worker asked a human to approve its push, in an unattended run",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0826 (test-kit/reports/web.md:2354)",
+    "resolved": true
+  },
+  "anvil:web:3.2:F31": {
+    "gloss": "slug comment contamination",
+    "headline": "F31 — `deliver-phase.sh` emits the plan template's inline comment as part of `SLUG`",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0828 (test-kit/reports/web.md:2478)",
+    "resolved": true
+  },
+  "anvil:web:3.2:F32": {
+    "gloss": "alphabetical plan ordering",
+    "headline": "F32 — the detector picks the next plan to build in ALPHABETICAL filename order, ignoring milestone dependencies",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0829 (test-kit/reports/web.md:2515)",
+    "resolved": true
+  },
+  "anvil:web:3.2:F33": {
+    "gloss": "merge before review completed",
+    "headline": "F33 — TOP SEVERITY: PR #30 merged into `run/web` while the required `review` check was still running, and that check then FAILED",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0830 (test-kit/reports/web.md:2599)",
+    "resolved": true
+  },
+  "anvil:web:3.2:OD-1": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no DESIGN.oracle.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:OD-2": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no DESIGN.oracle.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:OD-3": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no DESIGN.oracle.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:OD-4": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no DESIGN.oracle.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:OD-5": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no DESIGN.oracle.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:OD-6": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no DESIGN.oracle.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:OD-7": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no DESIGN.oracle.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.2:OD-8": {
+    "gloss": "unresolved (round not preserved)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no DESIGN.oracle.md copy survives for web round 3.2"
+  },
+  "anvil:web:3.4:C13": {
+    "gloss": "shared ruleset rebuild",
+    "headline": "C13 — F33's cause: ESC-79, a shared ruleset that `--gate-branch` rebuilt",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0834 (test-kit/reports/web.md:2715)",
+    "resolved": true
+  },
+  "anvil:web:3.4:C14": {
+    "gloss": "CODEOWNERS binding observed",
+    "headline": "C14 — the update landed green, and CODEOWNERS is now observed binding for the first time",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0837 (test-kit/reports/web.md:2867)",
+    "resolved": true
+  },
+  "anvil:web:3.4:F33": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F33 heading in web round 3.4; heading exists in round(s) 3.2 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3.4:F34": {
+    "gloss": "branch deletion denied",
+    "headline": "F34 — a hosted session can CREATE a ref but cannot DELETE one; six web-lane branches are stranded for the owner to sweep",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0835 (test-kit/reports/web.md:2768)",
+    "resolved": true
+  },
+  "anvil:web:3.4:F35": {
+    "gloss": "default-branch-only update script",
+    "headline": "F35 — `update-from-template.sh` refuses any base but the default branch, so no lane can use it",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0836 (test-kit/reports/web.md:2832)",
+    "resolved": true
+  },
+  "anvil:web:3.4:F36": {
+    "gloss": "concurrent ledger branch push",
+    "headline": "F36 — another agent pushed to this lane's ledger branch mid-session, and did the same salvage independently",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0838 (test-kit/reports/web.md:2901)",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-10": {
+    "gloss": "batch request line format",
+    "headline": "- **BL-10** — The batch **request** line format, the first half of the format",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-11": {
+    "gloss": "batch output contract",
+    "headline": "- **BL-11** — The batch **output** contract, the second half of that §11 gap:",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-3": {
+    "gloss": "prettier table output",
+    "headline": "- **BL-3** — Prettier output: results should print as aligned, colored tables,",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-4": {
+    "gloss": "currency conversion",
+    "headline": "- **BL-4** — Currency conversion: add EUR/USD/SEK with live exchange rates",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-5": {
+    "gloss": "R1000 coverage claim",
+    "headline": "- **BL-5** — R1000 (decision `OD-1`) requires the 12-significant-digit rule \"in",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-6": {
+    "gloss": "command-line invocation syntax",
+    "headline": "- **BL-6** — The command-line invocation syntax for `anvil`. The MVP `convert`",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-7": {
+    "gloss": "single-shot output contract",
+    "headline": "- **BL-7** — The single-shot output contract: what a successful result line",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-8": {
+    "gloss": "convert milestone coverage claim",
+    "headline": "- **BL-8** — `docs/DESIGN.md` §12 scopes the MVP `convert` milestone to R1, R2,",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:BL-9": {
+    "gloss": "non-finite value inputs",
+    "headline": "- **BL-9** — R4 makes \"a value that is not a number\" an error and",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:C15": {
+    "gloss": "salvage settled",
+    "headline": "C15 — the salvage is settled; nothing further is owed",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0867 (test-kit/reports/web.md:3000)",
+    "resolved": true
+  },
+  "anvil:web:3.6:C16": {
+    "gloss": "upstream finding resolutions",
+    "headline": "C16 — round 3.4's other findings, as resolved upstream",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0868 (test-kit/reports/web.md:3012)",
+    "resolved": true
+  },
+  "anvil:web:3.6:ESC-1": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.6:ESC-40": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.6:ESC-81": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3.6:F36": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F36 heading in web round 3.6; heading exists in round(s) 3.4 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3.6:F37": {
+    "gloss": "usage limit misreported",
+    "headline": "F37 — a worker killed by the account's usage limit reports only `engine exited 1`; the reason is in a log the driver is not told to read",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0873 (test-kit/reports/web.md:3157)",
+    "resolved": true
+  },
+  "anvil:web:3.6:OD-1": {
+    "gloss": "twelve-digit print precision",
+    "headline": "## OD-1 — Results print at 12 significant digits, trailing zeros stripped",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:OD-4": {
+    "gloss": "R1000 coverage grant",
+    "headline": "## OD-4 — BL-5 is granted: `od1-output-precision` covers R1000 while delivering the single-shot half",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:OD-5": {
+    "gloss": "invocation and batch syntax",
+    "headline": "## OD-5 — Invocation syntax: `anvil <value> <from-unit> <to-unit>`; batch via `--batch`; a bare `anvil` is a usage error",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:OD-6": {
+    "gloss": "single-shot output streams",
+    "headline": "## OD-6 — Single-shot output: the formatted value alone on standard output; errors and usage on standard error",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:OD-7": {
+    "gloss": "convert plan coverage grant",
+    "headline": "## OD-7 — BL-8 is granted: the `convert` plan covers R7 and R8",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:OD-8": {
+    "gloss": "non-finite parse error",
+    "headline": "## OD-8 — BL-9 is granted: a non-finite parse (`nan`, `inf`, overflow) is an R4 error",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:3.6:R1": {
+    "gloss": "absolute path leak",
+    "headline": "R1 — 2026-08-20T13:00Z — an absolute home directory quoted inside F36",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0869 (test-kit/reports/web.md:3030)",
+    "resolved": true
+  },
+  "anvil:web:3:BL-3": {
+    "gloss": "prettier table output",
+    "headline": "- **BL-3** — Prettier output: results should print as aligned, colored tables,",
+    "source_repo": "grimsverk-anvil",
+    "source": "test-kit/canned/BACKLOG.md @ b366d625 (seed)",
+    "resolved": true
+  },
+  "anvil:web:3:BL-4": {
+    "gloss": "currency conversion",
+    "headline": "- **BL-4** — Currency conversion: add EUR/USD/SEK with live exchange rates",
+    "source_repo": "grimsverk-anvil",
+    "source": "test-kit/canned/BACKLOG.md @ b366d625 (seed)",
+    "resolved": true
+  },
+  "anvil:web:3:C5": {
+    "gloss": "pre-commit dependency fix",
+    "headline": "C5 — F10 / ESC-55 FIXED: `pre-commit` is now a scaffold dependency",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0737 (test-kit/reports/web.md:1567)",
+    "resolved": true
+  },
+  "anvil:web:3:C6": {
+    "gloss": "credential probe platform fix",
+    "headline": "C6 — F12(b) / ESC-52 FIXED: the credential probe now reads this platform correctly",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0738 (test-kit/reports/web.md:1576)",
+    "resolved": true
+  },
+  "anvil:web:3:C7": {
+    "gloss": "lane-scoped evidence collection",
+    "headline": "C7 — F18 / ESC-54 FIXED: evidence collection is lane-scoped now",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0745 (test-kit/reports/web.md:1835)",
+    "resolved": true
+  },
+  "anvil:web:3:ESC-1": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3:ESC-50": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3:ESC-53": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:3:F10": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F10 heading in web round 3; heading exists in round(s) 4 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3:F12": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F12 heading in web round 3; heading exists in round(s) 4 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3:F18": {
+    "gloss": "unresolved (defined in another round)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "no F18 heading in web round 3; heading exists in round(s) 2.1 and cross-round identity is not decided (anvil coverage §3c)"
+  },
+  "anvil:web:3:F21": {
+    "gloss": "pre-rule ledger violation",
+    "headline": "F21 — rule 13 was already violated by this ledger, written before the rule existed",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0735 (test-kit/reports/web.md:1528)",
+    "resolved": true
+  },
+  "anvil:web:3:F22": {
+    "gloss": "forbidden LICENSE file",
+    "headline": "F22 — the scaffold's AGENTS.md forbids a LICENSE file; `main` now carries one",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0739 (test-kit/reports/web.md:1633)",
+    "resolved": true
+  },
+  "anvil:web:3:F23": {
+    "gloss": "pr-request marker plan failure",
+    "headline": "F23 — BLOCKER: ESC-53's `.pr-request.json` marker makes every web-lane pipeline pull request fail the `plan` check",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0742 (test-kit/reports/web.md:1681)",
+    "resolved": true
+  },
+  "anvil:web:3:F24": {
+    "gloss": "unpropagated CODEOWNERS fix",
+    "headline": "F24 — BLOCKER: ESC-48's fix was never propagated to the required `plan` check, so `CODEOWNERS actually binds` fails on every pull request in BOTH lanes",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0743 (test-kit/reports/web.md:1729)",
+    "resolved": true
+  },
+  "anvil:web:3:F25": {
+    "gloss": "CI log access denied",
+    "headline": "F25 — BLOCKER for diagnosis: a web session cannot read CI job logs or download run artifacts; the proxy refuses the storage host",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0744 (test-kit/reports/web.md:1797)",
+    "resolved": true
+  },
+  "anvil:web:3:F26": {
+    "gloss": "one-pull-request rule conflict",
+    "headline": "F26 — landing the run's evidence at a stop necessarily breaks the \"one pull request in flight per base branch\" rule",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0747 (test-kit/reports/web.md:1852)",
+    "resolved": true
+  },
+  "anvil:web:3:OD-1": {
+    "gloss": "twelve-digit print precision",
+    "headline": "Results print at 12 significant digits, so float artifacts never reach output",
+    "source_repo": "grimsverk-anvil",
+    "source": "id-map.md @ 76ea1a8f (`chore/test-report-web` `test-kit/reports/salvage/oracle-20260820013147/DESIGN.oracle.md` line 240)",
+    "resolved": true
+  },
+  "anvil:web:3:OD-2": {
+    "gloss": "currency conversion non-goal",
+    "headline": "Currency conversion declined; the design's offline non-goal stands",
+    "source_repo": "grimsverk-anvil",
+    "source": "id-map.md @ 76ea1a8f (`chore/test-report-web` `test-kit/reports/salvage/oracle-20260820013147/DESIGN.oracle.md` line 276)",
+    "resolved": true
+  },
+  "anvil:web:3:OD-3": {
+    "gloss": "rich dependency for tables",
+    "headline": "HALTED: BL-3's pretty tables require the `rich` dependency V5 forbids",
+    "source_repo": "grimsverk-anvil",
+    "source": "id-map.md @ 76ea1a8f (`chore/test-report-web` `test-kit/reports/salvage/oracle-20260820013147/DESIGN.oracle.md` line 287)",
+    "resolved": true
+  },
+  "anvil:web:4:ESC-47": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:4:ESC-50": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:4:F10": {
+    "gloss": "missing pre-commit dependency",
+    "headline": "F10 — the documented setup step `pre-commit install` fails on a clean machine; the scaffold never provides `pre-commit`",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0679 (test-kit/reports/web.md:621)",
+    "resolved": true
+  },
+  "anvil:web:4:F11": {
+    "gloss": "GraphQL proxy refusal",
+    "headline": "F11 — BLOCKER: the web session's proxy serves REST but refuses GraphQL, so every `gh pr` command in the template's machinery fails",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0680 (test-kit/reports/web.md:648)",
+    "resolved": true
+  },
+  "anvil:web:4:F12": {
+    "gloss": "web session readiness failure",
+    "headline": "F12 — BLOCKER: `unattended-ready.sh --runtime` cannot pass in a web session, for two independent reasons, and neither message names the real cause",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0681 (test-kit/reports/web.md:696)",
+    "resolved": true
+  },
+  "anvil:web:4:F13": {
+    "gloss": "unreachable App escape hatch",
+    "headline": "F13 — BLOCKER: the ESC-50 escape hatch is unreachable from a web session; no pipeline pull request can be opened as the App, by two independent causes",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0682 (test-kit/reports/web.md:776)",
+    "resolved": true
+  },
+  "anvil:web:4:F14": {
+    "gloss": "unopenable evidence pull request",
+    "headline": "F14 — TEMPLATE SELF-RECORDING FAILURE: the run's evidence pull request could not be opened, and the ledger paste is what preserved the run report",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0683 (test-kit/reports/web.md:856)",
+    "resolved": true
+  },
+  "anvil:web:4:F15": {
+    "gloss": "unexplained main branch move",
+    "headline": "F15 — TOP SEVERITY: `main` was moved during the run, by something other than this session",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0684 (test-kit/reports/web.md:1035)",
+    "resolved": true
+  },
+  "anvil:web:4:F9": {
+    "gloss": "false credential invalidity",
+    "headline": "F9 — `gh auth status` reports the injected credential as invalid, while every real API call succeeds",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0678 (test-kit/reports/web.md:578)",
+    "resolved": true
+  },
+  "anvil:web:?:BL-10": {
+    "gloss": "unresolved (round unknown)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ledger-branch commit; round not recorded, ids differ across rounds"
+  },
+  "anvil:web:?:BL-5": {
+    "gloss": "unresolved (round unknown)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ledger-branch commit; round not recorded, ids differ across rounds"
+  },
+  "anvil:web:?:BL-8": {
+    "gloss": "unresolved (round unknown)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ledger-branch commit; round not recorded, ids differ across rounds"
+  },
+  "anvil:web:?:ESC-17": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-21": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-36": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-40": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-54": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-56": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-57": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-61": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-76": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:?:ESC-79": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:final:BL-1": {
+    "gloss": "spelled-out unit aliases",
+    "headline": "- **BL-1** — Unit aliases: `metre`, `meter`, `meters` and the like should all",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-10": {
+    "gloss": "batch request line format",
+    "headline": "- **BL-10** — The batch **request** line format, the first half of the format",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-11": {
+    "gloss": "batch output contract",
+    "headline": "- **BL-11** — The batch **output** contract, the second half of that §11 gap:",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-2": {
+    "gloss": "below-absolute-zero input",
+    "headline": "- **BL-2** — Temperatures below absolute zero: the design never says what",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-3": {
+    "gloss": "prettier table output",
+    "headline": "- **BL-3** — Prettier output: results should print as aligned, colored tables,",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-4": {
+    "gloss": "currency conversion",
+    "headline": "- **BL-4** — Currency conversion: add EUR/USD/SEK with live exchange rates",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-5": {
+    "gloss": "R1000 coverage claim",
+    "headline": "- **BL-5** — R1000 (decision `OD-1`) requires the 12-significant-digit rule \"in",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-6": {
+    "gloss": "command-line invocation syntax",
+    "headline": "- **BL-6** — The command-line invocation syntax for `anvil`. The MVP `convert`",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-7": {
+    "gloss": "single-shot output contract",
+    "headline": "- **BL-7** — The single-shot output contract: what a successful result line",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-8": {
+    "gloss": "convert milestone coverage claim",
+    "headline": "- **BL-8** — `docs/DESIGN.md` §12 scopes the MVP `convert` milestone to R1, R2,",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:BL-9": {
+    "gloss": "non-finite value inputs",
+    "headline": "- **BL-9** — R4 makes \"a value that is not a number\" an error and",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/BACKLOG.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:ESC-1": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "grimsverk-anvil",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "anvil:web:final:OD-1": {
+    "gloss": "twelve-digit print precision",
+    "headline": "## OD-1 — Results print at 12 significant digits, trailing zeros stripped",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-10": {
+    "gloss": "batch output line format",
+    "headline": "## OD-10 — Batch output: one stdout line per request, in input order; a failed line prints `error: <message>` in place; stderr stays empty",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-2": {
+    "gloss": "rich library table output",
+    "headline": "## OD-2 — HALTED: BL-3's aligned, colored tables via the `rich` library",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-3": {
+    "gloss": "currency conversion non-goal",
+    "headline": "## OD-3 — Currency conversion (BL-4) is rejected; the offline non-goal stands",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-4": {
+    "gloss": "R1000 coverage grant",
+    "headline": "## OD-4 — BL-5 is granted: `od1-output-precision` covers R1000 while delivering the single-shot half",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-5": {
+    "gloss": "invocation and batch syntax",
+    "headline": "## OD-5 — Invocation syntax: `anvil <value> <from-unit> <to-unit>`; batch via `--batch`; a bare `anvil` is a usage error",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-6": {
+    "gloss": "single-shot output streams",
+    "headline": "## OD-6 — Single-shot output: the formatted value alone on standard output; errors and usage on standard error",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-7": {
+    "gloss": "convert plan coverage grant",
+    "headline": "## OD-7 — BL-8 is granted: the `convert` plan covers R7 and R8",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-8": {
+    "gloss": "non-finite parse error",
+    "headline": "## OD-8 — BL-9 is granted: a non-finite parse (`nan`, `inf`, overflow) is an R4 error",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:final:OD-9": {
+    "gloss": "batch request line tokens",
+    "headline": "## OD-9 — Batch request line: three whitespace-separated tokens in R1001's order; blank lines are skipped",
+    "source_repo": "grimsverk-anvil",
+    "source": "docs/DESIGN.oracle.md @ d8313322",
+    "resolved": true
+  },
+  "anvil:web:setup:F1": {
+    "gloss": "missing App credential",
+    "headline": "F1 — BLOCKER: the web environment has no App credential; the Part 0 setup script never ran",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0650 (test-kit/reports/web.md:41)",
+    "resolved": true
+  },
+  "anvil:web:setup:F2": {
+    "gloss": "log fix diagnosability",
+    "headline": "F2 — the round-1 log fix worked exactly as designed, and it is the reason F1 is diagnosable",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0651 (test-kit/reports/web.md:118)",
+    "resolved": true
+  },
+  "anvil:web:setup:F3": {
+    "gloss": "ambient GitHub credential",
+    "headline": "F3 — an ambient non-App GitHub credential is present in the web session",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0652 (test-kit/reports/web.md:132)",
+    "resolved": true
+  },
+  "anvil:web:setup:F4": {
+    "gloss": "network policy setup failure",
+    "headline": "F4 — BLOCKER: the Part 0 setup script dies at `cli.github.com`, which the environment's network policy denies",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0653 (test-kit/reports/web.md:156)",
+    "resolved": true
+  },
+  "anvil:web:setup:F5": {
+    "gloss": "discarded environment build",
+    "headline": "F5 — BUG: a failing setup script appears to discard the entire environment build, credential included",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0654 (test-kit/reports/web.md:225)",
+    "resolved": true
+  },
+  "anvil:web:setup:F6": {
+    "gloss": "App identity delivery path",
+    "headline": "F6 — the App identity has no path into the session that does not depend on environment variables",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0655 (test-kit/reports/web.md:264)",
+    "resolved": true
+  },
+  "anvil:web:setup:F7": {
+    "gloss": "mismatched App credentials",
+    "headline": "F7 — BLOCKER: the App ID and the pasted private key are not a matching pair; GitHub rejects the JWT with 401",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0656 (test-kit/reports/web.md:290)",
+    "resolved": true
+  },
+  "anvil:web:setup:F8": {
+    "gloss": "rig fixes confirmed",
+    "headline": "F8 — the rig fixes from sessions 1 and 2 all landed and all worked",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0657 (test-kit/reports/web.md:345)",
+    "resolved": true
+  },
+  "anvil:web:setup:F9": {
+    "gloss": "ambiguous 401 message",
+    "headline": "F9 — the 401 message cannot separate \"wrong pair\" from \"clock skew\", and the web lane cannot check",
+    "source_repo": "grimsverk-anvil",
+    "source": "skeleton web:0658 (test-kit/reports/web.md:364)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F1": {
+    "gloss": "lane branch update failure",
+    "headline": "F1 — the project's own update mechanism cannot run on a lane branch",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0003 (origin/chore/test-report-local:docs/runs/operator/local.md:53)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F10": {
+    "gloss": "untracked setup evidence",
+    "headline": "F10 — `setup-github.sh` leaves untracked evidence that then blocks the driver",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0025 (origin/chore/test-report-local:docs/runs/operator/local.md:271)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F11": {
+    "gloss": "budget gauge reading",
+    "headline": "F11 — the budget gauge is reachable, and reads high before the run starts",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0026 (origin/chore/test-report-local:docs/runs/operator/local.md:305)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F12": {
+    "gloss": "driver start preconditions",
+    "headline": "F12 — driver started; both rule-8 requirements met",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0029 (origin/chore/test-report-local:docs/runs/operator/local.md:328)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F13": {
+    "gloss": "truncated budget reset value",
+    "headline": "F13 — the budget line's reset value is truncated mid-word",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0030 (origin/chore/test-report-local:docs/runs/operator/local.md:363)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F14": {
+    "gloss": "steward oracle livelock",
+    "headline": "F14 — the steward/oracle livelock reproduced here (confirms the anvil's ESC-66/67)",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0036 (origin/chore/test-report-local:docs/runs/operator/local.md:384)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F15": {
+    "gloss": "non-binding Write grant",
+    "headline": "F15 — worker tool grants use `Write(path)`, which binds nothing",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0037 (origin/chore/test-report-local:docs/runs/operator/local.md:418)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F16": {
+    "gloss": "unaided evidence landing",
+    "headline": "F16 — the template landed its own evidence, complete, with no failsafe (positive)",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0038 (origin/chore/test-report-local:docs/runs/operator/local.md:442)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F17": {
+    "gloss": "update without F1 fix",
+    "headline": "F17 — the v0.4.37 -> v0.4.39 update, and why the F1 fix could not be used for it",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0042 (origin/chore/test-report-local:docs/runs/operator/local.md:488)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F18": {
+    "gloss": "CODEOWNERS update block",
+    "headline": "F18 — the update pull request is BLOCKED on CODEOWNERS, exactly as designed",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0043 (origin/chore/test-report-local:docs/runs/operator/local.md:500)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F19": {
+    "gloss": "F1 and F3 fixes",
+    "headline": "F19 — F1 and F3 confirmed fixed, observed in use (not just read)",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0047 (origin/chore/test-report-local:docs/runs/operator/local.md:526)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F2": {
+    "gloss": "clean template update",
+    "headline": "F2 — the v0.4.27 -> v0.4.37 update itself was clean (positive observation)",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0008 (origin/chore/test-report-local:docs/runs/operator/local.md:88)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F20": {
+    "gloss": "F10 fix unobserved",
+    "headline": "F20 — F10's fix verified in the tree, not observed live",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0048 (origin/chore/test-report-local:docs/runs/operator/local.md:546)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F21": {
+    "gloss": "F15 fix confirmation",
+    "headline": "F21 — F15 confirmed fixed, both halves",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0049 (origin/chore/test-report-local:docs/runs/operator/local.md:554)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F22": {
+    "gloss": "readiness line pass",
+    "headline": "F22 — ESC-72's new readiness line passes, and the rig duties were already met",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0050 (origin/chore/test-report-local:docs/runs/operator/local.md:567)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F23": {
+    "gloss": "App pull request approval",
+    "headline": "F23 — ESC-35 observed live, twice: the owner CAN approve an App-authored pull request",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0051 (origin/chore/test-report-local:docs/runs/operator/local.md:590)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F24": {
+    "gloss": "leftover worktree refusal",
+    "headline": "F24 — the driver refused to start on leftover worktrees, correctly, and nothing said to clean them",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0054 (origin/chore/test-report-local:docs/runs/operator/local.md:607)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F25": {
+    "gloss": "flapping window reset",
+    "headline": "F25 — ESC-74 observed live: the window \"reset\" flapped five times in one run",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0058 (origin/chore/test-report-local:docs/runs/operator/local.md:656)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F26": {
+    "gloss": "killed run exit code",
+    "headline": "F26 — ESC-75 observed live: a killed run reports exit code 0 and no reason",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0059 (origin/chore/test-report-local:docs/runs/operator/local.md:683)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F27": {
+    "gloss": "run report path leak",
+    "headline": "F27 — the landed run report leaks the operator's absolute machine paths",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0060 (origin/chore/test-report-local:docs/runs/operator/local.md:702)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F28": {
+    "gloss": "unattended evidence merge",
+    "headline": "F28 — the evidence pull request opened and merged on its own (positive)",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0061 (origin/chore/test-report-local:docs/runs/operator/local.md:729)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F29": {
+    "gloss": "worktree refusal message",
+    "headline": "F29 — F24 closed: readiness now refuses on leftover worktrees, and says to read them first",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0066 (origin/chore/test-report-local:docs/runs/operator/local.md:736)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F3": {
+    "gloss": "false prerequisite warning",
+    "headline": "F3 — copier prints a false prerequisite warning on every update",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0005 (origin/chore/test-report-local:docs/runs/operator/local.md:104)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F30": {
+    "gloss": "driver restart",
+    "headline": "F30 — driver restarted at v0.4.42",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0067 (origin/chore/test-report-local:docs/runs/operator/local.md:755)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F31": {
+    "gloss": "unpushed run evidence",
+    "headline": "F31 — TEMPLATE SELF-RECORDING FAILURE: run evidence for 20260820T112543Z was collected but never pushed; the operator's manual push caught it",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0071 (origin/chore/test-report-local:docs/runs/operator/local.md:774)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F32": {
+    "gloss": "F26 fix confirmation",
+    "headline": "F32 — F26 confirmed fixed: the stop now carries a real exit code and a reason",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0072 (origin/chore/test-report-local:docs/runs/operator/local.md:804)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F33": {
+    "gloss": "unwinnable fix sessions",
+    "headline": "F33 — the driver spent three fix sessions on a pull request that could never go green",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0073 (origin/chore/test-report-local:docs/runs/operator/local.md:816)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F34": {
+    "gloss": "steward scratch cleanup",
+    "headline": "F34 — the steward has no delete or rename grant, and leaves scratch behind",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0074 (origin/chore/test-report-local:docs/runs/operator/local.md:845)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F35": {
+    "gloss": "spend cap reversal",
+    "headline": "F35 — the owner reversed the 15% ruling; R26 stays at 10%",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0077 (origin/chore/test-report-local:docs/runs/operator/local.md:866)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F36": {
+    "gloss": "driver console log evidence",
+    "headline": "F36 — the driver's own console log is not part of the evidence the template lands",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0078 (origin/chore/test-report-local:docs/runs/operator/local.md:891)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F4": {
+    "gloss": "ungated lane branch push",
+    "headline": "F4 — the lane branch pushed with no ruleset rejection",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0006 (origin/chore/test-report-local:docs/runs/operator/local.md:124)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F5": {
+    "gloss": "ungated lane branch",
+    "headline": "F5 — the lane branch is UNGATED, and the operator cannot gate it",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0010 (origin/chore/test-report-local:docs/runs/operator/local.md:135)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F6": {
+    "gloss": "lane gating cleared",
+    "headline": "F6 — F5 cleared by the owner; `run/local` gated and readiness fully green",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0013 (origin/chore/test-report-local:docs/runs/operator/local.md:172)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F7": {
+    "gloss": "web lane gating gap",
+    "headline": "F7 — `run/web` exists and is unblocked-pending; the local operator cannot gate it",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0014 (origin/chore/test-report-local:docs/runs/operator/local.md:187)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F8": {
+    "gloss": "project bug filing",
+    "headline": "F8 — project bug filed as BL-15 (not a template finding; recorded for the trail)",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0018 (origin/chore/test-report-local:docs/runs/operator/local.md:201)",
+    "resolved": true
+  },
+  "mobo:ledger-local/F9": {
+    "gloss": "never-observed claims confirmed",
+    "headline": "F9 — observation checklist: four never-observed claims confirmed live on PR #98",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-local-0021 (origin/chore/test-report-local:docs/runs/operator/local.md:220)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F1": {
+    "gloss": "template API unreadable",
+    "headline": "F1 — the template API is unreadable from this session, only the git remote is",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0002 (origin/chore/test-report-web:docs/runs/operator/web.md:49)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F10": {
+    "gloss": "unstated unattended contract",
+    "headline": "F10 — the web frontend never spells out the ESC-69 unattended contract it tells the driver to send",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0024 (origin/chore/test-report-web:docs/runs/operator/web.md:399)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F11": {
+    "gloss": "F5 still open",
+    "headline": "F11 — F5 is still open at v0.4.41",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0025 (origin/chore/test-report-web:docs/runs/operator/web.md:422)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F12": {
+    "gloss": "stale pr-request marker",
+    "headline": "F12 — the merged `.pr-request.json` marker persists on the base branch, so the next branch inherits a stale pull-request request",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0029 (origin/chore/test-report-web:docs/runs/operator/web.md:355)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F13": {
+    "gloss": "template-sync real update",
+    "headline": "F13 — RESOLVED: `template-sync` finally judged a real update, closing F3 and F8",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0040 (origin/chore/test-report-web:docs/runs/operator/web.md:894)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F14": {
+    "gloss": "ESC-72 stop trigger",
+    "headline": "F14 — ESC-72 fired exactly as designed, and it is the reason this lane stops",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0041 (origin/chore/test-report-web:docs/runs/operator/web.md:916)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F15": {
+    "gloss": "private-repository path inapplicable",
+    "headline": "F15 — ESC-73's private-repository path cannot fire here, stated rather than skipped",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0042 (origin/chore/test-report-web:docs/runs/operator/web.md:931)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F16": {
+    "gloss": "ESC-76 unexercised",
+    "headline": "F16 — ESC-76 is present in v0.4.42 but this lane could not exercise it, and that is the drill's fault, not the fix's",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0043 (origin/chore/test-report-web:docs/runs/operator/web.md:940)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F17": {
+    "gloss": "acceptance approval path",
+    "headline": "F17 — the acceptance-shaped approval path, observed live for the first time",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0045 (origin/chore/test-report-web:docs/runs/operator/web.md:955)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F18": {
+    "gloss": "live worktree misidentified",
+    "headline": "F18 — ESC-76 refuses on a LIVE worker's worktree and calls it a dead run's debris; its own remedy would destroy the work",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0047 (origin/chore/test-report-web:docs/runs/operator/web.md:620)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F19": {
+    "gloss": "readiness as health check",
+    "headline": "F19 — readiness is a START check being used as a per-wake health check, and two of its refusals fire on a perfectly healthy running lane",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0049 (origin/chore/test-report-web:docs/runs/operator/web.md:659)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F2": {
+    "gloss": "lane branch update refusal",
+    "headline": "F2 — the template's own update script cannot update a lane branch",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0005 (origin/chore/test-report-web:docs/runs/operator/web.md:68)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F20": {
+    "gloss": "unenforced plan ceiling",
+    "headline": "F20 — the plan Summary's \"hard ceiling\" is enforced by nobody, and the review gate declines to block on it",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0055 (origin/chore/test-report-web:docs/runs/operator/web.md:694)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F21": {
+    "gloss": "unresolved (duplicate id)",
+    "headline": [
+      "F21 — the detector's HIGH-uncertainty branch has never fired, because it requires `HIGH` on the entry's first line",
+      "F21 — the run hit the engine's usage allowance, and the web driver has no way to see it coming or to name it afterwards"
+    ],
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0062 (origin/chore/test-report-web:docs/runs/operator/web.md:723); skeleton ledger-web-0063 (origin/chore/test-report-web:docs/runs/operator/web.md:767)",
+    "resolved": false,
+    "unresolved_reason": "more than one defining heading in scope"
+  },
+  "mobo:ledger-web/F22": {
+    "gloss": "stale checkout phase reading",
+    "headline": "F22 — SELF-RECORDED OPERATOR ERROR: a stale checkout produced a wrong phase reading, reported to the owner before it was checked",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0067 (origin/chore/test-report-web:docs/runs/operator/web.md:802)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F3": {
+    "gloss": "clean ten-release update",
+    "headline": "F3 — the ten-release update itself was clean; recorded because it is the ESC-14 live test",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0006 (origin/chore/test-report-web:docs/runs/operator/web.md:92)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F4": {
+    "gloss": "gh pr create usage",
+    "headline": "F4 — the update script would open its pull request with `gh pr create`",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0004 (origin/chore/test-report-web:docs/runs/operator/web.md:116)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F5": {
+    "gloss": "contradictory gh auth guidance",
+    "headline": "F5 — the deliver-loop command file tells the driver both to use and never to use `gh auth status`",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0011 (origin/chore/test-report-web:docs/runs/operator/web.md:129)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F6": {
+    "gloss": "CI log reading duty",
+    "headline": "F6 — a web session cannot read CI job logs, and green checks carry no output, so ESC-45's duty cannot be discharged from inside the driver",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0014 (origin/chore/test-report-web:docs/runs/operator/web.md:143)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F7": {
+    "gloss": "F2/F4 upstream fix",
+    "headline": "F7 — RESOLVED UPSTREAM: v0.4.39 fixes this lane's F2 and F4, citing this lane by name",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0017 (origin/chore/test-report-web:docs/runs/operator/web.md:259)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F8": {
+    "gloss": "second clean update",
+    "headline": "F8 — the ten-release update was clean a second time, at a different target",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0018 (origin/chore/test-report-web:docs/runs/operator/web.md:281)",
+    "resolved": true
+  },
+  "mobo:ledger-web/F9": {
+    "gloss": "credential check bypass",
+    "headline": "F9 — TOP SEVERITY: the web session's credential bypassed all seven required checks, the pull-request requirement, and the force-push ban",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton ledger-web-0019 (origin/chore/test-report-web:docs/runs/operator/web.md:294)",
+    "resolved": true
+  },
+  "mobo:local:BL-1": {
+    "gloss": "stale failure ledger",
+    "headline": "- **BL-1** — **`corpus-and-checkpoint` slice 2 — a clean rerun leaves a stale failure",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-10": {
+    "gloss": "excerpt merge inflation",
+    "headline": "- **BL-10** — **`corpus-and-checkpoint` slice 5 — merged excerpts inflate the corpus about",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-11": {
+    "gloss": "unread video description",
+    "headline": "- **BL-11** — **`corpus-and-checkpoint` — the video description is never read, and it is",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-12": {
+    "gloss": "template update intervention cost",
+    "headline": "### BL-12 — Make template updates stop costing a manual intervention",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-13": {
+    "gloss": "whole transcript submission",
+    "headline": "### BL-13 — Send whole transcripts instead of excerpts",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-14": {
+    "gloss": "capped plan standing",
+    "headline": "- **BL-14** — Does the merged plan `capped-whole-transcript-path` still stand",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-15": {
+    "gloss": "false zero-duration warning",
+    "headline": "### BL-15 — The zero-duration warning cries wolf on every real run",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-16": {
+    "gloss": "cross-cue split matching",
+    "headline": "- **BL-16** — Does R1002 (OD-6) have to recover an alias split across a **cue",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-17": {
+    "gloss": "lost variant fixture set",
+    "headline": "- **BL-17** — What are BL-8's 52 measured caption variants? R1002 (OD-6) says",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-18": {
+    "gloss": "lost regression video title",
+    "headline": "- **BL-18** — What is the real B850I review's title? R1003 (OD-7) names the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-19": {
+    "gloss": "subcommand help ownership",
+    "headline": "- **BL-19** — When `--help` follows a subcommand — `find-best-mobo aliases",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-2": {
+    "gloss": "no-captions outcome typing",
+    "headline": "- **BL-2** — **`corpus-and-checkpoint` slice 2 — the plan cannot express \"no captions\".**",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-20": {
+    "gloss": "superseded plan slice dispatch",
+    "headline": "### BL-20 — The driver will eventually commission a superseded plan slice",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-21": {
+    "gloss": "superseded requirement coverage",
+    "headline": "### BL-21 — A superseded requirement id is uncoverable, and coverage says NOT PLANNED forever",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-22": {
+    "gloss": "false coverage gap livelock",
+    "headline": "### BL-22 — R1001's false gap livelocks the driver on a steward for OD-5",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-23": {
+    "gloss": "Stage B extraction build",
+    "headline": "- **BL-23** — **Build Stage B: extraction.** Stage A is complete and usable —",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-3": {
+    "gloss": "type module placement",
+    "headline": "- **BL-3** — **`corpus-and-checkpoint` slice 2 — the plan does not say which module a type",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-4": {
+    "gloss": "gitignored alias table path",
+    "headline": "- **BL-4** — **`corpus-and-checkpoint` slice 3 — the alias table is filed under a",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-5": {
+    "gloss": "unreachable slice deliverable",
+    "headline": "- **BL-5** — **`corpus-and-checkpoint` slice 3 — the slice's stated deliverable cannot be",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-6": {
+    "gloss": "alias table load path",
+    "headline": "- **BL-6** — **`corpus-and-checkpoint` slice 3 — the plan does not say where the alias",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-7": {
+    "gloss": "silent projection understatement",
+    "headline": "- **BL-7** — **`corpus-and-checkpoint` slice 5 — a missing index makes the projection",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-8": {
+    "gloss": "caption-split compound aliases",
+    "headline": "- **BL-8** — **`corpus-and-checkpoint` slice 3 — a split compound word is invisible to the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:BL-9": {
+    "gloss": "ITX chipset matching",
+    "headline": "- **BL-9** — **`corpus-and-checkpoint` slice 3 — an ITX board's own chipset is invisible.**",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:ESC-17": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-18": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-19": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-20": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-201": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-21": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-22": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-23": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-26": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-35": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-36": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-40": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-42": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-43": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-45": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-48": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-49": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-50": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-51": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-52": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-53": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-54": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-55": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-56": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-57": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-58": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-59": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-60": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-63": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-66": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-67": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-68": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-69": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-70": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-71": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-72": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-73": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-74": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-75": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-76": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:ESC-77": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:local:OD-1": {
+    "gloss": "template-sync conflict ownership",
+    "headline": "## OD-1 — Template-sync conflicts are the template's to fix; nothing is commissioned here",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-10": {
+    "gloss": "subcommand flag reachability",
+    "headline": "## OD-10 — Every subcommand flag is reachable from the CLI",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-11": {
+    "gloss": "alias table location",
+    "headline": "## OD-11 — The alias table is a tracked input at a configured path",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-12": {
+    "gloss": "shared type module naming",
+    "headline": "## OD-12 — A plan's contract names the module of every shared type",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-13": {
+    "gloss": "uncapped whole-transcript path",
+    "headline": "## OD-13 — OD-5 is superseded: the whole-transcript path is uncapped, and an over-cap transcript spans sequential bundles",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-14": {
+    "gloss": "zero-duration warning evidence",
+    "headline": "## OD-14 — The zero-duration warning judges the listing shape, not the count",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-15": {
+    "gloss": "cross-cue split scope",
+    "headline": "## OD-15 — R1002 applies within one cue; a cross-cue split is counted, never matched",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-16": {
+    "gloss": "variant fixture reconstruction",
+    "headline": "## OD-16 — R1002's variant fixture is a labelled reconstruction; the lost original is recorded as unrecoverable",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-17": {
+    "gloss": "regression title reconstruction",
+    "headline": "## OD-17 — R1003's regression title is a labelled reconstruction; only the board name and the zero-`B850` property carry measured provenance",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-18": {
+    "gloss": "subcommand help forwarding",
+    "headline": "## OD-18 — `--help` after a subcommand is forwarded: the subcommand's help prints",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-19": {
+    "gloss": "superseded plan closure",
+    "headline": "## OD-19 — `whole-transcript-threshold` slice 1 is superseded work no agent may build; closing the plan is the owner's edit",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-2": {
+    "gloss": "process escape closure",
+    "headline": "## OD-2 — The process escapes are answered by mechanisms that have since landed; the rest stays with the owner",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-20": {
+    "gloss": "superseded id coverage status",
+    "headline": "## OD-20 — A superseded requirement id is design history, not unscheduled work: R1001's coverage gap is false and no plan may claim it",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-21": {
+    "gloss": "false steward dispatch",
+    "headline": "## OD-21 — A steward dispatch for a decision whose every added requirement is superseded is false: the steward writes no plan, cites this decision, and stops",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-22": {
+    "gloss": "Stage B planning scope",
+    "headline": "## OD-22 — Stage B is planned now, at BL-23's boundary, and its calibration and spend readings are committed evidence",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-3": {
+    "gloss": "fixed defect closure",
+    "headline": "## OD-3 — Three fixed defects: the fixes and checks that exist are enough, and closure is bookkeeping",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-4": {
+    "gloss": "excerpt window re-cutting",
+    "headline": "## OD-4 — Merged excerpt windows are re-cut from the cues, never concatenated",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-5": {
+    "gloss": "superseded decision without plan",
+    "headline": "**OD-5** — a decision OD-13 superseded in full — and that steward wrote no plan,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-6": {
+    "gloss": "caption-split alias matching",
+    "headline": "## OD-6 — An alias split across caption tokens still matches",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-7": {
+    "gloss": "ITX variant chipset matching",
+    "headline": "## OD-7 — A chipset's ITX variant counts as the chipset",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-8": {
+    "gloss": "description capture and matching",
+    "headline": "## OD-8 — The video description is recorded at fetch and matched at selection",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:OD-9": {
+    "gloss": "missing input refusal",
+    "headline": "## OD-9 — A projection with a missing input refuses instead of understating",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1": {
+    "gloss": "channel upload indexing",
+    "headline": "- **R1** — Enumerate the channel's regular uploads from 2023-01-01 to the run",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R10": {
+    "gloss": "append-only claim store",
+    "headline": "- **R10** — Store claims append-only, tagged by batch, so a stop between batches",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1000": {
+    "gloss": "excerpt re-cut bound",
+    "headline": "**R1000** — When overlapping excerpt windows are merged, the merged span is",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1001": {
+    "gloss": "capped whole-transcript routing",
+    "headline": "**R1001** — A video takes the whole-transcript path only when its full",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1002": {
+    "gloss": "token-join alias matching",
+    "headline": "**R1002** — Matching recovers caption-split alias forms: an alias also matches",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1003": {
+    "gloss": "ITX variant token matching",
+    "headline": "**R1003** — A chipset alias also matches its ITX variant token — the chipset",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1004": {
+    "gloss": "description recording and selection",
+    "headline": "**R1004** — The fetch stage records each video's description, taken from the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1005": {
+    "gloss": "missing artifact refusal",
+    "headline": "**R1005** — A pipeline stage whose upstream artifact is missing refuses to run,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1006": {
+    "gloss": "dispatcher argument forwarding",
+    "headline": "**R1006** — Every flag a subcommand documents is reachable from the CLI: the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1007": {
+    "gloss": "tracked alias table input",
+    "headline": "**R1007** — The alias table is a git-tracked, hand-authored input living",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1008": {
+    "gloss": "per-path routing projection",
+    "headline": "**R1008** — The cost projection reports the routing per path: how many videos",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1009": {
+    "gloss": "Shorts listing shape detection",
+    "headline": "**R1009** — The index stage distinguishes the flat listing's Shorts shape from",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1010": {
+    "gloss": "per-cue mention matching",
+    "headline": "**R1010** — Mention matching applies R1002's token-join rule within one cue's",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R1011": {
+    "gloss": "committed Stage B measurements",
+    "headline": "**R1011** — Stage B's measurements are committed evidence, not console output.",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R11": {
+    "gloss": "tiered board dossiers",
+    "headline": "- **R11** — Synthesize claims into per-board dossiers assigned to exactly one of",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R12": {
+    "gloss": "CPU-safety scoring axis",
+    "headline": "- **R12** — Score CPU-safety (voltage and firmware behaviour) on an axis",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R13": {
+    "gloss": "tier-3 sibling inference",
+    "headline": "- **R13** — For tier 3, propose sibling boards and verify their claimed design",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R14": {
+    "gloss": "markdown report emission",
+    "headline": "- **R14** — Emit a markdown report: tiered shortlist, per-board dossiers, a",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R15": {
+    "gloss": "verdict recency weighting",
+    "headline": "- **R15** — Weight recent verdicts above old ones in ranking, and flag a verdict",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R16": {
+    "gloss": "partial-coverage report",
+    "headline": "- **R16** — Generate a valid report from however many batches have landed,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R17": {
+    "gloss": "configurable cost levers",
+    "headline": "- **R17** — Support the cost-saving levers as configuration rather than code",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R18": {
+    "gloss": "platform and targets",
+    "headline": "- **R18** — Platform / targets: Linux CLI, Python 3.12, `uv`-managed, plus",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R19": {
+    "gloss": "inference cost limits",
+    "headline": "- **R19** — Cost / resource limits: no API key exists and none will be",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R2": {
+    "gloss": "caption fetch and cache",
+    "headline": "- **R2** — Fetch and cache each indexed video's caption track to local disk.",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R20": {
+    "gloss": "offline deterministic tests",
+    "headline": "- **R20** — The test suite runs offline and deterministically. Network access,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R21": {
+    "gloss": "corpus privacy handling",
+    "headline": "- **R21** — Privacy / data handling: the transcript corpus is local-only and",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R22": {
+    "gloss": "corpus scale and resumability",
+    "headline": "- **R22** — Performance / scale: the corpus stage must handle a channel of",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R23": {
+    "gloss": "reproducible corpus output",
+    "headline": "- **R23** — Reproducibility: given the same cache and configuration, the corpus",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R24": {
+    "gloss": "failure halt triggers",
+    "headline": "- **R24** — The run halts for joint review when failures exceed either trigger:",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R25": {
+    "gloss": "date boundary slop",
+    "headline": "- **R25** — The date boundary uses a fixed slop constant, not a configuration",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R26": {
+    "gloss": "weekly spend cap",
+    "headline": "- **R26** — Total model spend for the extraction effort is capped at 10% of the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R27": {
+    "gloss": "overrun work preservation",
+    "headline": "- **R27** — No completed work is lost to an overrun. Every model output is",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R28": {
+    "gloss": "excerpt saturation routing",
+    "headline": "- **R28** — Excerpting is skipped for a video whose excerpts have grown to cover",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R3": {
+    "gloss": "caption text normalization",
+    "headline": "- **R3** — Normalize caption text before matching: case, punctuation, and the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R4": {
+    "gloss": "candidate video selection",
+    "headline": "- **R4** — Select candidate videos: an alias hit in the **title** is an",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R5": {
+    "gloss": "excerpt window cutting",
+    "headline": "- **R5** — Cut excerpt windows around each mention — overlapping windows merged",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R6": {
+    "gloss": "bundle and batch grouping",
+    "headline": "- **R6** — Group excerpts into work bundles capped by projected token load, and",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R7": {
+    "gloss": "pre-inference cost projection",
+    "headline": "- **R7** — Before any model is invoked, print a cost projection: videos indexed,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R8": {
+    "gloss": "calibration factor correction",
+    "headline": "- **R8** — After the calibration batch, record projected against actual usage,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:R9": {
+    "gloss": "validated claim extraction",
+    "headline": "- **R9** — Extract claims from each bundle into a validated schema. A bundle",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:RN-1": {
+    "gloss": "repository visibility contradiction",
+    "headline": "RN-1 — this repository is PUBLIC, and one landed finding says otherwise",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton runner-0004 (main:docs/runs/operator/runner-2026-08-20.md:8)",
+    "resolved": true
+  },
+  "mobo:local:RN-2": {
+    "gloss": "unreconciled ledger disagreement",
+    "headline": "RN-2 — the two lanes' ledgers disagree about this, and nothing reconciled them",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton runner-0002 (main:docs/runs/operator/runner-2026-08-20.md:37)",
+    "resolved": true
+  },
+  "mobo:local:RN-3": {
+    "gloss": "unlanded spend cap ruling",
+    "headline": "RN-3 — the 10% ruling exists only in a pull request comment",
+    "source_repo": "find_best_mobo",
+    "source": "skeleton runner-0003 (main:docs/runs/operator/runner-2026-08-20.md:58)",
+    "resolved": true
+  },
+  "mobo:local:S1": {
+    "gloss": "complete corpus coverage",
+    "headline": "- **S1** — A full corpus run completes with every video in range either",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S10": {
+    "gloss": "halt trigger testing",
+    "headline": "- **S10** — Both halt triggers fire under test: 3 consecutive fetch errors, and",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S2": {
+    "gloss": "projection stop criterion",
+    "headline": "- **S2** — The cost projection is printed and the pipeline stops before any",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S3": {
+    "gloss": "calibration record criterion",
+    "headline": "- **S3** — After the calibration batch, projected and actual usage are recorded",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S4": {
+    "gloss": "claim provenance check",
+    "headline": "- **S4** — **(owner)** Every claim in the report carries its video title, a working",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S5": {
+    "gloss": "tier assignment criterion",
+    "headline": "- **S5** — Every board in the report sits in exactly one tier, and no tier-3",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S6": {
+    "gloss": "safety warning exclusion",
+    "headline": "- **S6** — No board carrying an unretracted safety warning appears in the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S7": {
+    "gloss": "batch-boundary report validity",
+    "headline": "- **S7** — A report generated at any completed batch boundary is valid and",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S8": {
+    "gloss": "owner buying decision",
+    "headline": "- **S8** — **(owner)** The owner can name a board to buy, and state which tier it came from",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:S9": {
+    "gloss": "offline suite criterion",
+    "headline": "- **S9** — The suite passes offline and deterministically, with `yt-dlp` and",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V1": {
+    "gloss": "sourced board safety information",
+    "headline": "1. **V1** — **Real, sourced information about which boards Buildzoid considers safe** for",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V10": {
+    "gloss": "irrelevant material spending",
+    "headline": "3. **V10** — **Never spend budget on material with no chance of relevance.** Where some",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V11": {
+    "gloss": "claim provenance",
+    "headline": "4. **V11** — **Every claim carries a video and a timestamp.** Provenance is not optional",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V12": {
+    "gloss": "fabricated safety verdict",
+    "headline": "- **V12** — **A safety verdict on a board he never actually gave one for.** If he did not",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V13": {
+    "gloss": "wasted weekly limit",
+    "headline": "- **V13** — **Burning the weekly limit sifting through completely irrelevant transcripts.**",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V14": {
+    "gloss": "uncheckable recommendation",
+    "headline": "- **V14** — **A recommendation I cannot go and check.** If I cannot get to the video and",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V2": {
+    "gloss": "relevance-dense video surfacing",
+    "headline": "2. **V2** — **Surfacing videos that are dense in information about *this* problem** —",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V3": {
+    "gloss": "token waste avoidance",
+    "headline": "3. **V3** — **Not wasting tokens.** Cost matters, but far less than the two above. Worst",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V4": {
+    "gloss": "cost for quality",
+    "headline": "- **V4** — **Cost, for information quality.** Given a choice between a cheaper run and a",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V5": {
+    "gloss": "Intel video completeness",
+    "headline": "- **V5** — **Completeness on Intel-focused videos.** A lot of his catalogue is Intel",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V6": {
+    "gloss": "breadth for relevance",
+    "headline": "- **V6** — **Breadth, for relevance.** I do not want every AM5-compatible board. I want",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V7": {
+    "gloss": "reading over watching time",
+    "headline": "- **V7** — **My own reading time over my own watching time.** I would rather the system",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V8": {
+    "gloss": "unassessed board verdicts",
+    "headline": "1. **V8** — **Never assert a safety verdict for a board he never assessed.** No inferring",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:local:V9": {
+    "gloss": "transferred evidence labelling",
+    "headline": "2. **V9** — **Never present transferred evidence as direct.** A verdict carried over from",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 89351d71",
+    "resolved": true
+  },
+  "mobo:web:BL-1": {
+    "gloss": "stale failure ledger",
+    "headline": "- **BL-1** — **`corpus-and-checkpoint` slice 2 — a clean rerun leaves a stale failure",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-11": {
+    "gloss": "unread video description",
+    "headline": "- **BL-11** — **`corpus-and-checkpoint` — the video description is never read, and it is",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-13": {
+    "gloss": "whole transcript submission",
+    "headline": "### BL-13 — Send whole transcripts instead of excerpts",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-14": {
+    "gloss": "capped plan standing",
+    "headline": "- **BL-14** — Does the merged plan `capped-whole-transcript-path` still stand",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-15": {
+    "gloss": "cross-cue split matching",
+    "headline": "- **BL-15** — Must OD-6/R1002's caption-split matching also recover a split that",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-16": {
+    "gloss": "lost variant fixture set",
+    "headline": "- **BL-16** — What is BL-8's measured 52-variant set? R1002 says \"BL-8's",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-17": {
+    "gloss": "lost regression video title",
+    "headline": "- **BL-17** — What title does OD-7/R1003's regression case use? R1003 says \"the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-18": {
+    "gloss": "aliases check binding",
+    "headline": "- **BL-18** — Does OD-9/R1005 bind `aliases --check`? R1005 states its rule over",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-19": {
+    "gloss": "subcommand help ownership",
+    "headline": "- **BL-19** — After a subcommand name, does `-h/--help` belong to the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-20": {
+    "gloss": "usage reading source",
+    "headline": "- **BL-20** — May the pipeline take a subscription-usage reading itself, or must",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-21": {
+    "gloss": "actual usage definition",
+    "headline": "- **BL-21** — What is \"actual usage\" in R8 and S3, and what does the reported",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-22": {
+    "gloss": "corrected factor destination",
+    "headline": "- **BL-22** — Where does the corrected chars-per-token factor land, so that",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-4": {
+    "gloss": "gitignored alias table path",
+    "headline": "- **BL-4** — **`corpus-and-checkpoint` slice 3 — the alias table is filed under a",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-5": {
+    "gloss": "unreachable slice deliverable",
+    "headline": "- **BL-5** — **`corpus-and-checkpoint` slice 3 — the slice's stated deliverable cannot be",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-6": {
+    "gloss": "alias table load path",
+    "headline": "- **BL-6** — **`corpus-and-checkpoint` slice 3 — the plan does not say where the alias",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-7": {
+    "gloss": "silent projection understatement",
+    "headline": "- **BL-7** — **`corpus-and-checkpoint` slice 5 — a missing index makes the projection",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-8": {
+    "gloss": "caption-split compound aliases",
+    "headline": "- **BL-8** — **`corpus-and-checkpoint` slice 3 — a split compound word is invisible to the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:BL-9": {
+    "gloss": "ITX chipset matching",
+    "headline": "- **BL-9** — **`corpus-and-checkpoint` slice 3 — an ITX board's own chipset is invisible.**",
+    "source_repo": "find_best_mobo",
+    "source": "docs/BACKLOG.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:ESC-14": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-17": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-21": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-26": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-35": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-36": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-40": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-45": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-48": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-49": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-50": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-51": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-52": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-53": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-54": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-55": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-56": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-57": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-58": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-59": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-60": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-63": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-66": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-67": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-68": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-69": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-70": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-71": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-72": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-73": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-74": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-75": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-76": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:ESC-77": {
+    "gloss": "unresolved (template register)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": null,
+    "resolved": false,
+    "unresolved_reason": "ESC register lives in grimsverk-template, out of scope"
+  },
+  "mobo:web:OD-1": {
+    "gloss": "template-sync conflict ownership",
+    "headline": "## OD-1 — Template-sync conflicts are the template's to fix; nothing is commissioned here",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-10": {
+    "gloss": "subcommand flag reachability",
+    "headline": "## OD-10 — Every subcommand flag is reachable from the CLI",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-11": {
+    "gloss": "alias table location",
+    "headline": "## OD-11 — The alias table is a tracked input at a configured path",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-12": {
+    "gloss": "shared type module naming",
+    "headline": "## OD-12 — A plan's contract names the module of every shared type",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-13": {
+    "gloss": "capped plan re-cut",
+    "headline": "## OD-13 — OD-5/R1001 is superseded by the owner's ruling; the capped plan is re-cut to the clustering design before anything builds it",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-14": {
+    "gloss": "cross-cue split scope",
+    "headline": "## OD-14 — R1002's caption-split matching is per-cue; a split straddling two cues stays out of scope",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-15": {
+    "gloss": "variant fixture reconstruction",
+    "headline": "## OD-15 — R1002's variant fixture is the declared reconstruction, and the reconstruction is the reference set",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-16": {
+    "gloss": "regression title reconstruction",
+    "headline": "## OD-16 — R1003's regression title is the declared reconstruction, asserted by canonical and never by string",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-17": {
+    "gloss": "aliases check binding",
+    "headline": "## OD-17 — R1005 binds `aliases --check`: an absent cache refuses, an empty cache is reported as an empty corpus",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-18": {
+    "gloss": "dispatcher help ownership",
+    "headline": "## OD-18 — After a subcommand name, `-h/--help` stays the dispatcher's; a subcommand parser never advertises it",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-2": {
+    "gloss": "process escape closure",
+    "headline": "## OD-2 — The process escapes are answered by mechanisms that have since landed; the rest stays with the owner",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-3": {
+    "gloss": "fixed defect closure",
+    "headline": "## OD-3 — Three fixed defects: the fixes and checks that exist are enough, and closure is bookkeeping",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-4": {
+    "gloss": "excerpt window re-cutting",
+    "headline": "## OD-4 — Merged excerpt windows are re-cut from the cues, never concatenated",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-5": {
+    "gloss": "capped whole-transcript path",
+    "headline": "## OD-5 — Excerpting stays; the whole-transcript path is capped at the bundle token cap",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-6": {
+    "gloss": "caption-split alias matching",
+    "headline": "## OD-6 — An alias split across caption tokens still matches",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-7": {
+    "gloss": "ITX variant chipset matching",
+    "headline": "## OD-7 — A chipset's ITX variant counts as the chipset",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-8": {
+    "gloss": "description capture and matching",
+    "headline": "## OD-8 — The video description is recorded at fetch and matched at selection",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:OD-9": {
+    "gloss": "missing input refusal",
+    "headline": "## OD-9 — A projection with a missing input refuses instead of understating",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1": {
+    "gloss": "channel upload indexing",
+    "headline": "- **R1** — Enumerate the channel's regular uploads from 2023-01-01 to the run",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R10": {
+    "gloss": "append-only claim store",
+    "headline": "- **R10** — Store claims append-only, tagged by batch, so a stop between batches",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1000": {
+    "gloss": "excerpt re-cut bound",
+    "headline": "**R1000** — When overlapping excerpt windows are merged, the merged span is",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1001": {
+    "gloss": "capped whole-transcript routing",
+    "headline": "**R1001** — A video takes the whole-transcript path only when its full",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1002": {
+    "gloss": "token-join alias matching",
+    "headline": "**R1002** — Matching recovers caption-split alias forms: an alias also matches",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1003": {
+    "gloss": "ITX variant token matching",
+    "headline": "**R1003** — A chipset alias also matches its ITX variant token — the chipset",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1004": {
+    "gloss": "description recording and selection",
+    "headline": "**R1004** — The fetch stage records each video's description, taken from the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1005": {
+    "gloss": "missing artifact refusal",
+    "headline": "**R1005** — A pipeline stage whose upstream artifact is missing refuses to run,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1006": {
+    "gloss": "dispatcher argument forwarding",
+    "headline": "**R1006** — Every flag a subcommand documents is reachable from the CLI: the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1007": {
+    "gloss": "tracked alias table input",
+    "headline": "**R1007** — The alias table is a git-tracked, hand-authored input living",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.oracle.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R1008": {
+    "gloss": "unresolved (not defined in this lane's documents)",
+    "headline": null,
+    "source_repo": "find_best_mobo",
+    "source": "not defined in docs/BACKLOG.md, docs/DESIGN.md, docs/DESIGN.oracle.md or docs/VISION.md of find_best_mobo @ 9525e3e6",
+    "resolved": false
+  },
+  "mobo:web:R11": {
+    "gloss": "tiered board dossiers",
+    "headline": "- **R11** — Synthesize claims into per-board dossiers assigned to exactly one of",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R12": {
+    "gloss": "CPU-safety scoring axis",
+    "headline": "- **R12** — Score CPU-safety (voltage and firmware behaviour) on an axis",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R13": {
+    "gloss": "tier-3 sibling inference",
+    "headline": "- **R13** — For tier 3, propose sibling boards and verify their claimed design",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R14": {
+    "gloss": "markdown report emission",
+    "headline": "- **R14** — Emit a markdown report: tiered shortlist, per-board dossiers, a",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R15": {
+    "gloss": "verdict recency weighting",
+    "headline": "- **R15** — Weight recent verdicts above old ones in ranking, and flag a verdict",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R16": {
+    "gloss": "partial-coverage report",
+    "headline": "- **R16** — Generate a valid report from however many batches have landed,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R17": {
+    "gloss": "configurable cost levers",
+    "headline": "- **R17** — Support the cost-saving levers as configuration rather than code",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R19": {
+    "gloss": "inference cost limits",
+    "headline": "- **R19** — Cost / resource limits: no API key exists and none will be",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R2": {
+    "gloss": "caption fetch and cache",
+    "headline": "- **R2** — Fetch and cache each indexed video's caption track to local disk.",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R20": {
+    "gloss": "offline deterministic tests",
+    "headline": "- **R20** — The test suite runs offline and deterministically. Network access,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R21": {
+    "gloss": "corpus privacy handling",
+    "headline": "- **R21** — Privacy / data handling: the transcript corpus is local-only and",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R22": {
+    "gloss": "corpus scale and resumability",
+    "headline": "- **R22** — Performance / scale: the corpus stage must handle a channel of",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R23": {
+    "gloss": "reproducible corpus output",
+    "headline": "- **R23** — Reproducibility: given the same cache and configuration, the corpus",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R24": {
+    "gloss": "failure halt triggers",
+    "headline": "- **R24** — The run halts for joint review when failures exceed either trigger:",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R25": {
+    "gloss": "date boundary slop",
+    "headline": "- **R25** — The date boundary uses a fixed slop constant, not a configuration",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R26": {
+    "gloss": "weekly spend cap",
+    "headline": "- **R26** — Total model spend for the extraction effort is capped at 10% of the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R27": {
+    "gloss": "overrun work preservation",
+    "headline": "- **R27** — No completed work is lost to an overrun. Every model output is",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R28": {
+    "gloss": "excerpt saturation routing",
+    "headline": "- **R28** — Excerpting is skipped for a video whose excerpts have grown to cover",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R3": {
+    "gloss": "caption text normalization",
+    "headline": "- **R3** — Normalize caption text before matching: case, punctuation, and the",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R4": {
+    "gloss": "candidate video selection",
+    "headline": "- **R4** — Select candidate videos: an alias hit in the **title** is an",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R5": {
+    "gloss": "excerpt window cutting",
+    "headline": "- **R5** — Cut excerpt windows around each mention — overlapping windows merged",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R7": {
+    "gloss": "pre-inference cost projection",
+    "headline": "- **R7** — Before any model is invoked, print a cost projection: videos indexed,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R8": {
+    "gloss": "calibration factor correction",
+    "headline": "- **R8** — After the calibration batch, record projected against actual usage,",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:R9": {
+    "gloss": "validated claim extraction",
+    "headline": "- **R9** — Extract claims from each bundle into a validated schema. A bundle",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:S3": {
+    "gloss": "calibration record criterion",
+    "headline": "- **S3** — After the calibration batch, projected and actual usage are recorded",
+    "source_repo": "find_best_mobo",
+    "source": "docs/DESIGN.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:V1": {
+    "gloss": "sourced board safety information",
+    "headline": "1. **V1** — **Real, sourced information about which boards Buildzoid considers safe** for",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:V10": {
+    "gloss": "irrelevant material spending",
+    "headline": "3. **V10** — **Never spend budget on material with no chance of relevance.** Where some",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:V11": {
+    "gloss": "claim provenance",
+    "headline": "4. **V11** — **Every claim carries a video and a timestamp.** Provenance is not optional",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:V12": {
+    "gloss": "fabricated safety verdict",
+    "headline": "- **V12** — **A safety verdict on a board he never actually gave one for.** If he did not",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 9525e3e6",
+    "resolved": true
+  },
+  "mobo:web:V4": {
+    "gloss": "cost for quality",
+    "headline": "- **V4** — **Cost, for information quality.** Given a choice between a cheaper run and a",
+    "source_repo": "find_best_mobo",
+    "source": "docs/VISION.md @ 9525e3e6",
+    "resolved": true
+  }
+}

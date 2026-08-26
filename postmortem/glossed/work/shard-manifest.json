@@ -1,0 +1,176 @@
+{
+ "mobo-local-a": {
+  "repo": "mobo",
+  "groups": [
+   "local/null"
+  ],
+  "note": "first half",
+  "records": 143,
+  "first_event": "local-0001",
+  "last_event": "local-0143"
+ },
+ "mobo-local-b": {
+  "repo": "mobo",
+  "groups": [
+   "local/null"
+  ],
+  "note": "second half",
+  "records": 144,
+  "first_event": "local-0144",
+  "last_event": "local-0287"
+ },
+ "mobo-web-a": {
+  "repo": "mobo",
+  "groups": [
+   "web/null"
+  ],
+  "note": "first half",
+  "records": 87,
+  "first_event": "web-0001",
+  "last_event": "web-0087"
+ },
+ "mobo-web-b": {
+  "repo": "mobo",
+  "groups": [
+   "web/null"
+  ],
+  "note": "second half",
+  "records": 90,
+  "first_event": "web-0088",
+  "last_event": "web-0177"
+ },
+ "mobo-ledger-local": {
+  "repo": "mobo",
+  "groups": [
+   "ledger-local/null"
+  ],
+  "note": null,
+  "records": 78,
+  "first_event": "ledger-local-0001",
+  "last_event": "ledger-local-0078"
+ },
+ "mobo-ledger-web": {
+  "repo": "mobo",
+  "groups": [
+   "ledger-web/null"
+  ],
+  "note": null,
+  "records": 67,
+  "first_event": "ledger-web-0001",
+  "last_event": "ledger-web-0067"
+ },
+ "mobo-runner": {
+  "repo": "mobo",
+  "groups": [
+   "runner/null"
+  ],
+  "note": null,
+  "records": 7,
+  "first_event": "runner-0001",
+  "last_event": "runner-0007"
+ },
+ "anvil-local-rsetup+2.0+2.1+2.2": {
+  "repo": "anvil",
+  "groups": [
+   "local/setup",
+   "local/2.0",
+   "local/2.1",
+   "local/2.2"
+  ],
+  "note": null,
+  "records": 150,
+  "first_event": "local:0001",
+  "last_event": "local:0150"
+ },
+ "anvil-local-r3.1+3.2a": {
+  "repo": "anvil",
+  "groups": [
+   "local/3.1",
+   "local/3.2"
+  ],
+  "note": "3.2 first half",
+  "records": 120,
+  "first_event": "local:0151",
+  "last_event": "local:0270"
+ },
+ "anvil-local-r3.2b+3.3": {
+  "repo": "anvil",
+  "groups": [
+   "local/3.2",
+   "local/3.3"
+  ],
+  "note": "3.2 second half",
+  "records": 113,
+  "first_event": "local:0271",
+  "last_event": "local:0383"
+ },
+ "anvil-local-r3.4+3.5+3.6": {
+  "repo": "anvil",
+  "groups": [
+   "local/3.4",
+   "local/3.5",
+   "local/3.6"
+  ],
+  "note": null,
+  "records": 118,
+  "first_event": "local:0384",
+  "last_event": "local:0501"
+ },
+ "anvil-local-rfinal+none": {
+  "repo": "anvil",
+  "groups": [
+   "local/final",
+   "local/null"
+  ],
+  "note": null,
+  "records": 132,
+  "first_event": "local:0502",
+  "last_event": "local:0633"
+ },
+ "anvil-web-rsetup+4+2.1": {
+  "repo": "anvil",
+  "groups": [
+   "web/setup",
+   "web/4",
+   "web/2.1"
+  ],
+  "note": null,
+  "records": 73,
+  "first_event": "web:0634",
+  "last_event": "web:0706"
+ },
+ "anvil-web-r3+3.1+3.2": {
+  "repo": "anvil",
+  "groups": [
+   "web/3",
+   "web/3.1",
+   "web/3.2"
+  ],
+  "note": null,
+  "records": 124,
+  "first_event": "web:0707",
+  "last_event": "web:0830"
+ },
+ "anvil-web-r3.4+3.6+final": {
+  "repo": "anvil",
+  "groups": [
+   "web/3.4",
+   "web/3.6",
+   "web/final"
+  ],
+  "note": null,
+  "records": 139,
+  "first_event": "web:0831",
+  "last_event": "web:0969"
+ },
+ "anvil-web-rnone": {
+  "repo": "anvil",
+  "groups": [
+   "web/null"
+  ],
+  "note": null,
+  "records": 65,
+  "first_event": "web:0970",
+  "last_event": "web:1034"
+ }
+}
