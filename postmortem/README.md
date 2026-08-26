@@ -12,6 +12,7 @@ things in earlier documents.
 | `glossed/` | glossing session (2026-08-26, orchestrated workers) | The human-legible layer over the skeleton: `events_glossed.jsonl` (1650, three added fields per record), the frozen `id-glosses.json` (567 ids), `gloss-report.md`, shards and orchestration scripts. |
 | `api/` | GitHub API session (2026-08-26, ran alongside the reconcile session) | PR merge times joined against GitHub check-run times: `gate-report.md`, `pr_checks.jsonl`, inputs and `fetch.py`. See `api/README.md`. |
 | `imported/` | this tidying session (2026-08-26) | find_best_mobo's run evidence (`docs/runs/` at pinned commit 89351d71, via `git archive`): 17 worker logs and 16 review directories for the window runs, plus the earlier runs the same tree carries. Read at a commit BEFORE mobo's path-redaction commit, so these files contain the original unredacted `/home/...` paths — deliberately. |
+| `SYNTHESIS.md` | synthesis (2026-08-27) | Cross-run comparison of the six `qualitative/` arms plus the `analysis/` hypothesis results, and the ranked recommendations for the template. The one file here that makes recommendations. |
 
 Ground rules that held throughout: find_best_mobo was never written to;
 everything here was read via `git show` / `git archive` at pinned SHAs; the
