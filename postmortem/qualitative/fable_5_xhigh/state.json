@@ -1,0 +1,160 @@
+{
+ "model": "Claude Fable 5",
+ "effort": "xhigh",
+ "slug": "fable_5_xhigh",
+ "phase_a": {
+  "grounding": "done",
+  "inventory": "done",
+  "spawn_interface": "done"
+ },
+ "naming_note": "canonical reader filenames are readers/<shard>__reader-a.md / __reader-b.md; workers dispatched before the checkpoint rules write shard-<id>-reader-A.md style names and are renamed to canonical on completion",
+ "shards": [
+  {
+   "id": "m1",
+   "repo_lane": "mobo:main",
+   "rulings": [
+    "OD-1",
+    "OD-2",
+    "OD-3",
+    "OD-4",
+    "OD-5",
+    "OD-6",
+    "OD-7",
+    "OD-8"
+   ],
+   "reader_a": "done",
+   "reader_a_file": "readers/m1__reader-a.md",
+   "reader_b": "partial",
+   "reader_b_file": "readers/m1__reader-b.md",
+   "reader_b_partial_note": "first session killed by quota after 1 ruling; kept",
+   "reader_b_cont_file": "readers/m1__reader-b-cont.md",
+   "reader_b_cont_rulings": [
+    "OD-2",
+    "OD-3",
+    "OD-4",
+    "OD-5",
+    "OD-6",
+    "OD-7",
+    "OD-8"
+   ],
+   "reader_b_cont": "done"
+  },
+  {
+   "id": "m2",
+   "repo_lane": "mobo:main",
+   "rulings": [
+    "OD-9",
+    "OD-10",
+    "OD-11",
+    "OD-12",
+    "OD-13",
+    "OD-14",
+    "OD-15",
+    "OD-16"
+   ],
+   "reader_a": "done",
+   "reader_a_file": "readers/m2__reader-a.md",
+   "reader_b": "done",
+   "reader_b_file": "readers/m2__reader-b.md"
+  },
+  {
+   "id": "m3",
+   "repo_lane": "mobo:main",
+   "rulings": [
+    "OD-17",
+    "OD-18",
+    "OD-19",
+    "OD-20",
+    "OD-21",
+    "OD-22"
+   ],
+   "reader_a": "done",
+   "reader_a_file": "readers/m3__reader-a.md",
+   "reader_b": "done",
+   "reader_b_file": "readers/m3__reader-b.md"
+  },
+  {
+   "id": "al",
+   "repo_lane": "anvil:local",
+   "rulings": [
+    "OD-1",
+    "OD-2",
+    "OD-3",
+    "OD-4",
+    "OD-5"
+   ],
+   "reader_a": "done",
+   "reader_a_file": "readers/al__reader-a.md",
+   "reader_b": "partial",
+   "reader_b_file": "readers/al__reader-b.md",
+   "reader_b_partial_note": "first session killed by quota after 1 ruling; kept",
+   "reader_b_cont_file": "readers/al__reader-b-cont.md",
+   "reader_b_cont_rulings": [
+    "OD-2",
+    "OD-3",
+    "OD-4",
+    "OD-5"
+   ],
+   "reader_b_cont": "done"
+  },
+  {
+   "id": "aw1",
+   "repo_lane": "anvil:web",
+   "rulings": [
+    "OD-1",
+    "OD-2",
+    "OD-3",
+    "OD-4",
+    "OD-5"
+   ],
+   "reader_a": "done",
+   "reader_a_file": "readers/aw1__reader-a.md",
+   "reader_b": "done",
+   "reader_b_file": "readers/aw1__reader-b.md"
+  },
+  {
+   "id": "aw2",
+   "repo_lane": "anvil:web",
+   "rulings": [
+    "OD-6",
+    "OD-7",
+    "OD-8",
+    "OD-9",
+    "OD-10"
+   ],
+   "reader_a": "done",
+   "reader_a_file": "readers/aw2__reader-a.md",
+   "reader_b": "partial",
+   "reader_b_file": "readers/aw2__reader-b.md",
+   "reader_b_partial_note": "first session killed by quota after 1 ruling; kept",
+   "reader_b_cont_file": "readers/aw2__reader-b-cont.md",
+   "reader_b_cont_rulings": [
+    "OD-7",
+    "OD-8",
+    "OD-9",
+    "OD-10"
+   ],
+   "reader_b_cont": "done"
+  }
+ ],
+ "phase_c": {
+  "assessments": "done",
+  "disagreements": "done",
+  "findings": "done"
+ },
+ "commit_and_push": "pending",
+ "last_updated": "2026-08-26T22:03:55Z",
+ "resume": {
+  "resumed_at": "2026-08-26T20:50:00Z",
+  "audit": "resume-audit.md",
+  "grounding": "reused exactly",
+  "note": "m2 B file was header-only; reader re-dispatched into the same file; m3 B was absent"
+ },
+ "phase_c_stats": {
+  "rulings": 37,
+  "assessments": 74,
+  "missing": 0,
+  "categorical_disagreements": 20,
+  "fields_differ_any_wording": 163
+ }
+}
