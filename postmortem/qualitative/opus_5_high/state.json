@@ -1,0 +1,113 @@
+{
+ "model": "Claude Opus 5 (claude-opus-5)",
+ "effort": "high",
+ "slug": "opus_5_high",
+ "phase_a": {
+  "grounding": "done",
+  "inventory": "done",
+  "spawn_interface": "done"
+ },
+ "shards": [
+  {
+   "id": "SH1-mobo-OD1-6",
+   "rulings": [
+    "mobo:main:OD-1",
+    "mobo:main:OD-2",
+    "mobo:main:OD-3",
+    "mobo:main:OD-4",
+    "mobo:main:OD-5",
+    "mobo:main:OD-6"
+   ],
+   "reader_a": "done (10959 bytes)",
+   "reader_b": "done (10536 bytes)"
+  },
+  {
+   "id": "SH2-mobo-OD7-12",
+   "rulings": [
+    "mobo:main:OD-7",
+    "mobo:main:OD-8",
+    "mobo:main:OD-9",
+    "mobo:main:OD-10",
+    "mobo:main:OD-11",
+    "mobo:main:OD-12"
+   ],
+   "reader_a": "done (11143 bytes)",
+   "reader_b": "done (12983 bytes)"
+  },
+  {
+   "id": "SH3-mobo-OD13-18",
+   "rulings": [
+    "mobo:main:OD-13",
+    "mobo:main:OD-14",
+    "mobo:main:OD-15",
+    "mobo:main:OD-16",
+    "mobo:main:OD-17",
+    "mobo:main:OD-18"
+   ],
+   "reader_a": "done (12128 bytes)",
+   "reader_b": "done (12113 bytes)"
+  },
+  {
+   "id": "SH4-mobo-OD19-22",
+   "rulings": [
+    "mobo:main:OD-19",
+    "mobo:main:OD-20",
+    "mobo:main:OD-21",
+    "mobo:main:OD-22"
+   ],
+   "reader_a": "done (10550 bytes)",
+   "reader_b": "done (9395 bytes)"
+  },
+  {
+   "id": "SH5-anvil-local-OD1-5",
+   "rulings": [
+    "anvil:local:OD-1",
+    "anvil:local:OD-2",
+    "anvil:local:OD-3",
+    "anvil:local:OD-4",
+    "anvil:local:OD-5"
+   ],
+   "reader_a": "done (10652 bytes)",
+   "reader_b": "done (11722 bytes)"
+  },
+  {
+   "id": "SH6-anvil-web-OD1-5",
+   "rulings": [
+    "anvil:web:OD-1",
+    "anvil:web:OD-2",
+    "anvil:web:OD-3",
+    "anvil:web:OD-4",
+    "anvil:web:OD-5"
+   ],
+   "reader_a": "done (11110 bytes)",
+   "reader_b": "done (11128 bytes)"
+  },
+  {
+   "id": "SH7-anvil-web-OD6-10",
+   "rulings": [
+    "anvil:web:OD-6",
+    "anvil:web:OD-7",
+    "anvil:web:OD-8",
+    "anvil:web:OD-9",
+    "anvil:web:OD-10"
+   ],
+   "reader_a": "done (10746 bytes)",
+   "reader_b": "done (11019 bytes)"
+  }
+ ],
+ "phase_c": {
+  "assessments": "done",
+  "disagreements": "done",
+  "findings": "done"
+ },
+ "last_updated": "2026-08-26T22:14:20Z",
+ "resume": {
+  "resumed": true,
+  "resume_audit": "resume-audit.md",
+  "grounding": "reused unchanged",
+  "inventory": "reused unchanged",
+  "readers_redispatched": 14,
+  "readers_reused": 0,
+  "truncated_continuations": 0
+ }
+}
