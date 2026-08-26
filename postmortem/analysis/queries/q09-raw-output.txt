@@ -1,0 +1,175 @@
+harness: 1.0.1-frozen-20260826
+first-seen intermediate: distinct_scoped_keys=549 interpolated_first_seen=125
+
+=== FIELD AUDIT: ruling_kind ===
+ruling_kind over all 1650 records: {None: 1629, 'decision': 17, 'halt': 4}
+mobo records: 616
+mobo records with NON-NULL ruling_kind: 0
+mobo records with NULL ruling_kind: 616
+=> ruling_kind is NULL on 616/616 mobo rows; the field's 21 non-null values (decision=17, halt=4) are all repo==anvil. The plan's primary selector is therefore unusable on mobo; substitute selector = event_class=='ruling_issued'.
+
+=== SELECTED RECORDS ===
+mobo rulings (event_class=='ruling_issued'): 28
+  by lane: {'local': 8, 'web': 20}
+mobo uncertainty filings (event_class=='uncertainty_opened'): 8
+  by lane: {'local': 4, 'web': 3, 'ledger-local': 1}
+
+=== ITERATION COVERAGE (the windowing field) ===
+rulings with non-null iteration: 14 / 28
+  ruling iteration histogram (incl. None): {None: 14, 1: 2, 2: 2, 3: 3, 4: 2, 5: 3, 7: 1, 8: 1}
+uncertainty filings with non-null iteration: 1 / 8
+  uncertainty iteration histogram (incl. None): {None: 7, 4: 1}
+
+=== ALL 8 mobo uncertainty_opened RECORDS (full enumeration) ===
+  ledger-local-0019  lane=ledger-local iter=None  ts=2026-08-20T08:49:38Z phase=PRE-DRIVER PR id_mentions= 0 distinct_keys= 0 new_here=0 []
+  local-0002         lane=local        iter=None  ts=2026-08-20T08:48:54Z phase=None       id_mentions= 3 distinct_keys= 2 new_here=2 ['mobo:local:BL-15', 'mobo:local:ESC-21']
+  local-0021         lane=local        iter=None  ts=2026-08-20T09:07:04Z phase=None       id_mentions=10 distinct_keys= 5 new_here=3 ['mobo:local:BL-16', 'mobo:local:BL-8', 'mobo:local:R1002']
+  local-0206         lane=local        iter=None  ts=2026-08-20T12:52:55Z phase=None       id_mentions=18 distinct_keys= 9 new_here=1 ['mobo:local:BL-22']
+  local-0220         lane=local        iter=None  ts=2026-08-20T12:59:55Z phase=None       id_mentions=24 distinct_keys=19 new_here=1 ['mobo:local:BL-23']
+  web-0065           lane=web          iter=None  ts=2026-08-20T10:38:41Z phase=None       id_mentions=10 distinct_keys= 5 new_here=3 ['mobo:web:BL-15', 'mobo:web:BL-8', 'mobo:web:R22']
+  web-0089           lane=web          iter=4     ts=2026-08-20T10:55:43Z phase=STEWARD    id_mentions= 1 distinct_keys= 1 new_here=0 []
+  web-0172           lane=web          iter=None  ts=2026-08-20T15:43:41Z phase=None       id_mentions=13 distinct_keys=10 new_here=1 ['mobo:web:S3']
+
+=== ALL 28 mobo ruling_issued RECORDS (full enumeration) ===
+  local-0011         lane=local        iter=None  ts=2026-08-20T09:01:17Z phase=None       subclass=ruling_issued
+  local-0031         lane=local        iter=None  ts=2026-08-20T09:15:51Z phase=None       subclass=ruling_issued
+  local-0073         lane=local        iter=None  ts=2026-08-20T10:44:30Z phase=None       subclass=ruling_issued
+  local-0099         lane=local        iter=None  ts=2026-08-20T11:06:32Z phase=None       subclass=ruling_issued
+  local-0158         lane=local        iter=None  ts=2026-08-20T12:09:51Z phase=None       subclass=ruling_issued
+  local-0194         lane=local        iter=None  ts=2026-08-20T12:48:11Z phase=None       subclass=ruling_issued
+  local-0221         lane=local        iter=None  ts=2026-08-20T13:00:46Z phase=None       subclass=ruling_issued
+  local-0240         lane=local        iter=None  ts=2026-08-20T13:16:45Z phase=None       subclass=ruling_issued
+  web-0020           lane=web          iter=1     ts=2026-08-20T08:56:00Z phase=ORACLE     subclass=ruling_issued
+  web-0038           lane=web          iter=1     ts=2026-08-20T09:38:04Z phase=ORACLE     subclass=ruling_issued
+  web-0054           lane=web          iter=None  ts=2026-08-20T10:30:28Z phase=None       subclass=ruling_issued
+  web-0067           lane=web          iter=2     ts=2026-08-20T10:39:00Z phase=STEWARD    subclass=ruling_issued
+  web-0074           lane=web          iter=3     ts=2026-08-20T10:43:00Z phase=ORACLE     subclass=ruling_issued
+  web-0075           lane=web          iter=None  ts=2026-08-20T10:46:34Z phase=None       subclass=ruling_issued
+  web-0077           lane=web          iter=3     ts=2026-08-20T10:47:17Z phase=ORACLE     subclass=ruling_issued
+  web-0078           lane=web          iter=3     ts=2026-08-20T10:47:17Z phase=ORACLE     subclass=ruling_issued
+  web-0086           lane=web          iter=4     ts=2026-08-20T10:55:00Z phase=STEWARD    subclass=ruling_issued
+  web-0092           lane=web          iter=4     ts=2026-08-20T10:58:37Z phase=WAIT       subclass=ruling_issued
+  web-0095           lane=web          iter=None  ts=2026-08-20T11:03:12Z phase=None       subclass=ruling_issued
+  web-0097           lane=web          iter=5     ts=2026-08-20T11:03:57Z phase=ORACLE     subclass=ruling_issued
+  web-0099           lane=web          iter=5     ts=2026-08-20T11:05:51Z phase=WAIT       subclass=ruling_issued
+  web-0121           lane=web          iter=None  ts=2026-08-20T12:42:45Z phase=None       subclass=ruling_issued
+  web-0123           lane=web          iter=2     ts=2026-08-20T12:44:58Z phase=ORACLE     subclass=ruling_issued
+  web-0145           lane=web          iter=None  ts=2026-08-20T13:17:18Z phase=None       subclass=ruling_issued
+  web-0147           lane=web          iter=5     ts=2026-08-20T13:20:59Z phase=ORACLE     subclass=ruling_issued
+  web-0157           lane=web          iter=None  ts=2026-08-20T13:40:25Z phase=None       subclass=ruling_issued
+  web-0159           lane=web          iter=7     ts=2026-08-20T13:41:06Z phase=ORACLE     subclass=ruling_issued
+  web-0162           lane=web          iter=8     ts=2026-08-20T13:44:00Z phase=STEWARD    subclass=ruling_issued
+
+=== STATISTIC ===
+--- PRIMARY: strictly-after window {iter+1, iter+2}, exact lane match ---
+  usable rulings (non-null iteration): 14 ; dropped as unusable: 14
+  web-0020           lane=web    iter=1   window=[2,3] matched=-                    new_ids=0 
+  web-0038           lane=web    iter=1   window=[2,3] matched=-                    new_ids=0 
+  web-0067           lane=web    iter=2   window=[3,4] matched=web-0089             new_ids=0 
+  web-0074           lane=web    iter=3   window=[4,5] matched=web-0089             new_ids=0 
+  web-0077           lane=web    iter=3   window=[4,5] matched=web-0089             new_ids=0 
+  web-0078           lane=web    iter=3   window=[4,5] matched=web-0089             new_ids=0 
+  web-0086           lane=web    iter=4   window=[5,6] matched=-                    new_ids=0 
+  web-0092           lane=web    iter=4   window=[5,6] matched=-                    new_ids=0 
+  web-0097           lane=web    iter=5   window=[6,7] matched=-                    new_ids=0 
+  web-0099           lane=web    iter=5   window=[6,7] matched=-                    new_ids=0 
+  web-0123           lane=web    iter=2   window=[3,4] matched=web-0089             new_ids=0 
+  web-0147           lane=web    iter=5   window=[6,7] matched=-                    new_ids=0 
+  web-0159           lane=web    iter=7   window=[8,9] matched=-                    new_ids=0 
+  web-0162           lane=web    iter=8   window=[9,10] matched=-                    new_ids=0 
+  TOTAL new ids = 0 over n=14 usable rulings -> MEAN = 0.0000
+  lane web    n=14 total=0 mean=0.0000
+
+--- ALT-A: inclusive window {iter, iter+1, iter+2}, exact lane match ---
+  usable rulings (non-null iteration): 14 ; dropped as unusable: 14
+  web-0020           lane=web    iter=1   window=[1,3] matched=-                    new_ids=0 
+  web-0038           lane=web    iter=1   window=[1,3] matched=-                    new_ids=0 
+  web-0067           lane=web    iter=2   window=[2,4] matched=web-0089             new_ids=0 
+  web-0074           lane=web    iter=3   window=[3,5] matched=web-0089             new_ids=0 
+  web-0077           lane=web    iter=3   window=[3,5] matched=web-0089             new_ids=0 
+  web-0078           lane=web    iter=3   window=[3,5] matched=web-0089             new_ids=0 
+  web-0086           lane=web    iter=4   window=[4,6] matched=web-0089             new_ids=0 
+  web-0092           lane=web    iter=4   window=[4,6] matched=web-0089             new_ids=0 
+  web-0097           lane=web    iter=5   window=[5,7] matched=-                    new_ids=0 
+  web-0099           lane=web    iter=5   window=[5,7] matched=-                    new_ids=0 
+  web-0123           lane=web    iter=2   window=[2,4] matched=web-0089             new_ids=0 
+  web-0147           lane=web    iter=5   window=[5,7] matched=-                    new_ids=0 
+  web-0159           lane=web    iter=7   window=[7,9] matched=-                    new_ids=0 
+  web-0162           lane=web    iter=8   window=[8,10] matched=-                    new_ids=0 
+  TOTAL new ids = 0 over n=14 usable rulings -> MEAN = 0.0000
+  lane web    n=14 total=0 mean=0.0000
+
+--- ALT-B: strictly-after window, harness mobo lane PAIR match (ledger-local/runner->local, ledger-web->web) ---
+  usable rulings (non-null iteration): 14 ; dropped as unusable: 14
+  web-0020           lane=web    iter=1   window=[2,3] matched=-                    new_ids=0 
+  web-0038           lane=web    iter=1   window=[2,3] matched=-                    new_ids=0 
+  web-0067           lane=web    iter=2   window=[3,4] matched=web-0089             new_ids=0 
+  web-0074           lane=web    iter=3   window=[4,5] matched=web-0089             new_ids=0 
+  web-0077           lane=web    iter=3   window=[4,5] matched=web-0089             new_ids=0 
+  web-0078           lane=web    iter=3   window=[4,5] matched=web-0089             new_ids=0 
+  web-0086           lane=web    iter=4   window=[5,6] matched=-                    new_ids=0 
+  web-0092           lane=web    iter=4   window=[5,6] matched=-                    new_ids=0 
+  web-0097           lane=web    iter=5   window=[6,7] matched=-                    new_ids=0 
+  web-0099           lane=web    iter=5   window=[6,7] matched=-                    new_ids=0 
+  web-0123           lane=web    iter=2   window=[3,4] matched=web-0089             new_ids=0 
+  web-0147           lane=web    iter=5   window=[6,7] matched=-                    new_ids=0 
+  web-0159           lane=web    iter=7   window=[8,9] matched=-                    new_ids=0 
+  web-0162           lane=web    iter=8   window=[9,10] matched=-                    new_ids=0 
+  TOTAL new ids = 0 over n=14 usable rulings -> MEAN = 0.0000
+  lane web    n=14 total=0 mean=0.0000
+
+--- ALT-C: inclusive window + lane PAIR match ---
+  usable rulings (non-null iteration): 14 ; dropped as unusable: 14
+  web-0020           lane=web    iter=1   window=[1,3] matched=-                    new_ids=0 
+  web-0038           lane=web    iter=1   window=[1,3] matched=-                    new_ids=0 
+  web-0067           lane=web    iter=2   window=[2,4] matched=web-0089             new_ids=0 
+  web-0074           lane=web    iter=3   window=[3,5] matched=web-0089             new_ids=0 
+  web-0077           lane=web    iter=3   window=[3,5] matched=web-0089             new_ids=0 
+  web-0078           lane=web    iter=3   window=[3,5] matched=web-0089             new_ids=0 
+  web-0086           lane=web    iter=4   window=[4,6] matched=web-0089             new_ids=0 
+  web-0092           lane=web    iter=4   window=[4,6] matched=web-0089             new_ids=0 
+  web-0097           lane=web    iter=5   window=[5,7] matched=-                    new_ids=0 
+  web-0099           lane=web    iter=5   window=[5,7] matched=-                    new_ids=0 
+  web-0123           lane=web    iter=2   window=[2,4] matched=web-0089             new_ids=0 
+  web-0147           lane=web    iter=5   window=[5,7] matched=-                    new_ids=0 
+  web-0159           lane=web    iter=7   window=[7,9] matched=-                    new_ids=0 
+  web-0162           lane=web    iter=8   window=[8,10] matched=-                    new_ids=0 
+  TOTAL new ids = 0 over n=14 usable rulings -> MEAN = 0.0000
+  lane web    n=14 total=0 mean=0.0000
+
+=== ALTERNATIVE READING: iteration null => UNUSABLE (no time substitution) ===
+rulings with null iteration counted as UNUSABLE (not as zero): 14
+uncertainty filings with null iteration, permanently outside every window: 7 / 8
+distinct new ids carried by those 7 unwindowable uncertainty filings (counted nowhere in the means above):
+  local-0002         lane=local        new_ids=2 ['mobo:local:BL-15', 'mobo:local:ESC-21']
+  local-0021         lane=local        new_ids=3 ['mobo:local:BL-16', 'mobo:local:BL-8', 'mobo:local:R1002']
+  local-0206         lane=local        new_ids=1 ['mobo:local:BL-22']
+  local-0220         lane=local        new_ids=1 ['mobo:local:BL-23']
+  web-0065           lane=web          new_ids=3 ['mobo:web:BL-15', 'mobo:web:BL-8', 'mobo:web:R22']
+  web-0172           lane=web          new_ids=1 ['mobo:web:S3']
+  ledger-local-0019  lane=ledger-local new_ids=0 []
+  union of new ids stranded by null iteration: 11
+NO time-window substitute was computed: the plan's window is defined in iterations, and substituting wall-clock would change the statistic's meaning.
+
+=== ORDERING / FIRST-SEEN SANITY ===
+mobo records with null timestamp_utc: 0 / 616 (so every mobo first-seen anchor is 'direct'; the 493 interpolated anchors are all repo==anvil)
+distinct mobo-scoped keys in the first-seen table: 322 (of 549 corpus-wide)
+interpolated-anchor first-seen entries among mobo keys: 0
+the single windowable uncertainty filing web-0089 carries ids ['mobo:web:BL-8']; their first-seen events are:
+   mobo:web:BL-8 -> first seen at web-0065 (file_index=351, ts=2026-08-20T10:38:41Z, event_class=uncertainty_opened)
+
+=== PER-LANE DENOMINATORS ===
+  lane local  rulings= 8 usable= 0 | uncertainty filings=4 usable=0 | per-lane mean = UNDEFINED (n=0 usable rulings)
+  lane web    rulings=20 usable=14 | uncertainty filings=3 usable=1 | per-lane mean = 0.0000
+  lane ledger-local carries 1 uncertainty filing and 0 rulings; it is a ledger lane, folded into 'local' only under ALT-B/ALT-C.
+
+=== HEADLINE ===
+mobo rulings selected (ruling_kind unusable -> event_class=='ruling_issued'): 28
+mobo uncertainty filings (event_class=='uncertainty_opened'): 8
+usable rulings (non-null iteration): 14 ; dropped: 14
+usable uncertainty filings (non-null iteration): 1 ; dropped: 7
+MEAN new previously-unseen uncertainty ids per usable ruling (primary): 0.0000
+  per lane (primary): web=0.0000
+MEAN, ALT-A inclusive window: 0.0000
+MEAN, ALT-B lane-pair match:  0.0000
+MEAN, ALT-C inclusive+paired: 0.0000

@@ -1,0 +1,137 @@
+{
+ "run": "hypotheses_tester",
+ "branch": "postmortem_anvil",
+ "harness": "1.0.1-frozen-20260826 (FROZEN \u2014 never rebuild)",
+ "last_updated": "2026-08-26 (session 2, resumed after context compaction)",
+ "phase_a": {
+  "preflight_q19": "done preflight-q19.md",
+  "calibration": "done preflight-calibration.md",
+  "triage": "done triage.md",
+  "harness": "done harness.py FROZEN",
+  "worker_contract": "done worker-contract.md"
+ },
+ "phase_b": {
+  "QUEUE": {
+   "queries": [
+    "Q08",
+    "Q12",
+    "Q18",
+    "Q21",
+    "Q22"
+   ],
+   "status": "done",
+   "verdicts": "verdicts/cluster-queue.md"
+  },
+  "FIRSTSEEN": {
+   "queries": [
+    "Q09",
+    "Q13",
+    "Q25",
+    "Q29"
+   ],
+   "status": "done",
+   "verdicts": "verdicts/cluster-firstseen.md"
+  },
+  "STEWARD": {
+   "queries": [
+    "Q02",
+    "Q05",
+    "Q20",
+    "Q26",
+    "Q27"
+   ],
+   "status": "done",
+   "verdicts": "verdicts/cluster-steward.md"
+  },
+  "PROSE": {
+   "queries": [
+    "Q03",
+    "Q10",
+    "Q24"
+   ],
+   "status": "done",
+   "verdicts": "verdicts/cluster-prose.md"
+  },
+  "LATENCY": {
+   "queries": [
+    "Q15",
+    "Q17",
+    "Q04"
+   ],
+   "status": "done \u2014 fork failed on session limit; query files were complete; ruled by top orchestrator",
+   "verdicts": "verdicts/cluster-latency.md"
+  },
+  "direct": {
+   "queries": [
+    "Q01",
+    "Q06",
+    "Q32",
+    "Q07",
+    "Q11",
+    "Q14",
+    "Q16",
+    "Q23",
+    "Q28",
+    "Q30",
+    "Q34",
+    "Q35",
+    "Q19"
+   ],
+   "status": "done",
+   "verdicts": "verdicts/direct-rulings.md"
+  },
+  "not_run": {
+   "Q31": "H011 still blocked",
+   "Q33": "H030 still blocked"
+  }
+ },
+ "verdicts": {
+  "H001": "INCONCLUSIVE",
+  "H002": "INCONCLUSIVE",
+  "H003": "CONFIRMED",
+  "H004": "CONFIRMED",
+  "H005": "INCONCLUSIVE",
+  "H006": "FALSIFIED",
+  "H007": "INCONCLUSIVE",
+  "H008": "INCONCLUSIVE",
+  "H009": "INCONCLUSIVE",
+  "H010": "FALSIFIED",
+  "H011": "NOT RUN",
+  "H012": "FALSIFIED",
+  "H013": "INCONCLUSIVE",
+  "H014": "INCONCLUSIVE",
+  "H015": "FALSIFIED",
+  "H016": "INCONCLUSIVE",
+  "H017": "INCONCLUSIVE",
+  "H018": "INCONCLUSIVE",
+  "H019": "INCONCLUSIVE",
+  "H020": "INCONCLUSIVE",
+  "H021": "INCONCLUSIVE",
+  "H022": "FALSIFIED",
+  "H023": "INCONCLUSIVE",
+  "H024": "CONFIRMED",
+  "H025": "FALSIFIED",
+  "H026": "FALSIFIED",
+  "H027": "INCONCLUSIVE",
+  "H028": "FALSIFIED",
+  "H029": "INCONCLUSIVE",
+  "H030": "NOT RUN",
+  "H031": "INCONCLUSIVE",
+  "H032": "INCONCLUSIVE",
+  "H033": "INCONCLUSIVE",
+  "H034": "CONFIRMED",
+  "H035": "FALSIFIED",
+  "H036": "INCONCLUSIVE",
+  "H037": "FALSIFIED",
+  "H038": "FALSIFIED",
+  "H039": "INCONCLUSIVE",
+  "H040": "INCONCLUSIVE"
+ },
+ "phase_c": {
+  "results_md": "done results.md",
+  "q19_thin_file": "done queries/Q19-pr30.md",
+  "verification": "done \u2014 40/40, in results.md",
+  "run_report": "done run-report.md"
+ },
+ "status": "COMPLETE"
+}

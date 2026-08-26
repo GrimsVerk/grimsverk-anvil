@@ -1,0 +1,315 @@
+==============================================================================
+Q25 — new BL ids per completed STEWARD/PLAN dispatch — H032
+==============================================================================
+harness_version: 1.0.1-frozen-20260826
+intermediate: cluster-firstseen-intermediate.json | produced_by: postmortem/analysis/queries/cluster_firstseen.py
+intermediate harness_version: 1.0.1-frozen-20260826
+ordering_rule (verbatim from intermediate meta):
+  Events are ordered within each repo by (effective_ts, file_index), where file_index is the record's 0-based position in harness.load() file order; effective_ts is the record's own timestamp_utc when non-null (anchor "direct"), and otherwise the timestamp_utc of the nearest PRECEDING timestamped event in the same (repo, lane) in file order, falling back to the nearest FOLLOWING timestamped event in the same (repo, lane) when none precedes it (anchor "interpolated"); the first event carrying a scoped id key under that order is that key's first-seen event.
+
+total records: 1650 | experiment-lane records: 1498
+BL-family scoped keys in first-seen map: 73 of 549 total scoped keys
+
+-- excluded mobo evidence-channel lanes (record counts) --
+  mobo/ledger-local: 78 records, 1 with phase in ('STEWARD', 'PLAN')
+  mobo/ledger-web: 67 records, 0 with phase in ('STEWARD', 'PLAN')
+  mobo/runner: 7 records, 0 with phase in ('STEWARD', 'PLAN')
+  (provenance: mobo coverage.md treats ledger-* as the ledger-branch copy of the run lanes and runner as the CI runner channel; harness _MOBO_LANE_PAIR routes their id references into the paired run lane's id space)
+
+==============================================================================
+STEP 1 — census: what event_class / event_subclass values actually appear
+          on phase in ('STEWARD','PLAN') records, per (repo, lane)
+==============================================================================
+repo   lane   phase    event_class          event_subclass           n
+anvil  local  STEWARD  other                phase_entered            15
+anvil  local  STEWARD  worker_dispatched    worker_dispatch_log      6
+anvil  web    PLAN     other                iteration_summary        3
+anvil  web    PLAN     other                phase_entered            5
+anvil  web    PLAN     worker_dispatched    worker_dispatch_log      3
+anvil  web    STEWARD  other                iteration_summary        3
+anvil  web    STEWARD  other                phase_entered            8
+anvil  web    STEWARD  worker_dispatched    worker_dispatch_log      3
+mobo   local  STEWARD  other                other                    32
+mobo   local  STEWARD  worker_dispatched    worker_dispatched        11
+mobo   local  STEWARD  worker_result        worker_result            10
+mobo   web    PLAN     plan_written         plan_written             1
+mobo   web    PLAN     worker_dispatched    worker_dispatched        1
+mobo   web    STEWARD  check_failed         check_failed             3
+mobo   web    STEWARD  operator_action      operator_action          3
+mobo   web    STEWARD  plan_written         plan_written             5
+mobo   web    STEWARD  ruling_issued        ruling_issued            3
+mobo   web    STEWARD  uncertainty_opened   uncertainty_opened       1
+mobo   web    STEWARD  worker_dispatched    worker_dispatched        7
+mobo   web    STEWARD  worker_result        worker_result            2
+
+total phase-in-(STEWARD,PLAN) experiment-lane records: 125
+
+-- corpus-wide worker_result census (ALL phases, experiment lanes) --
+repo   lane   phase    event_subclass   worker_role  n
+anvil  local  None     worker_failed    steward      6
+anvil  local  None     worker_killed    None         1
+anvil  local  None     worker_result    oracle       10
+anvil  local  None     worker_result    steward      4
+mobo   local  ORACLE   worker_result    None         8
+mobo   local  STEWARD  worker_result    None         10
+mobo   local  WAIT     worker_result    None         4
+mobo   web    ORACLE   worker_result    None         1
+mobo   web    STEWARD  worker_result    None         2
+
+-- anvil re-entry marker: 'header N of this file' in notes on worker_dispatch_log rows (phase in STEWARD/PLAN) --
+  anvil/local STEWARD: header 1 -> 3
+  anvil/local STEWARD: header 2 -> 3
+  anvil/web PLAN: header 1 -> 3
+  anvil/web STEWARD: header 1 -> 3
+  (header 2 = a SECOND spawn header inside the same worker log = a re-entry;
+   this marks re-entries but says nothing about COMPLETION.)
+
+==============================================================================
+STEP 2 — mechanical definitions of 'completed dispatch', stated per repo
+==============================================================================
+D1 (plan-literal, strict):  phase in ('STEWARD','PLAN')
+                            AND event_class == 'worker_result'
+    mobo: the corpus carries worker_dispatched (spawn) and worker_result
+          (the worker returned) as separate records; worker_result is the
+          completion record and is not a re-entry. -> countable.
+    anvil: NO record with phase in ('STEWARD','PLAN') has
+          event_class == 'worker_result' (see STEP 1 census). anvil's
+          STEWARD/PLAN records are only event_class 'other' (phase_entered,
+          iteration_summary) and 'worker_dispatched' (worker_dispatch_log).
+          -> no completion marker exists under D1.
+
+D2 (bridge, phase-free, role-based): event_class == 'worker_result'
+    AND event_subclass == 'worker_result'  (excludes worker_failed /
+        worker_killed, which are terminal-but-not-completed)
+    AND worker_role in ('steward','plan')
+    Rationale: anvil worker_result rows carry phase == null but do carry
+    worker_role, so the STEWARD/PLAN attribution is recoverable on anvil
+    LOCAL. Applied to BOTH repos so the lanes stay comparable. This is a
+    stated judgment that departs from the plan's phase filter — flagged,
+    not silent.
+
+    NOTE: mobo worker_result rows carry worker_role == null on ALL 25 of
+    them (see STEP 1 census), so D2 cannot select any mobo record. D2 is
+    therefore an ANVIL-ONLY definition in practice.
+
+D3 (hybrid, best-available marker per repo): mobo -> D1, anvil -> D2.
+    The only definition under which three of the four lanes are countable
+    at once. anvil/web stays uncountable under it: anvil/web has ZERO
+    event_class=='worker_result' records of any phase, subclass or role in
+    the whole corpus (STEP 1 census) — the web lane has no machine driver
+    log (harness module doc), so no worker outcome line was ever recorded.
+
+D0 (sensitivity denominator, NOT 'completed'): phase in ('STEWARD','PLAN')
+    AND event_class == 'worker_dispatched' — dispatches ISSUED. Reported
+    only so the ruling agent can see how much of the gap between the
+    definitions is denominator choice.
+
+==============================================================================
+STEP 3 — per-lane dispatch counts, new-BL totals, means
+         reading (a) = new BL via first-seen intermediate (BL family)
+         reading (b) = new BL via the record's own bl_opened field
+==============================================================================
+
+### D1 — plan-literal: phase in (STEWARD,PLAN) AND event_class==worker_result
+
+lane            n_disp  newBL_a   mean_a  newBL_b   mean_b
+mobo/local          10        0    0.000        0    0.000
+mobo/web             2        0    0.000        0    0.000
+anvil/local          0        0 UNREPORTABLE        0 UNREPORTABLE
+anvil/web            0        0 UNREPORTABLE        0 UNREPORTABLE
+POOLED              12        0    0.000        0    0.000
+  UNREPORTABLE lanes (n_dispatch == 0, mean undefined — division by zero, not a zero mean): anvil/local, anvil/web
+
+### D2 — bridge: worker_result/worker_result AND worker_role in (steward,plan)
+
+lane            n_disp  newBL_a   mean_a  newBL_b   mean_b
+mobo/local           0        0 UNREPORTABLE        0 UNREPORTABLE
+mobo/web             0        0 UNREPORTABLE        0 UNREPORTABLE
+anvil/local          4        0    0.000        0    0.000
+anvil/web            0        0 UNREPORTABLE        0 UNREPORTABLE
+POOLED               4        0    0.000        0    0.000
+  UNREPORTABLE lanes (n_dispatch == 0, mean undefined — division by zero, not a zero mean): mobo/local, mobo/web, anvil/web
+
+### D3 — hybrid best-available per repo: mobo=D1, anvil=D2
+
+lane            n_disp  newBL_a   mean_a  newBL_b   mean_b
+mobo/local          10        0    0.000        0    0.000
+mobo/web             2        0    0.000        0    0.000
+anvil/local          4        0    0.000        0    0.000
+anvil/web            0        0 UNREPORTABLE        0 UNREPORTABLE
+POOLED              16        0    0.000        0    0.000
+  UNREPORTABLE lanes (n_dispatch == 0, mean undefined — division by zero, not a zero mean): anvil/web
+
+### D0 — sensitivity: phase in (STEWARD,PLAN) AND event_class==worker_dispatched
+
+lane            n_disp  newBL_a   mean_a  newBL_b   mean_b
+mobo/local          11        0    0.000        0    0.000
+mobo/web             8        0    0.000        0    0.000
+anvil/local          6        0    0.000        0    0.000
+anvil/web            6        0    0.000        0    0.000
+POOLED              31        0    0.000        0    0.000
+
+==============================================================================
+STEP 4 — where BL first-appearances actually land (why the numerators are 0)
+==============================================================================
+repo   lane         phase    event_class          event_subclass           n
+anvil  local        None     other                backlog_item_present     2
+anvil  local        ORACLE   other                phase_entered            2
+anvil  local        ORACLE   ruling_issued        ruling_issued            3
+anvil  web          None     other                backlog_item_present     2
+anvil  web          None     other                ledger_commit            3
+anvil  web          None     other                run_event                4
+anvil  web          ORACLE   other                phase_entered            3
+anvil  web          ORACLE   ruling_issued        ruling_issued            13
+mobo   ledger-local None     finding_logged       finding_logged           1
+mobo   ledger-web   None     finding_logged       finding_logged           4
+mobo   local        None     operator_action      operator_action          9
+mobo   local        None     plan_written         plan_written             4
+mobo   local        None     ruling_issued        ruling_issued            4
+mobo   local        None     uncertainty_opened   uncertainty_opened       5
+mobo   web          None     plan_written         plan_written             9
+mobo   web          None     ruling_issued        ruling_issued            1
+mobo   web          None     uncertainty_opened   uncertainty_opened       2
+mobo   web          None     worker_dispatched    worker_dispatched        1
+mobo   web          ORACLE   ruling_issued        ruling_issued            1
+
+BL first-appearance events with phase in ('STEWARD','PLAN'): 0
+BL first-appearance events with event_class == 'worker_result': 0
+
+-- every record carrying a non-empty bl_opened (whole corpus) --
+event_id       repo   lane         round  phase  event_class          event_subclass           bl_opened
+local-0002     mobo   local        None   None   uncertainty_opened   uncertainty_opened       ['BL-15']
+local-0021     mobo   local        None   None   uncertainty_opened   uncertainty_opened       ['BL-16']
+local-0059     mobo   local        None   None   plan_written         plan_written             ['BL-17']
+local-0087     mobo   local        None   None   plan_written         plan_written             ['BL-18']
+local-0144     mobo   local        None   None   plan_written         plan_written             ['BL-19']
+local-0182     mobo   local        None   None   plan_written         plan_written             ['BL-20', 'BL-21']
+local-0206     mobo   local        None   None   uncertainty_opened   uncertainty_opened       ['BL-22']
+local-0220     mobo   local        None   None   uncertainty_opened   uncertainty_opened       ['BL-23']
+web-0065       mobo   web          None   None   uncertainty_opened   uncertainty_opened       ['BL-15']
+web-0084       mobo   web          None   None   plan_written         plan_written             ['BL-16']
+web-0111       mobo   web          None   None   plan_written         plan_written             ['BL-17']
+web-0138       mobo   web          None   None   plan_written         plan_written             ['BL-18']
+web-0151       mobo   web          None   None   plan_written         plan_written             ['BL-19']
+web-0172       mobo   web          None   None   uncertainty_opened   uncertainty_opened       ['BL-20', 'BL-21', 'BL-22']
+local:0564     anvil  local        final  None   other                backlog_item_present     ['BL-5']
+web:0951       anvil  web          final  None   other                backlog_item_present     ['BL-5']
+web:0952       anvil  web          final  None   other                backlog_item_present     ['BL-6']
+web:0953       anvil  web          final  None   other                backlog_item_present     ['BL-7']
+web:0954       anvil  web          final  None   other                backlog_item_present     ['BL-8']
+web:0955       anvil  web          final  None   other                backlog_item_present     ['BL-9']
+web:0956       anvil  web          final  None   other                backlog_item_present     ['BL-10']
+web:0957       anvil  web          final  None   other                backlog_item_present     ['BL-11']
+
+bl_opened records with phase in ('STEWARD','PLAN'): 0
+
+==============================================================================
+STEP 5 — RELAXED lane-level readings (NOT the plan's definition)
+         numerator = ALL new BL in the lane regardless of which event
+         carried it; denominator = the lane's completed dispatches.
+         Reported so the ruling agent can see the lane branching factor
+         the plan's event-attributed numerator cannot see.
+==============================================================================
+
+### D1 denominator — plan-literal: phase in (STEWARD,PLAN) AND event_class==worker_result
+lane            n_disp  laneBL_a   mean_a  laneBL_b   mean_b
+mobo/local          10        22    2.200         9    0.900
+mobo/web             2        14    7.000         8    4.000
+anvil/local          0         7 UNREPORTABLE         1 UNREPORTABLE
+anvil/web            0        25 UNREPORTABLE         7 UNREPORTABLE
+POOLED              12        68    5.667        25    2.083
+
+### D2 denominator — bridge: worker_result/worker_result AND worker_role in (steward,plan)
+lane            n_disp  laneBL_a   mean_a  laneBL_b   mean_b
+mobo/local           0        22 UNREPORTABLE         9 UNREPORTABLE
+mobo/web             0        14 UNREPORTABLE         8 UNREPORTABLE
+anvil/local          4         7    1.750         1    0.250
+anvil/web            0        25 UNREPORTABLE         7 UNREPORTABLE
+POOLED               4        68   17.000        25    6.250
+
+### D3 denominator — hybrid best-available per repo: mobo=D1, anvil=D2
+lane            n_disp  laneBL_a   mean_a  laneBL_b   mean_b
+mobo/local          10        22    2.200         9    0.900
+mobo/web             2        14    7.000         8    4.000
+anvil/local          4         7    1.750         1    0.250
+anvil/web            0        25 UNREPORTABLE         7 UNREPORTABLE
+POOLED              16        68    4.250        25    1.562
+
+### D0 denominator — sensitivity: phase in (STEWARD,PLAN) AND event_class==worker_dispatched
+lane            n_disp  laneBL_a   mean_a  laneBL_b   mean_b
+mobo/local          11        22    2.000         9    0.818
+mobo/web             8        14    1.750         8    1.000
+anvil/local          6         7    1.167         1    0.167
+anvil/web            6        25    4.167         7    1.167
+POOLED              31        68    2.194        25    0.806
+
+==============================================================================
+STEP 6 — the completed-dispatch records themselves (D1 and D2), listed
+==============================================================================
+
+-- anvil/local D2 selections by round, and the 3.6/'final' alias check --
+   (harness: anvil round 'final' IS round 3.6 seen from the lane branch;
+    a completion recorded on both sides would be a double count.)
+   round=3.2    subclass=worker_failed  n=1  src=test-kit/reports/local-driver-round3.2.log
+   round=3.2    subclass=worker_failed  n=1  src=test-kit/reports/round3.2-evidence/run.md
+   round=3.2    subclass=worker_result  n=2  src=test-kit/reports/round3.2-evidence/run.md
+   round=3.6    subclass=worker_failed  n=2  src=test-kit/reports/local-driver-round3.6.log
+   round=final  subclass=worker_failed  n=2  src=docs/runs/20260820T130332Z/run.md
+   round=final  subclass=worker_result  n=2  src=docs/runs/20260820T130332Z/run.md
+   -> the 2 completions in round 'final' have NO worker_result counterpart
+      in round 3.6 (round 3.6 recorded only worker_failed), so the 4
+      anvil/local D2 completions are 4 distinct completions, not 2 doubled.
+      The two 3.6 worker_failed rows ARE duplicated as 'final' rows; both
+      arms are excluded by D2 anyway.
+
+
+### D1
+  local-0023     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0043     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0062     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0089     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0119     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0133     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0147     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0172     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0184     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0209     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  web-0066       mobo   web    round=None   phase=STEWARD  role=None      exit=None  ids=['mobo:web:ESC-68'] bl_opened=[] newBL_firstseen=[]
+  web-0113       mobo   web    round=None   phase=STEWARD  role=None      exit=None  ids=['mobo:web:ESC-68', 'mobo:web:R1003'] bl_opened=[] newBL_firstseen=[]
+
+### D2
+  local:0348     anvil  local  round=3.2    phase=None     role=steward   exit=0     ids=[] bl_opened=[] newBL_firstseen=[]
+  local:0357     anvil  local  round=3.2    phase=None     role=steward   exit=0     ids=[] bl_opened=[] newBL_firstseen=[]
+  local:0574     anvil  local  round=final  phase=None     role=steward   exit=0     ids=[] bl_opened=[] newBL_firstseen=[]
+  local:0579     anvil  local  round=final  phase=None     role=steward   exit=0     ids=[] bl_opened=[] newBL_firstseen=[]
+
+### D3
+  local-0023     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0043     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0062     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0089     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0119     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0133     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0147     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0172     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0184     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  local-0209     mobo   local  round=None   phase=STEWARD  role=None      exit=None  ids=[] bl_opened=[] newBL_firstseen=[]
+  web-0066       mobo   web    round=None   phase=STEWARD  role=None      exit=None  ids=['mobo:web:ESC-68'] bl_opened=[] newBL_firstseen=[]
+  web-0113       mobo   web    round=None   phase=STEWARD  role=None      exit=None  ids=['mobo:web:ESC-68', 'mobo:web:R1003'] bl_opened=[] newBL_firstseen=[]
+  local:0348     anvil  local  round=3.2    phase=None     role=steward   exit=0     ids=[] bl_opened=[] newBL_firstseen=[]
+  local:0357     anvil  local  round=3.2    phase=None     role=steward   exit=0     ids=[] bl_opened=[] newBL_firstseen=[]
+  local:0574     anvil  local  round=final  phase=None     role=steward   exit=0     ids=[] bl_opened=[] newBL_firstseen=[]
+  local:0579     anvil  local  round=final  phase=None     role=steward   exit=0     ids=[] bl_opened=[] newBL_firstseen=[]
+
+==============================================================================
+PROVENANCE
+==============================================================================
+provenance: in=1650 out=1650 dropped=0 (harness.load(): events_unified.jsonl, no filter)
+provenance: in=549 out=73 dropped=476 (first-seen intermediate restricted to BL-\d+ family (bare id of the scoped key matches ^BL-\d+$))
+provenance: in=1650 out=1498 dropped=152 (kept the four EXPERIMENT lanes (mobo/local, mobo/web, anvil/local, anvil/web); dropped mobo ledger-local, ledger-web, runner — evidence channels, not run lanes)
+provenance: in=1498 out=125 dropped=1373 (phase in ('STEWARD', 'PLAN') (plan's Reads line))
+provenance: in=1498 out=12 dropped=1486 (D1 completed-dispatch selector: plan-literal: phase in (STEWARD,PLAN) AND event_class==worker_result)
+provenance: in=1498 out=4 dropped=1494 (D2 completed-dispatch selector: bridge: worker_result/worker_result AND worker_role in (steward,plan))
+provenance: in=1498 out=16 dropped=1482 (D3 completed-dispatch selector: hybrid best-available per repo: mobo=D1, anvil=D2)
+provenance: in=1498 out=31 dropped=1467 (D0 completed-dispatch selector: sensitivity: phase in (STEWARD,PLAN) AND event_class==worker_dispatched)
+provenance: in=1650 out=22 dropped=1628 (records with non-empty bl_opened)

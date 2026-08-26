@@ -1,0 +1,6 @@
+provenance: in=1650 out=616 dropped=1034 (repo == "mobo" (= find_best_mobo))
+provenance: in=616 out=0 dropped=616 (plan's primary selector ruling_kind non-null on mobo: 0 survivors)
+provenance: in=616 out=28 dropped=588 (substitute ruling selector: event_class == "ruling_issued" (mobo))
+provenance: in=616 out=8 dropped=608 (uncertainty-filing selector: event_class == "uncertainty_opened" (mobo))
+provenance: in=28 out=14 dropped=14 (rulings dropped as UNUSABLE: iteration is null, no window definable)
+provenance: in=8 out=1 dropped=7 (uncertainty filings dropped as UNWINDOWABLE: iteration is null)
